@@ -6,6 +6,7 @@
   const NS = { x: 76, y: 76, w: 653, h: 196 };               // viewBox loga
   const L = { x: NS.x + NS.w / 2, y: NS.y + NS.h / 2 };      // stred loga
   const bb = hole.getBBox(), C = { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }, rIn = Math.min(bb.width, bb.height) / 2;
+  const mob = matchMedia('(max-width:700px), (pointer:coarse)').matches;
   let W = innerWidth, H = innerHeight, k = 1, S = 50, target = 0, cur = 0, auto = null, done = false, last = 0;
 
   const size = () => {
@@ -19,6 +20,7 @@
     const vx = L.x + (C.x - L.x) * q, vy = L.y + (C.y - L.y) * q;
     cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${k * s}) translate(${-vx} ${-vy})`);
     ui.style.opacity = Math.max(0, 1 - p * 5);
+    if (mob) { const f = Math.min(1, Math.max(0, (p - 0.3) / 0.4)); el.style.opacity = 1 - f * f * (3 - 2 * f); }
     ui.style.pointerEvents = p > 0.05 ? 'none' : '';
   };
   const finish = () => {
@@ -33,12 +35,12 @@
     cur += (target - cur) * Math.min(1, dt / 90);
     if (Math.abs(target - cur) < 0.0004) cur = target;
     draw(cur);
-    if (cur >= 0.985) { finish(); return; }
+    if (cur >= (mob ? 0.72 : 0.985)) { finish(); return; }
     requestAnimationFrame(tick);
   };
   const go = () => {                                         // automatický vstup
     cancelAnimationFrame(auto);
-    const from = target, t0 = performance.now(), dur = 2200 * (1 - from) + 600;
+    const from = target, t0 = performance.now(), dur = (mob ? 1300 : 2200) * (1 - from) + 400;
     const step = now => { const u = Math.min(1, (now - t0) / dur); target = from + (1 - from) * (u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if (u < 1) auto = requestAnimationFrame(step); };
     auto = requestAnimationFrame(step);
   };
@@ -47,7 +49,7 @@
   addEventListener('wheel', e => { if (done) return; e.preventDefault(); add(e.deltaY / 1400); }, { passive: false });
   let ty = null;
   addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchmove', e => { if (done || ty === null) return; e.preventDefault(); const y = e.touches[0].clientY; add((ty - y) / 420); ty = y; }, { passive: false });
+  addEventListener('touchmove', e => { if (done || ty === null) return; e.preventDefault(); const y = e.touches[0].clientY; if (mob) { if (ty - y > 14) { ty = null; go(); } return; } add((ty - y) / 420); ty = y; }, { passive: false });
   addEventListener('keydown', e => {
     if (done) return;
     if (e.key === 'Escape') return finish();
@@ -58,6 +60,7 @@
   document.getElementById('portal-skip').addEventListener('click', finish);
   addEventListener('resize', () => { size(); draw(cur); });
 
+  if (mob) { const h = el.querySelector('.portal-hint'); if (h) h.textContent = 'alebo potiahnite prstom nahor'; }
   size(); draw(cur); requestAnimationFrame(tick);
   document.getElementById('portal-go').focus({ preventScroll: true });
 })();
