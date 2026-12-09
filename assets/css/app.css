@@ -218,3 +218,6 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 @media(max-width:1099px){.header .hd-main{justify-content:flex-start}.header .hd-main .logo{order:0}.header .hd-main .actions{order:1;margin-left:auto}.header .hd-main .burger{order:2;margin-left:2px}}
 @media(max-width:560px){.header .hd-main{gap:6px}.header .hd-main .logo img{width:128px;height:auto}.header .actions{gap:2px}.header .actions .act:not(.cart-pill) .lbl{display:none}.header .cart-pill{padding:0 12px;gap:7px}.header .cart-pill .lbl{display:none}.header .hd-main>*{min-width:0}}
 @media(max-width:779px){.sec-head{flex-direction:column;align-items:flex-start;gap:12px}.sec-head .link-arrow{border:0;padding:9px 16px;border-radius:999px;background:#eef3fc;font-size:.88rem;gap:6px;color:#0b2455}.sec-head .link-arrow svg{width:16px;height:16px}.sec-head .link-arrow:active{background:#dce7fb}}
+.perks-m{display:none}
+@media(max-width:779px){.perks-d{display:none}.perks-m{display:block;padding-top:10px}}
+.cookie{display:none!important}

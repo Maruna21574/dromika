@@ -85,13 +85,13 @@ $pts = $rewards ? array_slice($rewards, 0, 3) : [];
     </div>
   </div>
 </div></section>
-
-<section class="container"><div class="perks">
+<?php ob_start(); ?><div class="perks">
   <div><span><?= icon('truck', 24) ?></span><b>Doprava zadarmo</b><small>od <?= money(setting('free_shipping_from')) ?>, kuriér alebo Zásielkovňa</small></div>
   <div><span><?= icon('shield', 24) ?></span><b>Bezpečná platba</b><small>karta, Apple Pay, Google Pay alebo dobierka</small></div>
   <div><span><?= icon('refresh', 24) ?></span><b>14 dní na vrátenie</b><small>bez udania dôvodu</small></div>
   <div><span><?= icon('award', 24) ?></span><b>Body za každý nákup</b><small>1 € = 1 bod, ktorý sa vám vráti</small></div>
-</div></section>
+</div><?php $perksHtml = ob_get_clean(); ?>
+<section class="container perks-d"><?= $perksHtml ?></section>
 
 <div class="container">
   <section class="section" style="padding-top:70px">
@@ -142,6 +142,7 @@ $pts = $rewards ? array_slice($rewards, 0, 3) : [];
     <div class="products"><?php foreach (array_slice($newest, 0, 4) as $p) include __DIR__ . '/_card.php'; ?></div>
   </section>
 
+  <section class="section perks-m"><?= $perksHtml ?></section>
   <section class="section">
     <div class="sec-head"><div><h2>Značky, <em class="serif">ktorým dôverujete</em></h2></div></div>
     <div class="brand-wall"><?php foreach ($brands as $b): ?><a href="/produkty?brand[]=<?= urlencode($b['brand']) ?>"><?= e($b['brand']) ?></a><?php endforeach; ?></div>

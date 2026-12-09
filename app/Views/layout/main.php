@@ -146,7 +146,7 @@
 <script src="<?= asset('js/app.js') ?>" defer></script>
 <script src="<?= asset('js/wish.js') ?>" defer></script>
 <script src="<?= asset('js/recent.js') ?>" defer></script>
-<script src="<?= asset('js/chat.js') ?>" defer></script>
+<?php /* chatbot zatiaľ vypnutý (assets/js/chat.js) */ ?>
 <?php if (isset($_GET['__ovf'])): ?><script src="/assets/js/_ovf.js"></script><?php endif; ?>
 </body>
 </html>
