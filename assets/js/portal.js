@@ -13,9 +13,22 @@
     W = innerWidth; H = innerHeight;
     k = Math.min(W * (W < 700 ? 0.86 : 0.62), 980) / NS.w;
     S = Math.hypot(W, H) / 2 / (rIn * k) * 1.12;
+    if (mob) {
+      el.classList.add('portal-lite');
+      cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${k}) translate(${-L.x} ${-L.y})`);
+      svgEl.style.transformOrigin = `${W / 2 + (C.x - L.x) * k}px ${H / 2 + (C.y - L.y) * k}px`;
+    }
   };
   const ease = t => 1 - Math.pow(1 - t, 3);
+  const svgEl = document.getElementById('portal-svg');
   const draw = p => {
+    if (mob) {                                                // lite: len GPU transform, bez masky
+      const f = Math.min(1, Math.max(0, (p - 0.25) / 0.45));
+      svgEl.style.transform = `scale(${Math.pow(16, p).toFixed(4)})`;
+      el.style.opacity = 1 - f * f * (3 - 2 * f);
+      ui.style.opacity = Math.max(0, 1 - p * 5); ui.style.pointerEvents = p > 0.05 ? 'none' : '';
+      return;
+    }
     const s = Math.pow(S, p), q = ease(Math.min(1, p * 1.05));
     const vx = L.x + (C.x - L.x) * q, vy = L.y + (C.y - L.y) * q;
     cam.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${k * s}) translate(${-vx} ${-vy})`);
