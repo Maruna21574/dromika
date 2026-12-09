@@ -1,0 +1,35 @@
+// ---- Dromika design tokens -------------------------------------------------
+$navy-950: #061a40;
+$navy-900: #0b2455;   // hlavná značková farba (z loga)
+$navy-800: #12337a;
+$navy-700: #1b448f;
+$navy-100: #e6ecf8;
+$navy-50:  #f1f5fc;
+$accent:   #1b448f;
+$accent-600: #12337a;
+$ink:      #16233f;
+$muted:    #5d6b86;
+$line:     #e1e7f0;
+$bg:       #f6f8fc;
+$white:    #fff;
+$success:  #12805c;
+$success-bg: #e4f5ee;
+$danger:   #c8342f;
+$danger-bg: #fdeceb;
+$warn:     #a96a0c;
+$warn-bg:  #fdf3e1;
+$gold:     #e8a817;
+
+$radius: 10px;
+$radius-sm: 6px;
+$radius-lg: 16px;
+$shadow-sm: 0 1px 2px rgba(11,36,85,.06), 0 1px 3px rgba(11,36,85,.05);
+$shadow: 0 6px 20px -6px rgba(11,36,85,.16);
+$shadow-lg: 0 18px 44px -14px rgba(11,36,85,.28);
+$container: 1280px;
+$bp-sm: 640px; $bp-md: 900px; $bp-lg: 1100px;
+
+@mixin up($w) { @media (min-width: $w) { @content; } }
+@mixin down($w) { @media (max-width: $w - 1px) { @content; } }
+
+$sky: #dce7fb; $cream: #f4efe5; $mint: #dcf0e8; $blush: #fbe6e0; $tint: #f4f7fc;

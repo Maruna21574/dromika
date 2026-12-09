@@ -1,0 +1,4659 @@
+[
+    {
+        "ean": "9000101805017",
+        "name": "Persil Prací prášok Deep Clean Expert Sensitive, 36 PD",
+        "brand": "Persil",
+        "title": "Prací prášok Deep Clean Expert Sensitive, 36 PD",
+        "price": 9.95,
+        "unit_info": "36 PD (0,28 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101805017.webp",
+            "9000101805017-1.webp",
+            "9000101805017-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2717878\/persil-praci-prasok-deep-clean-expert-sensitive"
+    },
+    {
+        "ean": "8720181605192",
+        "name": "SAVO Univerzálny prací prášok",
+        "brand": "SAVO",
+        "title": "Univerzálny prací prášok",
+        "price": 14.95,
+        "unit_info": "65 PD (0,23 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8720181605192.webp",
+            "8720181605192-1.webp",
+            "8720181605192-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2026185\/savo-univerzalny-praci-prasok"
+    },
+    {
+        "ean": "9000101804959",
+        "name": "Persil Prací prášok Deep Clean Expert Freshness Silan, 36 PD",
+        "brand": "Persil",
+        "title": "Prací prášok Deep Clean Expert Freshness Silan, 36 PD",
+        "price": 9.95,
+        "unit_info": "36 PD (0,28 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101804959.webp",
+            "9000101804959-1.webp",
+            "9000101804959-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032640\/persil-praci-prasok-deep-clean-expert-freshness-silan"
+    },
+    {
+        "ean": "9000101849554",
+        "name": "Persil Prací prášok Deep Clean Expert Freshness Silan, 71 PD",
+        "brand": "Persil",
+        "title": "Prací prášok Deep Clean Expert Freshness Silan, 71 PD",
+        "price": 18.95,
+        "unit_info": "71 PD (0,27 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101849554.webp",
+            "9000101849554-1.webp",
+            "9000101849554-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3125126\/persil-praci-prasok-deep-clean-expert-freshness-silan"
+    },
+    {
+        "ean": "8700216733502",
+        "name": "Ariel Prací prášok Ultra Oxi Effect, 68 PD",
+        "brand": "Ariel",
+        "title": "Prací prášok Ultra Oxi Effect, 68 PD",
+        "price": 17.95,
+        "unit_info": "68 PD (0,26 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8700216733502.webp",
+            "8700216733502-1.webp",
+            "8700216733502-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064791\/ariel-praci-prasok-ultra-oxi-effect"
+    },
+    {
+        "ean": "8700216733458",
+        "name": "Ariel Prací prášok Fast Dissolving Alpine Fresh, 40 PD",
+        "brand": "Ariel",
+        "title": "Prací prášok Fast Dissolving Alpine Fresh, 40 PD",
+        "price": 9.95,
+        "unit_info": "40 PD (0,25 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8700216733458.webp",
+            "8700216733458-1.webp",
+            "8700216733458-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064847\/ariel-praci-prasok-fast-dissolving-alpine-fresh"
+    },
+    {
+        "ean": "4009175968609",
+        "name": "Frosch baby Prací gél na dojčenskú bielizeň Baby, 22 PD",
+        "brand": "Frosch baby",
+        "title": "Prací gél na dojčenskú bielizeň Baby, 22 PD",
+        "price": 7.95,
+        "unit_info": "22 PD (0,36 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "4009175968609.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3048754\/frosch-baby-praci-gel-na-dojcensku-bielizen-baby"
+    },
+    {
+        "ean": "8720181548840",
+        "name": "Coccolino Prací gel univerzálny Sensitive XL, 63 PD",
+        "brand": "Coccolino",
+        "title": "Prací gel univerzálny Sensitive XL, 63 PD",
+        "price": 10.95,
+        "unit_info": "63 PD (0,17 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8720181548840.webp",
+            "8720181548840-1.webp",
+            "8720181548840-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2973010\/coccolino-praci-gel-univerzalny-sensitive-xl"
+    },
+    {
+        "ean": "8720181168550",
+        "name": "Coccolino Prací gel univerzálny Care Sensitive, 43 PD",
+        "brand": "Coccolino",
+        "title": "Prací gel univerzálny Care Sensitive, 43 PD",
+        "price": 8.95,
+        "unit_info": "43 PD (0,21 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8720181168550.webp",
+            "8720181168550-1.webp",
+            "8720181168550-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028725\/coccolino-praci-gel-univerzalny-care-sensitive"
+    },
+    {
+        "ean": "8720181548857",
+        "name": "Coccolino Prací gél na farebnú bielizeň Color, 68 PD",
+        "brand": "Coccolino",
+        "title": "Prací gél na farebnú bielizeň Color, 68 PD",
+        "price": 10.95,
+        "unit_info": "68 PD (0,16 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8720181548857.webp",
+            "8720181548857-1.webp",
+            "8720181548857-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2952769\/coccolino-praci-gel-na-farebnu-bielizen-color"
+    },
+    {
+        "ean": "8720181339424",
+        "name": "SAVO Univerzálny prací gél Jarná Sviežosť, 48 PD",
+        "brand": "SAVO",
+        "title": "Univerzálny prací gél Jarná Sviežosť, 48 PD",
+        "price": 10.95,
+        "unit_info": "48 PD (0,23 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8720181339424.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028735\/savo-univerzalny-praci-gel-jarna-sviezost"
+    },
+    {
+        "ean": "9000101846300",
+        "name": "Persil Pracie kapsuly Discs 4v1 Deep Clean Color, 70 PD",
+        "brand": "Persil",
+        "title": "Pracie kapsuly Discs 4v1 Deep Clean Color, 70 PD",
+        "price": 17.95,
+        "unit_info": "70 PD (0,26 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101846300.webp",
+            "9000101846300-1.webp",
+            "9000101846300-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3128124\/persil-pracie-kapsuly-discs-4v1-deep-clean-color"
+    },
+    {
+        "ean": "8700216765183",
+        "name": "Ariel Pracie kapsuly Color Allin1 Pods, MEGA ECONOMY, 60 PD",
+        "brand": "Ariel",
+        "title": "Pracie kapsuly Color Allin1 Pods, MEGA ECONOMY, 60 PD",
+        "price": 17.95,
+        "unit_info": "60 PD (0,30 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8700216765183.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064857\/ariel-pracie-kapsuly-color-allin1-pods-mega-economy"
+    },
+    {
+        "ean": "9000101846270",
+        "name": "Persil Pracie kapsuly Discs 4v1 Deep Clean Universal, 70 PD",
+        "brand": "Persil",
+        "title": "Pracie kapsuly Discs 4v1 Deep Clean Universal, 70 PD",
+        "price": 17.95,
+        "unit_info": "70 PD (0,26 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101846270.webp",
+            "9000101846270-1.webp",
+            "9000101846270-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3128156\/persil-pracie-kapsuly-discs-4v1-deep-clean-universal"
+    },
+    {
+        "ean": "8006530203425",
+        "name": "Ariel Pracie kapsuly Color Allin1 Pods, XL GIGA ECONOMY, 85 PD",
+        "brand": "Ariel",
+        "title": "Pracie kapsuly Color Allin1 Pods, XL GIGA ECONOMY, 85 PD",
+        "price": 24.9,
+        "unit_info": "85 PD (0,29 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8006530203425.webp",
+            "8006530203425-1.webp",
+            "8006530203425-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3131623\/ariel-pracie-kapsuly-color-allin1-pods-xl-giga-economy"
+    },
+    {
+        "ean": "9000101830828",
+        "name": "Persil Pracie kapsuly Discs 4v1 Deep Clean Expert Sensitive, 54 PD",
+        "brand": "Persil",
+        "title": "Pracie kapsuly Discs 4v1 Deep Clean Expert Sensitive, 54 PD",
+        "price": 15.95,
+        "unit_info": "54 PD (0,30 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101830828.webp",
+            "9000101830828-1.webp",
+            "9000101830828-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3078589\/persil-pracie-kapsuly-discs-4v1-deep-clean-expert-sensitive"
+    },
+    {
+        "ean": "8006530540568",
+        "name": "Ariel Pracie kapsuly Winter Dream, 60 PD",
+        "brand": "Ariel",
+        "title": "Pracie kapsuly Winter Dream, 60 PD",
+        "price": 17.95,
+        "unit_info": "60 PD (0,30 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8006530540568.webp",
+            "8006530540568-1.webp",
+            "8006530540568-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3166464\/ariel-pracie-kapsuly-winter-dream"
+    },
+    {
+        "ean": "9000101874969",
+        "name": "Persil Pracie kapsuly Discs 4v1 Deep Clean Expert, 54 PD",
+        "brand": "Persil",
+        "title": "Pracie kapsuly Discs 4v1 Deep Clean Expert, 54 PD",
+        "price": 15.95,
+        "unit_info": "54 PD (0,30 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "9000101874969.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3173348\/persil-pracie-kapsuly-discs-4v1-deep-clean-expert"
+    },
+    {
+        "ean": "8700216764360",
+        "name": "Ariel Pracie gélové kapsuly Allin1 Pods Mountain Spring, XXXL, 50 PD",
+        "brand": "Ariel",
+        "title": "Pracie gélové kapsuly Allin1 Pods Mountain Spring, XXXL, 50 PD",
+        "price": 15.95,
+        "unit_info": "50 PD (0,32 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8700216764360.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3067411\/ariel-pracie-gelove-kapsuly-allin1-pods-mountain-spring-xxxl"
+    },
+    {
+        "ean": "8006530202596",
+        "name": "Ariel Pracie gélové kapsuly Ultra Power Pods Color, XXL, 29 PD",
+        "brand": "Ariel",
+        "title": "Pracie gélové kapsuly Ultra Power Pods Color, XXL, 29 PD",
+        "price": 13.95,
+        "unit_info": "29 PD (0,48 € za 1 PD)",
+        "category": "pranie",
+        "images": [
+            "8006530202596.webp",
+            "8006530202596-1.webp",
+            "8006530202596-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3166636\/ariel-pracie-gelove-kapsuly-ultra-power-pods-color-xxl"
+    },
+    {
+        "ean": "8720181930003",
+        "name": "Coccolino Aviváž Sensitive Cotton Cloud, 61 PD",
+        "brand": "Coccolino",
+        "title": "Aviváž Sensitive Cotton Cloud, 61 PD",
+        "price": 2.95,
+        "unit_info": "61 PD (0,05 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "8720181930003.webp",
+            "8720181930003-1.webp",
+            "8720181930003-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3133226\/coccolino-avivaz-sensitive-cotton-cloud"
+    },
+    {
+        "ean": "8720181929960",
+        "name": "Coccolino Aviváž Fresh Blue Splash, 61 PD",
+        "brand": "Coccolino",
+        "title": "Aviváž Fresh Blue Splash, 61 PD",
+        "price": 2.95,
+        "unit_info": "61 PD (0,05 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "8720181929960.webp",
+            "8720181929960-1.webp",
+            "8720181929960-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3133252\/coccolino-avivaz-fresh-blue-splash"
+    },
+    {
+        "ean": "9000101590692",
+        "name": "Silan Aviváž Sensitive & Baby, 50 PD",
+        "brand": "Silan",
+        "title": "Aviváž Sensitive & Baby, 50 PD",
+        "price": 3.45,
+        "unit_info": "50 PD (0,07 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "9000101590692.webp",
+            "9000101590692-1.webp",
+            "9000101590692-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032393\/silan-avivaz-sensitive-baby"
+    },
+    {
+        "ean": "8006530267502",
+        "name": "Lenor Aviváž Perfume Therapy Gold Orchid & Vanilla, 162 PD",
+        "brand": "Lenor",
+        "title": "Aviváž Perfume Therapy Gold Orchid & Vanilla, 162 PD",
+        "price": 6.95,
+        "unit_info": "126 PD (0,06 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "8006530267502.webp",
+            "8006530267502-1.webp",
+            "8006530267502-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3129492\/lenor-avivaz-perfume-therapy-gold-orchid-vanilla"
+    },
+    {
+        "ean": "9000101585094",
+        "name": "Silan Aviváž Aromatherapy Relaxing Maldives, 46 PD",
+        "brand": "Silan",
+        "title": "Aviváž Aromatherapy Relaxing Maldives, 46 PD",
+        "price": 3.45,
+        "unit_info": "46 PD (0,08 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "9000101585094.webp",
+            "9000101585094-1.webp",
+            "9000101585094-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032392\/silan-avivaz-aromatherapy-relaxing-maldives"
+    },
+    {
+        "ean": "8006530170529",
+        "name": "Lenor Aviváž Spring Awakening, 126 PD",
+        "brand": "Lenor",
+        "title": "Aviváž Spring Awakening, 126 PD",
+        "price": 6.95,
+        "unit_info": "126 PD (0,06 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "8006530170529.webp",
+            "8006530170529-1.webp",
+            "8006530170529-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3129454\/lenor-avivaz-spring-awakening"
+    },
+    {
+        "ean": "4008455019017",
+        "name": "Dr. Beckmann Guľa do sušičky s vôňou, 1 ks",
+        "brand": "Dr. Beckmann",
+        "title": "Guľa do sušičky s vôňou, 1 ks",
+        "price": 8.95,
+        "unit_info": "",
+        "category": "avivaze",
+        "images": [
+            "4008455019017.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1491606\/dr-beckmann-gula-do-susicky-s-vonou"
+    },
+    {
+        "ean": "5038581159171",
+        "name": "YANKEE CANDLE Vonná sviečka v skle Home Inspiration Cozy Cotton, 200 g",
+        "brand": "YANKEE CANDLE",
+        "title": "Vonná sviečka v skle Home Inspiration Cozy Cotton, 200 g",
+        "price": 7.95,
+        "unit_info": "",
+        "category": "avivaze",
+        "images": [
+            "5038581159171.webp",
+            "5038581159171-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2714574\/yankee-candle-vonna-sviecka-v-skle-home-inspiration-cozy-cotton"
+    },
+    {
+        "ean": "9000101098303",
+        "name": "Silan Aviváž Fresh Sky, 50 PD",
+        "brand": "Silan",
+        "title": "Aviváž Fresh Sky, 50 PD",
+        "price": 3.45,
+        "unit_info": "50 PD (0,07 € za 1 PD)",
+        "category": "avivaze",
+        "images": [
+            "9000101098303.webp",
+            "9000101098303-1.webp",
+            "9000101098303-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1886938\/silan-avivaz-fresh-sky"
+    },
+    {
+        "ean": "8006530530132",
+        "name": "Lenor Vonné perličky Winter Dream, 495 g",
+        "brand": "Lenor",
+        "title": "Vonné perličky Winter Dream, 495 g",
+        "price": 9.95,
+        "unit_info": "495 g (2,01 € za 100 g)",
+        "category": "avivaze",
+        "images": [
+            "8006530530132.webp",
+            "8006530530132-1.webp",
+            "8006530530132-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3173158\/lenor-vonne-perlicky-winter-dream"
+    },
+    {
+        "ean": "8006530703239",
+        "name": "Lenor Vonné perličky Light s vôňou Jazmínový kvet, 155 g",
+        "brand": "Lenor",
+        "title": "Vonné perličky Light s vôňou Jazmínový kvet, 155 g",
+        "price": 3.95,
+        "unit_info": "155 g (2,55 € za 100 g)",
+        "category": "avivaze",
+        "images": [
+            "8006530703239.webp",
+            "8006530703239-1.webp",
+            "8006530703239-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3166572\/lenor-vonne-perlicky-light-s-vonou-jazminovy-kvet"
+    },
+    {
+        "ean": "4009175165213",
+        "name": "Frosch Prostriedok na umývanie riadu Aloe Vera, 750 ml",
+        "brand": "Frosch",
+        "title": "Prostriedok na umývanie riadu Aloe Vera, 750 ml",
+        "price": 2.45,
+        "unit_info": "750 ml (0,33 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "4009175165213.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2067090\/frosch-prostriedok-na-umyvanie-riadu-aloe-vera"
+    },
+    {
+        "ean": "8001090975140",
+        "name": "Jar Prostriedok na umývanie riadu Sensitive Aloe Vera & Pink Jasmine, 450 ml",
+        "brand": "Jar",
+        "title": "Prostriedok na umývanie riadu Sensitive Aloe Vera & Pink Jasmine, 450 ml",
+        "price": 1.95,
+        "unit_info": "450 ml (0,43 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8001090975140.webp",
+            "8001090975140-1.webp",
+            "8001090975140-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2823776\/jar-prostriedok-na-umyvanie-riadu-sensitive-aloe-vera-pink-jasmine"
+    },
+    {
+        "ean": "4015400795193",
+        "name": "Jar Prostriedok na umývanie riadu Lemon, 900 ml",
+        "brand": "Jar",
+        "title": "Prostriedok na umývanie riadu Lemon, 900 ml",
+        "price": 3.45,
+        "unit_info": "900 ml (0,38 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "4015400795193.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2091281\/jar-prostriedok-na-umyvanie-riadu-lemon"
+    },
+    {
+        "ean": "8001090621849",
+        "name": "Jar Prostriedok na umývanie riadu Sensitive Chamomile & Vitamin E, 1 350 ml",
+        "brand": "Jar",
+        "title": "Prostriedok na umývanie riadu Sensitive Chamomile & Vitamin E, 1 350 ml",
+        "price": 4.75,
+        "unit_info": "1 350 ml (0,35 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8001090621849.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2949915\/jar-prostriedok-na-umyvanie-riadu-sensitive-chamomile-vitamin-e"
+    },
+    {
+        "ean": "8006530498005",
+        "name": "Jar Prostriedok na umývanie riadu Platinum Plus Lemon XXL, 730 ml",
+        "brand": "Jar",
+        "title": "Prostriedok na umývanie riadu Platinum Plus Lemon XXL, 730 ml",
+        "price": 3.95,
+        "unit_info": "730 ml (0,54 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8006530498005.webp",
+            "8006530498005-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3161265\/jar-prostriedok-na-umyvanie-riadu-platinum-plus-lemon-xxl"
+    },
+    {
+        "ean": "8001090621689",
+        "name": "Jar Prostriedok na umývanie riadu Lemon, 1 350 ml",
+        "brand": "Jar",
+        "title": "Prostriedok na umývanie riadu Lemon, 1 350 ml",
+        "price": 4.75,
+        "unit_info": "1 350 ml (0,35 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8001090621689.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2721544\/jar-prostriedok-na-umyvanie-riadu-lemon"
+    },
+    {
+        "ean": "9001531969942",
+        "name": "Frosch Prostriedok na umývanie riadu Aktiv-Soda, 500 ml",
+        "brand": "Frosch",
+        "title": "Prostriedok na umývanie riadu Aktiv-Soda, 500 ml",
+        "price": 2.25,
+        "unit_info": "500 ml (0,45 € za 100 ml)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "9001531969942.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3068190\/frosch-prostriedok-na-umyvanie-riadu-aktiv-soda"
+    },
+    {
+        "ean": "9001531969935",
+        "name": "Frosch Tablety do umývačky riadu All-in-1 Aktiv-Soda, 30 ks",
+        "brand": "Frosch",
+        "title": "Tablety do umývačky riadu All-in-1 Aktiv-Soda, 30 ks",
+        "price": 7.45,
+        "unit_info": "30 ks (0,25 € za 1 ks)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "9001531969935.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3088941\/frosch-tablety-do-umyvacky-riadu-all-in-1-aktiv-soda"
+    },
+    {
+        "ean": "9000100999786",
+        "name": "Somat Čistič umývačky v tabletách Duo Power Experts, 3 ks",
+        "brand": "Somat",
+        "title": "Čistič umývačky v tabletách Duo Power Experts, 3 ks",
+        "price": 3.45,
+        "unit_info": "3 ks (1,15 € za 1 ks)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "9000100999786.webp",
+            "9000100999786-1.webp",
+            "9000100999786-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2025809\/somat-cistic-umyvacky-v-tabletach-duo-power-experts"
+    },
+    {
+        "ean": "8006530121729",
+        "name": "Jar Kapsuly do umývačky riadu Platinum Plus All In One Lemon, 30 ks",
+        "brand": "Jar",
+        "title": "Kapsuly do umývačky riadu Platinum Plus All In One Lemon, 30 ks",
+        "price": 8.95,
+        "unit_info": "30 ks (0,30 € za 1 ks)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8006530121729.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3124351\/jar-kapsuly-do-umyvacky-riadu-platinum-plus-all-in-one-lemon"
+    },
+    {
+        "ean": "8006530121781",
+        "name": "Jar Kapsuly do umývačky riadu Platinum Plus All In One Lemon, XL, 54 ks",
+        "brand": "Jar",
+        "title": "Kapsuly do umývačky riadu Platinum Plus All In One Lemon, XL, 54 ks",
+        "price": 14.95,
+        "unit_info": "54 ks (0,28 € za 1 ks)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8006530121781.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3124382\/jar-kapsuly-do-umyvacky-riadu-platinum-plus-all-in-one-lemon-xl"
+    },
+    {
+        "ean": "8006530122078",
+        "name": "Jar Kapsuly do umývačky riadu Platinum All In One Lemon, MEGA, 96 ks",
+        "brand": "Jar",
+        "title": "Kapsuly do umývačky riadu Platinum All In One Lemon, MEGA, 96 ks",
+        "price": 16.95,
+        "unit_info": "96 ks (0,18 € za 1 ks)",
+        "category": "umyvanie-riadu",
+        "images": [
+            "8006530122078.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3124383\/jar-kapsuly-do-umyvacky-riadu-platinum-all-in-one-lemon-mega"
+    },
+    {
+        "ean": "3045206393003",
+        "name": "SANYTOL Dezinfekčný čistiaci prostriedok na kúpeľne, 500 ml",
+        "brand": "SANYTOL",
+        "title": "Dezinfekčný čistiaci prostriedok na kúpeľne, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "3045206393003.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2073865\/sanytol-dezinfekcny-cistiaci-prostriedok-na-kupelne"
+    },
+    {
+        "ean": "4009175953698",
+        "name": "Frosch Čistič vodného kameňa s malinovým octom, 500 ml",
+        "brand": "Frosch",
+        "title": "Čistič vodného kameňa s malinovým octom, 500 ml",
+        "price": 3.45,
+        "unit_info": "500 ml (0,69 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4009175953698.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1489113\/frosch-cistic-vodneho-kamena-s-malinovym-octom"
+    },
+    {
+        "ean": "3045206392006",
+        "name": "SANYTOL Dezinfekčný čistiaci prostriedok na kuchyne, 500 ml",
+        "brand": "SANYTOL",
+        "title": "Dezinfekčný čistiaci prostriedok na kuchyne, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "3045206392006.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2108729\/sanytol-dezinfekcny-cistiaci-prostriedok-na-kuchyne"
+    },
+    {
+        "ean": "8411660005199",
+        "name": "SANYTOL Dezinfekčný čistiaci prostriedok Professional Kuchyne, 750 ml",
+        "brand": "SANYTOL",
+        "title": "Dezinfekčný čistiaci prostriedok Professional Kuchyne, 750 ml",
+        "price": 4.95,
+        "unit_info": "750 ml (0,66 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8411660005199.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2033018\/sanytol-dezinfekcny-cistiaci-prostriedok-professional-kuchyne"
+    },
+    {
+        "ean": "4009175149091",
+        "name": "Frosch Čistiaci prostriedok na kuchyne s prírodnou sódou, 500 ml",
+        "brand": "Frosch",
+        "title": "Čistiaci prostriedok na kuchyne s prírodnou sódou, 500 ml",
+        "price": 3.45,
+        "unit_info": "500 ml (0,69 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4009175149091.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1756955\/frosch-cistiaci-prostriedok-na-kuchyne-s-prirodnou-sodou"
+    },
+    {
+        "ean": "8720181895920",
+        "name": "Cif Náplň do čistiaceho spreja Infinite+Clean All in One - lotos a minerálna soľ, 590 ml",
+        "brand": "Cif",
+        "title": "Náplň do čistiaceho spreja Infinite+Clean All in One - lotos a minerálna soľ, 590 ml",
+        "price": 3.95,
+        "unit_info": "590 ml (0,67 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8720181895920.webp",
+            "8720181895920-1.webp",
+            "8720181895920-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3165510\/cif-napln-do-cistiaceho-spreja-infinite-clean-all-in-one-lotos-a-mineralna-sol"
+    },
+    {
+        "ean": "8720181895937",
+        "name": "Cif Náplň do čistiaceho spreja Infinite+Clean All in One - levanduľa a eukalyptus, 590 ml",
+        "brand": "Cif",
+        "title": "Náplň do čistiaceho spreja Infinite+Clean All in One - levanduľa a eukalyptus, 590 ml",
+        "price": 3.95,
+        "unit_info": "590 ml (0,67 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8720181895937.webp",
+            "8720181895937-1.webp",
+            "8720181895937-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3165511\/cif-napln-do-cistiaceho-spreja-infinite-clean-all-in-one-levandula-a-eukalyptus"
+    },
+    {
+        "ean": "8001090570222",
+        "name": "Jar Čistiaci prostriedok na riad a kuchyne 3 v 1, 500 ml",
+        "brand": "Jar",
+        "title": "Čistiaci prostriedok na riad a kuchyne 3 v 1, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8001090570222.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2025722\/jar-cistiaci-prostriedok-na-riad-a-kuchyne-3-v-1"
+    },
+    {
+        "ean": "4039784997493",
+        "name": "KÄRCHER Čistič na okná RM 503, 500 ml",
+        "brand": "KÄRCHER",
+        "title": "Čistič na okná RM 503, 500 ml",
+        "price": 7.95,
+        "unit_info": "500 ml (1,59 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4039784997493.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3144004\/karcher-cistic-na-okna-rm-503"
+    },
+    {
+        "ean": "9000100866224",
+        "name": "Clin Čistiaci prostriedok na okná All in 1 Lemon, 500 ml",
+        "brand": "Clin",
+        "title": "Čistiaci prostriedok na okná All in 1 Lemon, 500 ml",
+        "price": 2.45,
+        "unit_info": "500 ml (0,49 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "9000100866224.webp",
+            "9000100866224-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032447\/clin-cistiaci-prostriedok-na-okna-all-in-1-lemon"
+    },
+    {
+        "ean": "9000101369373",
+        "name": "Clin Čistiaci prostriedok na okná ProNature, 500 ml",
+        "brand": "Clin",
+        "title": "Čistiaci prostriedok na okná ProNature, 500 ml",
+        "price": 2.45,
+        "unit_info": "500 ml (0,49 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "9000101369373.webp",
+            "9000101369373-1.webp",
+            "9000101369373-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2112703\/clin-cistiaci-prostriedok-na-okna-pronature"
+    },
+    {
+        "ean": "4009175941640",
+        "name": "Frosch Čistiaci prostriedok na sklá Bio Spirit, 500 ml",
+        "brand": "Frosch",
+        "title": "Čistiaci prostriedok na sklá Bio Spirit, 500 ml",
+        "price": 3.45,
+        "unit_info": "500 ml (0,69 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4009175941640.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1043458\/frosch-cistiaci-prostriedok-na-skla-bio-spirit"
+    },
+    {
+        "ean": "4054278912158",
+        "name": "KÄRCHER Koncentrát na čistenie skla RM 500, 750 ml",
+        "brand": "KÄRCHER",
+        "title": "Koncentrát na čistenie skla RM 500, 750 ml",
+        "price": 5.95,
+        "unit_info": "750 ml (0,79 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4054278912158.webp",
+            "4054278912158-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3143614\/karcher-koncentrat-na-cistenie-skla-rm-500"
+    },
+    {
+        "ean": "4023103266650",
+        "name": "Vileda Utierka na sklo a okná Actifibre Pro, 1 ks",
+        "brand": "Vileda",
+        "title": "Utierka na sklo a okná Actifibre Pro, 1 ks",
+        "price": 2.65,
+        "unit_info": "",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4023103266650.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3144333\/vileda-utierka-na-sklo-a-okna-actifibre-pro"
+    },
+    {
+        "ean": "3384121115414",
+        "name": "Spontex Univerzálna utierka na okná z mikrovlákna, 1 ks",
+        "brand": "Spontex",
+        "title": "Univerzálna utierka na okná z mikrovlákna, 1 ks",
+        "price": 2.25,
+        "unit_info": "",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "3384121115414.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2122036\/spontex-univerzalna-utierka-na-okna-z-mikrovlakna"
+    },
+    {
+        "ean": "8717644169490",
+        "name": "Domestos Čistiaci prostriedok na vodný kameň v toalete Zero Lime, 750 ml",
+        "brand": "Domestos",
+        "title": "Čistiaci prostriedok na vodný kameň v toalete Zero Lime, 750 ml",
+        "price": 1.65,
+        "unit_info": "750 ml (0,22 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8717644169490.webp",
+            "8717644169490-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2022478\/domestos-cistiaci-prostriedok-na-vodny-kamen-v-toalete-zero-lime"
+    },
+    {
+        "ean": "8712561346597",
+        "name": "Domestos Tekutý dezinfekčný a čistiaci prostriedok Ultra White White & Shine, 750 ml",
+        "brand": "Domestos",
+        "title": "Tekutý dezinfekčný a čistiaci prostriedok Ultra White White & Shine, 750 ml",
+        "price": 1.65,
+        "unit_info": "750 ml (0,22 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8712561346597.webp",
+            "8712561346597-1.webp",
+            "8712561346597-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2076056\/domestos-tekuty-dezinfekcny-a-cistiaci-prostriedok-ultra-white-white-shine"
+    },
+    {
+        "ean": "5996037079797",
+        "name": "Domestos Tekutý dezinfekčný a čistiaci prostriedok Extended Power Pine Fresh, 750 ml",
+        "brand": "Domestos",
+        "title": "Tekutý dezinfekčný a čistiaci prostriedok Extended Power Pine Fresh, 750 ml",
+        "price": 1.65,
+        "unit_info": "750 ml (0,22 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "5996037079797.webp",
+            "5996037079797-1.webp",
+            "5996037079797-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1999749\/domestos-tekuty-dezinfekcny-a-cistiaci-prostriedok-extended-power-pine-fresh"
+    },
+    {
+        "ean": "8720182431226",
+        "name": "Domestos Dezinfekčný WC gél Power Fresh – Floral Fresh, 700 ml",
+        "brand": "Domestos",
+        "title": "Dezinfekčný WC gél Power Fresh – Floral Fresh, 700 ml",
+        "price": 1.95,
+        "unit_info": "700 ml (0,28 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8720182431226.webp",
+            "8720182431226-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028709\/domestos-dezinfekcny-wc-gel-power-fresh-floral-fresh"
+    },
+    {
+        "ean": "4008455077918",
+        "name": "Dr. Beckmann WC pena s aktívnym uhlím Lemon Fresh, 300 g",
+        "brand": "Dr. Beckmann",
+        "title": "WC pena s aktívnym uhlím Lemon Fresh, 300 g",
+        "price": 3.95,
+        "unit_info": "300 g (1,32 € za 100 g)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "4008455077918.webp",
+            "4008455077918-1.webp",
+            "4008455077918-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1860001\/dr-beckmann-wc-pena-s-aktivnym-uhlim-lemon-fresh"
+    },
+    {
+        "ean": "8720182431219",
+        "name": "Domestos Dezinfekčný WC gél Power Fresh – Lime Fresh, 700 ml",
+        "brand": "Domestos",
+        "title": "Dezinfekčný WC gél Power Fresh – Lime Fresh, 700 ml",
+        "price": 1.95,
+        "unit_info": "700 ml (0,28 € za 100 ml)",
+        "category": "cistiace-prostriedky",
+        "images": [
+            "8720182431219.webp",
+            "8720182431219-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028708\/domestos-dezinfekcny-wc-gel-power-fresh-lime-fresh"
+    },
+    {
+        "ean": "6414301083015",
+        "name": "Tento Toaletný papier Family Economy 1x510, 1 ks",
+        "brand": "Tento",
+        "title": "Toaletný papier Family Economy 1x510, 1 ks",
+        "price": 0.85,
+        "unit_info": "510 útrž. (0,17 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414301083015.webp",
+            "6414301083015-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029120\/tento-toaletny-papier-family-economy-1x510"
+    },
+    {
+        "ean": "8584014020923",
+        "name": "Harmony Toaletný papier Dino Edition 8x132, 8 ks",
+        "brand": "Harmony",
+        "title": "Toaletný papier Dino Edition 8x132, 8 ks",
+        "price": 2.95,
+        "unit_info": "1 056 útrž. (0,28 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "8584014020923.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032387\/harmony-toaletny-papier-dino-edition-8x132"
+    },
+    {
+        "ean": "6414301104604",
+        "name": "Tento Toaletný papier Fragrance Vanilla’s Touch 8x150, 8 ks",
+        "brand": "Tento",
+        "title": "Toaletný papier Fragrance Vanilla’s Touch 8x150, 8 ks",
+        "price": 2.95,
+        "unit_info": "1 200 útrž. (0,25 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414301104604.webp",
+            "6414301104604-1.webp",
+            "6414301104604-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3129041\/tento-toaletny-papier-fragrance-vanilla-s-touch-8x150"
+    },
+    {
+        "ean": "6414300086710",
+        "name": "Tento Toaletný papier Forest 8x150, 8 ks",
+        "brand": "Tento",
+        "title": "Toaletný papier Forest 8x150, 8 ks",
+        "price": 2.95,
+        "unit_info": "1 200 útrž. (0,25 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414300086710.webp",
+            "6414300086710-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2094442\/tento-toaletny-papier-forest-8x150"
+    },
+    {
+        "ean": "6414301104611",
+        "name": "Tento Toaletný papier Fragrance Vanilla’s Touch 16x150",
+        "brand": "Tento",
+        "title": "Toaletný papier Fragrance Vanilla’s Touch 16x150",
+        "price": 5.45,
+        "unit_info": "2 400 útrž. (0,23 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414301104611.webp",
+            "6414301104611-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3139601\/tento-toaletny-papier-fragrance-vanilla-s-touch-16x150"
+    },
+    {
+        "ean": "8584014873833",
+        "name": "Harmony Toaletný papier Bob a Bobek, 8x132, 8 ks",
+        "brand": "Harmony",
+        "title": "Toaletný papier Bob a Bobek, 8x132, 8 ks",
+        "price": 2.95,
+        "unit_info": "1 056 útrž. (0,28 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "8584014873833.webp",
+            "8584014873833-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3109533\/harmony-toaletny-papier-bob-a-bobek-8x132"
+    },
+    {
+        "ean": "6414301075850",
+        "name": "Tento Kuchynské utierky Family Original, 1 ks",
+        "brand": "Tento",
+        "title": "Kuchynské utierky Family Original, 1 ks",
+        "price": 2.65,
+        "unit_info": "300 útrž. (0,88 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414301075850.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2124366\/tento-kuchynske-utierky-family-original"
+    },
+    {
+        "ean": "6414301045921",
+        "name": "Tento Kuchynské utierky Complex 3in1, 1 ks",
+        "brand": "Tento",
+        "title": "Kuchynské utierky Complex 3in1, 1 ks",
+        "price": 3.95,
+        "unit_info": "220 útrž. (1,80 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414301045921.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2113770\/tento-kuchynske-utierky-complex-3in1"
+    },
+    {
+        "ean": "6414300101178",
+        "name": "Tento Papierové utierky XXL Universal, 1 ks",
+        "brand": "Tento",
+        "title": "Papierové utierky XXL Universal, 1 ks",
+        "price": 2.95,
+        "unit_info": "375 útrž. (0,79 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414300101178.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3137134\/tento-papierove-utierky-xxl-universal"
+    },
+    {
+        "ean": "6414300103370",
+        "name": "Tento Kuchynské utierky Strong 2x70, 2 ks",
+        "brand": "Tento",
+        "title": "Kuchynské utierky Strong 2x70, 2 ks",
+        "price": 2.65,
+        "unit_info": "140 útrž. (1,89 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414300103370.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2102822\/tento-kuchynske-utierky-strong-2x70"
+    },
+    {
+        "ean": "6414300103363",
+        "name": "Tento Kuchynské utierky Kitchen 2x73, 2 ks",
+        "brand": "Tento",
+        "title": "Kuchynské utierky Kitchen 2x73, 2 ks",
+        "price": 2.45,
+        "unit_info": "146 útrž. (1,68 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "6414300103363.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2102824\/tento-kuchynske-utierky-kitchen-2x73"
+    },
+    {
+        "ean": "5601028029322",
+        "name": "Renova Kuchynské utierky XXL, 2x100, 2 ks",
+        "brand": "Renova",
+        "title": "Kuchynské utierky XXL, 2x100, 2 ks",
+        "price": 2.65,
+        "unit_info": "200 útrž. (1,33 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "5601028029322.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032291\/renova-kuchynske-utierky-xxl-2x100"
+    },
+    {
+        "ean": "5601028030328",
+        "name": "Renova Kuchynské utierky recyklované 2x100, 2 ks",
+        "brand": "Renova",
+        "title": "Kuchynské utierky recyklované 2x100, 2 ks",
+        "price": 2.65,
+        "unit_info": "200 útrž. (1,33 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "5601028030328.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2122353\/renova-kuchynske-utierky-recyklovane-2x100"
+    },
+    {
+        "ean": "5601028037044",
+        "name": "Renova Kuchynské utierky TextilPapier, 2x100",
+        "brand": "Renova",
+        "title": "Kuchynské utierky TextilPapier, 2x100",
+        "price": 2.95,
+        "unit_info": "200 útrž. (1,48 € za 100 útrž.)",
+        "category": "papierova-hygiena",
+        "images": [
+            "5601028037044.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3108934\/renova-kuchynske-utierky-textilpapier-2x100"
+    },
+    {
+        "ean": "8581010000720",
+        "name": "Tento Hygienické vreckovky 3-vrstvové, 10x10, 100 ks",
+        "brand": "Tento",
+        "title": "Hygienické vreckovky 3-vrstvové, 10x10, 100 ks",
+        "price": 1.35,
+        "unit_info": "",
+        "category": "papierova-hygiena",
+        "images": [
+            "8581010000720.webp",
+            "8581010000720-1.webp",
+            "8581010000720-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2068131\/tento-hygienicke-vreckovky-3-vrstvove-10x10"
+    },
+    {
+        "ean": "8584014873208",
+        "name": "Harmony Kozmetické utierky Bob a Bobek, 150 ks",
+        "brand": "Harmony",
+        "title": "Kozmetické utierky Bob a Bobek, 150 ks",
+        "price": 1.45,
+        "unit_info": "150 ks (0,97 € za 100 ks)",
+        "category": "papierova-hygiena",
+        "images": [
+            "8584014873208.webp",
+            "8584014873208-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3109499\/harmony-kozmeticke-utierky-bob-a-bobek"
+    },
+    {
+        "ean": "8581010005619",
+        "name": "Tento Kozmetické utierky v boxe, 58 ks",
+        "brand": "Tento",
+        "title": "Kozmetické utierky v boxe, 58 ks",
+        "price": 1.25,
+        "unit_info": "58 ks (2,16 € za 100 ks)",
+        "category": "papierova-hygiena",
+        "images": [
+            "8581010005619.webp",
+            "8581010005619-1.webp",
+            "8581010005619-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2070217\/tento-kozmeticke-utierky-v-boxe"
+    },
+    {
+        "ean": "8584014022200",
+        "name": "Harmony Kozmetické utierky Dino Edition, 150 ks",
+        "brand": "Harmony",
+        "title": "Kozmetické utierky Dino Edition, 150 ks",
+        "price": 1.45,
+        "unit_info": "150 ks (0,97 € za 100 ks)",
+        "category": "papierova-hygiena",
+        "images": [
+            "8584014022200.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032386\/harmony-kozmeticke-utierky-dino-edition"
+    },
+    {
+        "ean": "5601028025249",
+        "name": "Renova Hygienické papierové vreckovky 6x7, 42 ks",
+        "brand": "Renova",
+        "title": "Hygienické papierové vreckovky 6x7, 42 ks",
+        "price": 0.95,
+        "unit_info": "42 ks (2,26 € za 100 ks)",
+        "category": "papierova-hygiena",
+        "images": [
+            "5601028025249.webp",
+            "5601028025249-1.webp",
+            "5601028025249-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032290\/renova-hygienicke-papierove-vreckovky-6x7"
+    },
+    {
+        "ean": "5900536263915",
+        "name": "FINO Zaťahovacie vrecia na odpad 240 l, 8 ks",
+        "brand": "FINO",
+        "title": "Zaťahovacie vrecia na odpad 240 l, 8 ks",
+        "price": 7.95,
+        "unit_info": "8 ks (0,99 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "5900536263915.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2830540\/fino-zatahovacie-vrecia-na-odpad-240-l"
+    },
+    {
+        "ean": "3384124703106",
+        "name": "Spontex Hubky na riad Scrub & Flex, 3 ks",
+        "brand": "Spontex",
+        "title": "Hubky na riad Scrub & Flex, 3 ks",
+        "price": 1.95,
+        "unit_info": "2 ks (0,98 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "3384124703106.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2128796\/spontex-hubky-na-riad-scrub-flex"
+    },
+    {
+        "ean": "4023103256682",
+        "name": "Vileda Stredne vysoká hubka Pro Clean 2+1, 3 ks",
+        "brand": "Vileda",
+        "title": "Stredne vysoká hubka Pro Clean 2+1, 3 ks",
+        "price": 1.95,
+        "unit_info": "2 ks (0,98 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "4023103256682.webp",
+            "4023103256682-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3103272\/vileda-stredne-vysoka-hubka-pro-clean-2-1"
+    },
+    {
+        "ean": "4023103256729",
+        "name": "Vileda Viskózne hubky Pro Clean Absorbent, 2 ks",
+        "brand": "Vileda",
+        "title": "Viskózne hubky Pro Clean Absorbent, 2 ks",
+        "price": 1.95,
+        "unit_info": "2 ks (0,98 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "4023103256729.webp",
+            "4023103256729-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3103282\/vileda-viskozne-hubky-pro-clean-absorbent"
+    },
+    {
+        "ean": "4023103073937",
+        "name": "Vileda Rukavice do domácnosti Extra Sensation, 1 ks",
+        "brand": "Vileda",
+        "title": "Rukavice do domácnosti Extra Sensation, 1 ks",
+        "price": 1.75,
+        "unit_info": "1 ks (1,75 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "4023103073937.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029804\/vileda-rukavice-do-domacnosti-extra-sensation"
+    },
+    {
+        "ean": "4023103235359",
+        "name": "Vileda Rukavice do domácnosti Food Safe, veľkosť S\/M, 40 ks",
+        "brand": "Vileda",
+        "title": "Rukavice do domácnosti Food Safe, veľkosť S\/M, 40 ks",
+        "price": 6.45,
+        "unit_info": "40 ks (0,16 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "4023103235359.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2030819\/vileda-rukavice-do-domacnosti-food-safe-velkost-s-m"
+    },
+    {
+        "ean": "4023103235366",
+        "name": "Vileda Rukavice do domácnosti Food Safe, veľkosť M\/L, 40 ks",
+        "brand": "Vileda",
+        "title": "Rukavice do domácnosti Food Safe, veľkosť M\/L, 40 ks",
+        "price": 6.45,
+        "unit_info": "40 ks (0,16 € za 1 ks)",
+        "category": "domace-potreby",
+        "images": [
+            "4023103235366.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2030820\/vileda-rukavice-do-domacnosti-food-safe-velkost-m-l"
+    },
+    {
+        "ean": "8592297012306",
+        "name": "Indulona Detský sprchovací gél ATOPIREDU, 400 ml",
+        "brand": "Indulona",
+        "title": "Detský sprchovací gél ATOPIREDU, 400 ml",
+        "price": 7.95,
+        "unit_info": "400 ml (1,99 € za 100 ml)",
+        "category": "sprchovanie",
+        "images": [
+            "8592297012306.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064853\/indulona-detsky-sprchovaci-gel-atopiredu"
+    },
+    {
+        "ean": "4008233179100",
+        "name": "Kneipp Aromatický sprchovací gél Me Time, 200 ml",
+        "brand": "Kneipp",
+        "title": "Aromatický sprchovací gél Me Time, 200 ml",
+        "price": 3.95,
+        "unit_info": "200 ml (1,98 € za 100 ml)",
+        "category": "sprchovanie",
+        "images": [
+            "4008233179100.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3066770\/kneipp-aromaticky-sprchovaci-gel-me-time"
+    },
+    {
+        "ean": "8595059740301",
+        "name": "Lactovit Regeneračný sprchovací gél lactourea, 500 ml",
+        "brand": "Lactovit",
+        "title": "Regeneračný sprchovací gél lactourea, 500 ml",
+        "price": 2.95,
+        "unit_info": "500 ml (0,59 € za 100 ml)",
+        "category": "sprchovanie",
+        "images": [
+            "8595059740301.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2079136\/lactovit-regeneracny-sprchovaci-gel-lactourea"
+    },
+    {
+        "ean": "4008233172118",
+        "name": "Kneipp Pena do kúpeľa Goodbye Stress, 400 ml",
+        "brand": "Kneipp",
+        "title": "Pena do kúpeľa Goodbye Stress, 400 ml",
+        "price": 4.95,
+        "unit_info": "400 ml (1,24 € za 100 ml)",
+        "category": "sprchovanie",
+        "images": [
+            "4008233172118.webp",
+            "4008233172118-1.webp",
+            "4008233172118-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1571170\/kneipp-pena-do-kupela-goodbye-stress"
+    },
+    {
+        "ean": "4008233119922",
+        "name": "Kneipp Aromatická pena do kúpeľa Čas snívania levanduľa, vanilka, 400 ml",
+        "brand": "Kneipp",
+        "title": "Aromatická pena do kúpeľa Čas snívania levanduľa, vanilka, 400 ml",
+        "price": 4.95,
+        "unit_info": "400 ml (1,24 € za 100 ml)",
+        "category": "sprchovanie",
+        "images": [
+            "4008233119922.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1361316\/kneipp-aromaticka-pena-do-kupela-cas-snivania-levandula-vanilka"
+    },
+    {
+        "ean": "9005800369143",
+        "name": "NIVEA BABY Detské telové mlieko, 500 ml",
+        "brand": "NIVEA BABY",
+        "title": "Detské telové mlieko, 500 ml",
+        "price": 5.95,
+        "unit_info": "500 ml (1,19 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "9005800369143.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032032\/nivea-baby-detske-telove-mlieko"
+    },
+    {
+        "ean": "5901887040125",
+        "name": "ziaja Samoopaľovacie telové mlieko cupuaçu, 300 ml",
+        "brand": "ziaja",
+        "title": "Samoopaľovacie telové mlieko cupuaçu, 300 ml",
+        "price": 6.95,
+        "unit_info": "300 ml (2,32 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "5901887040125.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111749\/ziaja-samoopalovacie-telove-mlieko-cupuacu"
+    },
+    {
+        "ean": "8411135011540",
+        "name": "Lactovit Regeneračné telové mlieko lactourea, 400 ml",
+        "brand": "Lactovit",
+        "title": "Regeneračné telové mlieko lactourea, 400 ml",
+        "price": 4.95,
+        "unit_info": "400 ml (1,24 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8411135011540.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3157223\/lactovit-regeneracne-telove-mlieko-lactourea"
+    },
+    {
+        "ean": "8592297012290",
+        "name": "Indulona Detské telové mlieko ATOPIREDU, 400 ml",
+        "brand": "Indulona",
+        "title": "Detské telové mlieko ATOPIREDU, 400 ml",
+        "price": 7.95,
+        "unit_info": "400 ml (1,99 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8592297012290.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064845\/indulona-detske-telove-mlieko-atopiredu"
+    },
+    {
+        "ean": "8592297006725",
+        "name": "Indulona Hydratačné telové mlieko Original, 400 ml",
+        "brand": "Indulona",
+        "title": "Hydratačné telové mlieko Original, 400 ml",
+        "price": 5.65,
+        "unit_info": "400 ml (1,41 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8592297006725.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2121159\/indulona-hydratacne-telove-mlieko-original"
+    },
+    {
+        "ean": "3574661391366",
+        "name": "Neutrogena Hydratačný telový krém Hydro Boost, 400 ml",
+        "brand": "Neutrogena",
+        "title": "Hydratačný telový krém Hydro Boost, 400 ml",
+        "price": 6.95,
+        "unit_info": "400 ml (1,74 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "3574661391366.webp",
+            "3574661391366-1.webp",
+            "3574661391366-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2101152\/neutrogena-hydratacny-telovy-krem-hydro-boost"
+    },
+    {
+        "ean": "4103040122452",
+        "name": "sebamed baby Detský telový krém, 200 ml",
+        "brand": "sebamed baby",
+        "title": "Detský telový krém, 200 ml",
+        "price": 6.95,
+        "unit_info": "200 ml (3,48 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "4103040122452.webp",
+            "4103040122452-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2003576\/sebamed-baby-detsky-telovy-krem"
+    },
+    {
+        "ean": "8411135011526",
+        "name": "Lactovit Spevňujúce telové mlieko lactourea, 400 ml",
+        "brand": "Lactovit",
+        "title": "Spevňujúce telové mlieko lactourea, 400 ml",
+        "price": 4.95,
+        "unit_info": "400 ml (1,24 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8411135011526.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3157232\/lactovit-spevnujuce-telove-mlieko-lactourea"
+    },
+    {
+        "ean": "8592297006732",
+        "name": "Indulona Vyživujúce telové mlieko Vzácne oleje, 400 ml",
+        "brand": "Indulona",
+        "title": "Vyživujúce telové mlieko Vzácne oleje, 400 ml",
+        "price": 5.65,
+        "unit_info": "400 ml (1,41 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8592297006732.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2121161\/indulona-vyzivujuce-telove-mlieko-vzacne-oleje"
+    },
+    {
+        "ean": "8592297009702",
+        "name": "Indulona Krém na ruky Original 24H, 75 ml",
+        "brand": "Indulona",
+        "title": "Krém na ruky Original 24H, 75 ml",
+        "price": 1.95,
+        "unit_info": "75 ml (2,60 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8592297009702.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029685\/indulona-krem-na-ruky-original-24h"
+    },
+    {
+        "ean": "4059729619488",
+        "name": "essence Krém na ruky Juicy Nail, 30 ml",
+        "brand": "essence",
+        "title": "Krém na ruky Juicy Nail, 30 ml",
+        "price": 2.75,
+        "unit_info": "",
+        "category": "telova-kozmetika",
+        "images": [
+            "4059729619488.webp",
+            "4059729619488-1.webp",
+            "4059729619488-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3150112\/essence-krem-na-ruky-juicy-nail"
+    },
+    {
+        "ean": "8592297009689",
+        "name": "Indulona Krém na ruky Nechtíková 24H, 75 ml",
+        "brand": "Indulona",
+        "title": "Krém na ruky Nechtíková 24H, 75 ml",
+        "price": 1.95,
+        "unit_info": "75 ml (2,60 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8592297009689.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029686\/indulona-krem-na-ruky-nechtikova-24h"
+    },
+    {
+        "ean": "8590031098128",
+        "name": "Dermacol Regeneračný krém na ruky SOS Repair, 75 ml",
+        "brand": "Dermacol",
+        "title": "Regeneračný krém na ruky SOS Repair, 75 ml",
+        "price": 2.65,
+        "unit_info": "75 ml (3,53 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8590031098128.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2084989\/dermacol-regeneracny-krem-na-ruky-sos-repair"
+    },
+    {
+        "ean": "3574661800776",
+        "name": "Neutrogena Krém na ruky Intense Repair CICA 4v1, 50 ml",
+        "brand": "Neutrogena",
+        "title": "Krém na ruky Intense Repair CICA 4v1, 50 ml",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "telova-kozmetika",
+        "images": [
+            "3574661800776.webp",
+            "3574661800776-1.webp",
+            "3574661800776-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2973566\/neutrogena-krem-na-ruky-intense-repair-cica-4v1"
+    },
+    {
+        "ean": "3600551164229",
+        "name": "Mixa Koncentrovaný krém na ruky Cica Repair+, 50 ml",
+        "brand": "Mixa",
+        "title": "Koncentrovaný krém na ruky Cica Repair+, 50 ml",
+        "price": 4.15,
+        "unit_info": "",
+        "category": "telova-kozmetika",
+        "images": [
+            "3600551164229.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3067372\/mixa-koncentrovany-krem-na-ruky-cica-repair"
+    },
+    {
+        "ean": "3600542561396",
+        "name": "GARNIER Krém na extra suchú pokožku rúk Hand Repair, 75 ml",
+        "brand": "GARNIER",
+        "title": "Krém na extra suchú pokožku rúk Hand Repair, 75 ml",
+        "price": 4.25,
+        "unit_info": "75 ml (5,67 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "3600542561396.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2030101\/garnier-krem-na-extra-suchu-pokozku-ruk-hand-repair"
+    },
+    {
+        "ean": "3574660412277",
+        "name": "Neutrogena Krém na ruky Fast Absorbing, 75 ml",
+        "brand": "Neutrogena",
+        "title": "Krém na ruky Fast Absorbing, 75 ml",
+        "price": 3.95,
+        "unit_info": "75 ml (5,27 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "3574660412277.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2025386\/neutrogena-krem-na-ruky-fast-absorbing"
+    },
+    {
+        "ean": "8595003120562",
+        "name": "Dermacol Krém na ruky Almond, 150 ml",
+        "brand": "Dermacol",
+        "title": "Krém na ruky Almond, 150 ml",
+        "price": 3.65,
+        "unit_info": "150 ml (2,43 € za 100 ml)",
+        "category": "telova-kozmetika",
+        "images": [
+            "8595003120562.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2125756\/dermacol-krem-na-ruky-almond"
+    },
+    {
+        "ean": "80453000",
+        "name": "BOROTALCO Guľôčkový antiperspirant Original, 50 ml",
+        "brand": "BOROTALCO",
+        "title": "Guľôčkový antiperspirant Original, 50 ml",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "80453000.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1850683\/borotalco-gulockovy-antiperspirant-original"
+    },
+    {
+        "ean": "80816614",
+        "name": "BOROTALCO Dámsky guľôčkový dezodorant Soft, 50 ml",
+        "brand": "BOROTALCO",
+        "title": "Dámsky guľôčkový dezodorant Soft, 50 ml",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "80816614.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1914783\/borotalco-damsky-gulockovy-dezodorant-soft"
+    },
+    {
+        "ean": "80844044",
+        "name": "BOROTALCO Guľôčkový antiperspirant Invisible, 50 ml",
+        "brand": "BOROTALCO",
+        "title": "Guľôčkový antiperspirant Invisible, 50 ml",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "80844044.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1855435\/borotalco-gulockovy-antiperspirant-invisible"
+    },
+    {
+        "ean": "80945819",
+        "name": "BOROTALCO Guľôčkový antiperspirant Active Citrus & Lime fresh, 50 ml",
+        "brand": "BOROTALCO",
+        "title": "Guľôčkový antiperspirant Active Citrus & Lime fresh, 50 ml",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "80945819.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1901200\/borotalco-gulockovy-antiperspirant-active-citrus-lime-fresh"
+    },
+    {
+        "ean": "4001638095235",
+        "name": "WELEDA Guľôčkový dezodorant Citrus 24h, 50 ml",
+        "brand": "WELEDA",
+        "title": "Guľôčkový dezodorant Citrus 24h, 50 ml",
+        "price": 6.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "4001638095235.webp",
+            "4001638095235-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1502710\/weleda-gulockovy-dezodorant-citrus-24h"
+    },
+    {
+        "ean": "42283409",
+        "name": "NIVEA Dámsky guľôčkový dezodorant fresh comfort, 50 ml",
+        "brand": "NIVEA",
+        "title": "Dámsky guľôčkový dezodorant fresh comfort, 50 ml",
+        "price": 3.25,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "42283409.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2081852\/nivea-damsky-gulockovy-dezodorant-fresh-comfort"
+    },
+    {
+        "ean": "4001638095228",
+        "name": "WELEDA Pánsky guľôčkový dezodorant For Men 24h, 50 ml",
+        "brand": "WELEDA",
+        "title": "Pánsky guľôčkový dezodorant For Men 24h, 50 ml",
+        "price": 7.45,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "4001638095228.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1878868\/weleda-pansky-gulockovy-dezodorant-for-men-24h"
+    },
+    {
+        "ean": "8002410040388",
+        "name": "BOROTALCO Dezodorant sprej Original, 150 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant sprej Original, 150 ml",
+        "price": 3.95,
+        "unit_info": "150 ml (2,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8002410040388.webp",
+            "8002410040388-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1850681\/borotalco-dezodorant-sprej-original"
+    },
+    {
+        "ean": "8002410041866",
+        "name": "BOROTALCO Dezodorant sprej Invisible, 150 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant sprej Invisible, 150 ml",
+        "price": 3.95,
+        "unit_info": "150 ml (2,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8002410041866.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1850682\/borotalco-dezodorant-sprej-invisible"
+    },
+    {
+        "ean": "80902027",
+        "name": "BOROTALCO Dezodorant sprej Original, 45 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant sprej Original, 45 ml",
+        "price": 3.25,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "80902027.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1871807\/borotalco-dezodorant-sprej-original"
+    },
+    {
+        "ean": "8002410043006",
+        "name": "BOROTALCO Dezodorant sprej Intensive, 150 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant sprej Intensive, 150 ml",
+        "price": 3.95,
+        "unit_info": "150 ml (2,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8002410043006.webp",
+            "8002410043006-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1870415\/borotalco-dezodorant-sprej-intensive"
+    },
+    {
+        "ean": "8002410042214",
+        "name": "BOROTALCO Dezodorant sprej Invisible Fresh, 150 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant sprej Invisible Fresh, 150 ml",
+        "price": 3.95,
+        "unit_info": "150 ml (2,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8002410042214.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1868218\/borotalco-dezodorant-sprej-invisible-fresh"
+    },
+    {
+        "ean": "9005800282688",
+        "name": "NIVEA Dámsky antiperspirant v spreji Black & White Invisible Clear, 200 ml",
+        "brand": "NIVEA",
+        "title": "Dámsky antiperspirant v spreji Black & White Invisible Clear, 200 ml",
+        "price": 3.95,
+        "unit_info": "200 ml (1,98 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "9005800282688.webp",
+            "9005800282688-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2024778\/nivea-damsky-antiperspirant-v-spreji-black-white-invisible-clear"
+    },
+    {
+        "ean": "8584057048755",
+        "name": "Dove Men+Care Darčekové balenie Refresh+care, 1 ks",
+        "brand": "Dove Men+Care",
+        "title": "Darčekové balenie Refresh+care, 1 ks",
+        "price": 10.95,
+        "unit_info": "",
+        "category": "deodoranty",
+        "images": [
+            "8584057048755.webp",
+            "8584057048755-1.webp",
+            "8584057048755-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3170844\/dove-men-care-darcekove-balenie-refresh-care"
+    },
+    {
+        "ean": "8720181570452",
+        "name": "Dove Men+Care Pánsky antiperspirant v spreji Extra Fresh, 150 ml",
+        "brand": "Dove Men+Care",
+        "title": "Pánsky antiperspirant v spreji Extra Fresh, 150 ml",
+        "price": 2.45,
+        "unit_info": "150 ml (1,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8720181570452.webp",
+            "8720181570452-1.webp",
+            "8720181570452-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2049248\/dove-men-care-pansky-antiperspirant-v-spreji-extra-fresh"
+    },
+    {
+        "ean": "8002410046595",
+        "name": "BOROTALCO Dezodorant v spreji Fresh Non-Stop Extra Dry & Fragrance Powder Fresh, 150 ml",
+        "brand": "BOROTALCO",
+        "title": "Dezodorant v spreji Fresh Non-Stop Extra Dry & Fragrance Powder Fresh, 150 ml",
+        "price": 3.95,
+        "unit_info": "150 ml (2,63 € za 100 ml)",
+        "category": "deodoranty",
+        "images": [
+            "8002410046595.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3064037\/borotalco-dezodorant-v-spreji-fresh-non-stop-extra-dry-fragrance-powder-fresh"
+    },
+    {
+        "ean": "5997321781235",
+        "name": "Dettol Tekuté mydlo Kids Dobrodruh Aloe vera - náhradná náplň, 250 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo Kids Dobrodruh Aloe vera - náhradná náplň, 250 ml",
+        "price": 3.95,
+        "unit_info": "250 ml (1,58 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5997321781235.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2097663\/dettol-tekute-mydlo-kids-dobrodruh-aloe-vera-nahradna-napln"
+    },
+    {
+        "ean": "5208070003791",
+        "name": "Dettol Tekuté mydlo Aloe & Bambus - náhradná náplň, 500 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo Aloe & Bambus - náhradná náplň, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5208070003791.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2092407\/dettol-tekute-mydlo-aloe-bambus-nahradna-napln"
+    },
+    {
+        "ean": "5997321781242",
+        "name": "Dettol Tekuté mydlo Kids Bavič Citrus - náhradná náplň, 250 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo Kids Bavič Citrus - náhradná náplň, 250 ml",
+        "price": 3.95,
+        "unit_info": "250 ml (1,58 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5997321781242.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2097664\/dettol-tekute-mydlo-kids-bavic-citrus-nahradna-napln"
+    },
+    {
+        "ean": "5900627117783",
+        "name": "Dettol Tekuté mydlo s vôňou lesného ovocia - náhradná náplň, 250 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo s vôňou lesného ovocia - náhradná náplň, 250 ml",
+        "price": 3.95,
+        "unit_info": "250 ml (1,58 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5900627117783.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2970438\/dettol-tekute-mydlo-s-vonou-lesneho-ovocia-nahradna-napln"
+    },
+    {
+        "ean": "5201314185574",
+        "name": "Indulona Ošetrujúce tekuté mydlo Original, náhradná náplň, 500 ml",
+        "brand": "Indulona",
+        "title": "Ošetrujúce tekuté mydlo Original, náhradná náplň, 500 ml",
+        "price": 2.95,
+        "unit_info": "500 ml (0,59 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5201314185574.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2973277\/indulona-osetrujuce-tekute-mydlo-original-nahradna-napln"
+    },
+    {
+        "ean": "5208070003807",
+        "name": "Dettol Tekuté mydlo Levanduľa - náhradná náplň, 500 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo Levanduľa - náhradná náplň, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5208070003807.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2937883\/dettol-tekute-mydlo-levandula-nahradna-napln"
+    },
+    {
+        "ean": "5997321780344",
+        "name": "Dettol Tekuté mydlo Aloe vera a bambus, náplň do bezdotykového dávkovača, 250 ml",
+        "brand": "Dettol",
+        "title": "Tekuté mydlo Aloe vera a bambus, náplň do bezdotykového dávkovača, 250 ml",
+        "price": 3.95,
+        "unit_info": "250 ml (1,58 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "5997321780344.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2068991\/dettol-tekute-mydlo-aloe-vera-a-bambus-napln-do-bezdotykoveho-davkovaca"
+    },
+    {
+        "ean": "3045206501200",
+        "name": "SANYTOL Antibakteriálne hydratujúce tekuté mydlo Aloe vera & Zelený čaj, 250 ml",
+        "brand": "SANYTOL",
+        "title": "Antibakteriálne hydratujúce tekuté mydlo Aloe vera & Zelený čaj, 250 ml",
+        "price": 2.95,
+        "unit_info": "250 ml (1,18 € za 100 ml)",
+        "category": "mydla",
+        "images": [
+            "3045206501200.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2123579\/sanytol-antibakterialne-hydratujuce-tekute-mydlo-aloe-vera-zeleny-caj"
+    },
+    {
+        "ean": "8720182264664",
+        "name": "Dove Krémové tuhé mydlo Original, 90 g",
+        "brand": "Dove",
+        "title": "Krémové tuhé mydlo Original, 90 g",
+        "price": 1.65,
+        "unit_info": "90 g (1,83 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8720182264664.webp",
+            "8720182264664-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1472572\/dove-kremove-tuhe-mydlo-original"
+    },
+    {
+        "ean": "8693495033411",
+        "name": "Protex Antibakteriálne tuhé mydlo Fresh, 90 g",
+        "brand": "Protex",
+        "title": "Antibakteriálne tuhé mydlo Fresh, 90 g",
+        "price": 1.35,
+        "unit_info": "90 g (1,50 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8693495033411.webp",
+            "8693495033411-1.webp",
+            "8693495033411-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2060140\/protex-antibakterialne-tuhe-mydlo-fresh"
+    },
+    {
+        "ean": "8720182262417",
+        "name": "Dove Krémové tuhé mydlo Pampering, 90 g",
+        "brand": "Dove",
+        "title": "Krémové tuhé mydlo Pampering, 90 g",
+        "price": 1.65,
+        "unit_info": "90 g (1,83 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8720182262417.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1835318\/dove-kremove-tuhe-mydlo-pampering"
+    },
+    {
+        "ean": "8720181717598",
+        "name": "Dove Krémové tuhé mydlo Replenishing, 90 g",
+        "brand": "Dove",
+        "title": "Krémové tuhé mydlo Replenishing, 90 g",
+        "price": 1.65,
+        "unit_info": "90 g (1,83 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8720181717598.webp",
+            "8720181717598-1.webp",
+            "8720181717598-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3094920\/dove-kremove-tuhe-mydlo-replenishing"
+    },
+    {
+        "ean": "8718951302846",
+        "name": "Protex Tuhé mydlo Deep Clean, 90 g",
+        "brand": "Protex",
+        "title": "Tuhé mydlo Deep Clean, 90 g",
+        "price": 1.35,
+        "unit_info": "90 g (1,50 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8718951302846.webp",
+            "8718951302846-1.webp",
+            "8718951302846-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2118476\/protex-tuhe-mydlo-deep-clean"
+    },
+    {
+        "ean": "4103040113672",
+        "name": "sebamed baby Detské tuhé mydlo, 100 g",
+        "brand": "sebamed baby",
+        "title": "Detské tuhé mydlo, 100 g",
+        "price": 2.95,
+        "unit_info": "",
+        "category": "mydla",
+        "images": [
+            "4103040113672.webp",
+            "4103040113672-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2000974\/sebamed-baby-detske-tuhe-mydlo"
+    },
+    {
+        "ean": "8720181481529",
+        "name": "Dove Krémové tuhé mydlo Original, 360 g",
+        "brand": "Dove",
+        "title": "Krémové tuhé mydlo Original, 360 g",
+        "price": 5.65,
+        "unit_info": "360 g (1,57 € za 100 g)",
+        "category": "mydla",
+        "images": [
+            "8720181481529.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2557948\/dove-kremove-tuhe-mydlo-original"
+    },
+    {
+        "ean": "9000101735192",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 5-0 stredne hnedý, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 5-0 stredne hnedý, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101735192.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134051\/palette-color-shampoo-farba-na-vlasy-5-0-stredne-hnedy"
+    },
+    {
+        "ean": "9000101734898",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 3-0 tmavočokoládový, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 3-0 tmavočokoládový, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101734898.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134092\/palette-color-shampoo-farba-na-vlasy-3-0-tmavocokoladovy"
+    },
+    {
+        "ean": "9000101735017",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 4-0 tmavohnedý, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 4-0 tmavohnedý, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101735017.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3120110\/palette-color-shampoo-farba-na-vlasy-4-0-tmavohnedy"
+    },
+    {
+        "ean": "9000101734775",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 1-0 čierny, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 1-0 čierny, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101734775.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134091\/palette-color-shampoo-farba-na-vlasy-1-0-cierny"
+    },
+    {
+        "ean": "9000101735314",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 6-0 svetlo hnedý, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 6-0 svetlo hnedý, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101735314.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134087\/palette-color-shampoo-farba-na-vlasy-6-0-svetlo-hnedy"
+    },
+    {
+        "ean": "9000101735499",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 8-0 stredne plavý, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 8-0 stredne plavý, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101735499.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134090\/palette-color-shampoo-farba-na-vlasy-8-0-stredne-plavy"
+    },
+    {
+        "ean": "9000101734959",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 3-65 sametovohnedý, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 3-65 sametovohnedý, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101734959.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134073\/palette-color-shampoo-farba-na-vlasy-3-65-sametovohnedy"
+    },
+    {
+        "ean": "9000101735130",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 4-99 bordó, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 4-99 bordó, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101735130.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134088\/palette-color-shampoo-farba-na-vlasy-4-99-bordo"
+    },
+    {
+        "ean": "9000101734836",
+        "name": "Palette COLOR Shampoo Farba na vlasy - 1-1 modročierny, 1 ks",
+        "brand": "Palette COLOR Shampoo",
+        "title": "Farba na vlasy - 1-1 modročierny, 1 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "sampony",
+        "images": [
+            "9000101734836.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3121230\/palette-color-shampoo-farba-na-vlasy-1-1-modrocierny"
+    },
+    {
+        "ean": "5010724526798",
+        "name": "Batiste Suchý šampón Cherry cheeky cherry, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Cherry cheeky cherry, 200 ml",
+        "price": 4.25,
+        "unit_info": "200 ml (2,13 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724526798.webp",
+            "5010724526798-1.webp",
+            "5010724526798-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1476443\/batiste-suchy-sampon-cherry-cheeky-cherry"
+    },
+    {
+        "ean": "5010724527481",
+        "name": "Batiste Suchý šampón Original classic fresh, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Original classic fresh, 200 ml",
+        "price": 4.25,
+        "unit_info": "200 ml (2,13 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724527481.webp",
+            "5010724527481-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1551780\/batiste-suchy-sampon-original-classic-fresh"
+    },
+    {
+        "ean": "9005800358086",
+        "name": "NIVEA Suchý šampón Fresh Volume Extra Volume, 200 ml",
+        "brand": "NIVEA",
+        "title": "Suchý šampón Fresh Volume Extra Volume, 200 ml",
+        "price": 4.65,
+        "unit_info": "200 ml (2,33 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "9005800358086.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1914802\/nivea-suchy-sampon-fresh-volume-extra-volume"
+    },
+    {
+        "ean": "5010724004104",
+        "name": "Batiste Suchý šampón Sensitive Scalp Fragrance Free, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Sensitive Scalp Fragrance Free, 200 ml",
+        "price": 4.25,
+        "unit_info": "200 ml (2,13 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724004104.webp",
+            "5010724004104-1.webp",
+            "5010724004104-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2725035\/batiste-suchy-sampon-sensitive-scalp-fragrance-free"
+    },
+    {
+        "ean": "5010724528938",
+        "name": "Batiste Suchý šampón Heavenly Volume, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Heavenly Volume, 200 ml",
+        "price": 5.25,
+        "unit_info": "200 ml (2,63 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724528938.webp",
+            "5010724528938-1.webp",
+            "5010724528938-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2098558\/batiste-suchy-sampon-heavenly-volume"
+    },
+    {
+        "ean": "5010724527443",
+        "name": "Batiste Suchý šampón Dark Hair, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Dark Hair, 200 ml",
+        "price": 5.25,
+        "unit_info": "200 ml (2,63 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724527443.webp",
+            "5010724527443-1.webp",
+            "5010724527443-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1435905\/batiste-suchy-sampon-dark-hair"
+    },
+    {
+        "ean": "9005800301556",
+        "name": "NIVEA Suchý šampón Fresh & Mild 3v1, tmavší tón, 200 ml",
+        "brand": "NIVEA",
+        "title": "Suchý šampón Fresh & Mild 3v1, tmavší tón, 200 ml",
+        "price": 4.65,
+        "unit_info": "200 ml (2,33 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "9005800301556.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1545575\/nivea-suchy-sampon-fresh-mild-3v1-tmavsi-ton"
+    },
+    {
+        "ean": "5010724527474",
+        "name": "Batiste Suchý šampón Brunette, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Brunette, 200 ml",
+        "price": 5.25,
+        "unit_info": "200 ml (2,63 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724527474.webp",
+            "5010724527474-1.webp",
+            "5010724527474-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1435909\/batiste-suchy-sampon-brunette"
+    },
+    {
+        "ean": "5010724527375",
+        "name": "Batiste Suchý šampón Blush flirty floral, 200 ml",
+        "brand": "Batiste",
+        "title": "Suchý šampón Blush flirty floral, 200 ml",
+        "price": 4.25,
+        "unit_info": "200 ml (2,13 € za 100 ml)",
+        "category": "sampony",
+        "images": [
+            "5010724527375.webp",
+            "5010724527375-1.webp",
+            "5010724527375-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1476477\/batiste-suchy-sampon-blush-flirty-floral"
+    },
+    {
+        "ean": "5901887035442",
+        "name": "ziaja Posilňujúci kondicionér na vlasy Kozie mlieko, 200 ml",
+        "brand": "ziaja",
+        "title": "Posilňujúci kondicionér na vlasy Kozie mlieko, 200 ml",
+        "price": 3.55,
+        "unit_info": "200 ml (1,78 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "5901887035442.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1893713\/ziaja-posilnujuci-kondicioner-na-vlasy-kozie-mlieko"
+    },
+    {
+        "ean": "4015000886864",
+        "name": "Schwarzkopf GLISS Expresný regeneračný kondicionér na vlasy Total Repair, 200 ml",
+        "brand": "Schwarzkopf GLISS",
+        "title": "Expresný regeneračný kondicionér na vlasy Total Repair, 200 ml",
+        "price": 5.45,
+        "unit_info": "200 ml (2,73 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "4015000886864.webp",
+            "4015000886864-1.webp",
+            "4015000886864-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1534903\/schwarzkopf-gliss-expresny-regeneracny-kondicioner-na-vlasy-total-repair"
+    },
+    {
+        "ean": "9000100662987",
+        "name": "Schwarzkopf GLISS Posilňujúci kondicionér na vlasy Ultimate Repair, 200 ml",
+        "brand": "Schwarzkopf GLISS",
+        "title": "Posilňujúci kondicionér na vlasy Ultimate Repair, 200 ml",
+        "price": 3.85,
+        "unit_info": "200 ml (1,93 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "9000100662987.webp",
+            "9000100662987-1.webp",
+            "9000100662987-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2057629\/schwarzkopf-gliss-posilnujuci-kondicioner-na-vlasy-ultimate-repair"
+    },
+    {
+        "ean": "8700216938839",
+        "name": "PANTENE PRO-V Kondicionér na vlasy Active Nutri-Plex Hydration Recharge, 275 ml",
+        "brand": "PANTENE PRO-V",
+        "title": "Kondicionér na vlasy Active Nutri-Plex Hydration Recharge, 275 ml",
+        "price": 4.95,
+        "unit_info": "275 ml (1,80 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "8700216938839.webp",
+            "8700216938839-1.webp",
+            "8700216938839-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3101851\/pantene-pro-v-kondicioner-na-vlasy-active-nutri-plex-hydration-recharge"
+    },
+    {
+        "ean": "3600542639071",
+        "name": "GARNIER FRUCTIS Kondicionér na vlasy Keratin Sleek N°2, 200 ml",
+        "brand": "GARNIER FRUCTIS",
+        "title": "Kondicionér na vlasy Keratin Sleek N°2, 200 ml",
+        "price": 5.45,
+        "unit_info": "200 ml (2,73 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542639071.webp",
+            "3600542639071-1.webp",
+            "3600542639071-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3067060\/garnier-fructis-kondicioner-na-vlasy-keratin-sleek-n-2"
+    },
+    {
+        "ean": "9000100256087",
+        "name": "Schwarzkopf GLISS Expresný regeneračný kondicionér na vlasy Liquid Silk, 200 ml",
+        "brand": "Schwarzkopf GLISS",
+        "title": "Expresný regeneračný kondicionér na vlasy Liquid Silk, 200 ml",
+        "price": 5.45,
+        "unit_info": "200 ml (2,73 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "9000100256087.webp",
+            "9000100256087-1.webp",
+            "9000100256087-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2724758\/schwarzkopf-gliss-expresny-regeneracny-kondicioner-na-vlasy-liquid-silk"
+    },
+    {
+        "ean": "3600524143916",
+        "name": "L'ORÉAL PARiS ELSEVE Kondicionér na vlasy Glycolic Gloss 11 % Gloss Complex, 150 ml",
+        "brand": "L'ORÉAL PARiS ELSEVE",
+        "title": "Kondicionér na vlasy Glycolic Gloss 11 % Gloss Complex, 150 ml",
+        "price": 7.95,
+        "unit_info": "150 ml (5,30 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600524143916.webp",
+            "3600524143916-1.webp",
+            "3600524143916-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2031540\/l-oreal-paris-elseve-kondicioner-na-vlasy-glycolic-gloss-11-gloss-complex"
+    },
+    {
+        "ean": "3600542656955",
+        "name": "GARNIER FRUCTIS Hydratačný kondicionér na vlasy Curls Method, 200 ml",
+        "brand": "GARNIER FRUCTIS",
+        "title": "Hydratačný kondicionér na vlasy Curls Method, 200 ml",
+        "price": 5.45,
+        "unit_info": "200 ml (2,73 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542656955.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3117940\/garnier-fructis-hydratacny-kondicioner-na-vlasy-curls-method"
+    },
+    {
+        "ean": "9000101776751",
+        "name": "Schwarzkopf GLOSS SUPREME Farbiaca vlasová maska Gloss Supreme - čokoládovo hnedá, 145 ml",
+        "brand": "Schwarzkopf GLOSS SUPREME",
+        "title": "Farbiaca vlasová maska Gloss Supreme - čokoládovo hnedá, 145 ml",
+        "price": 8.45,
+        "unit_info": "145 ml (5,83 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "9000101776751.webp",
+            "9000101776751-1.webp",
+            "9000101776751-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3142961\/schwarzkopf-gloss-supreme-farbiaca-vlasova-maska-gloss-supreme-cokoladovo-hneda"
+    },
+    {
+        "ean": "3600542659017",
+        "name": "GARNIER olia Farbiaca vlasová maska Gloss Expensive Brunette, 150 ml",
+        "brand": "GARNIER olia",
+        "title": "Farbiaca vlasová maska Gloss Expensive Brunette, 150 ml",
+        "price": 6.95,
+        "unit_info": "150 ml (4,63 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542659017.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118826\/garnier-olia-farbiaca-vlasova-maska-gloss-expensive-brunette"
+    },
+    {
+        "ean": "9000101776799",
+        "name": "Schwarzkopf GLOSS SUPREME Farbiaca vlasová maska Gloss Supreme - karamelová, 145 ml",
+        "brand": "Schwarzkopf GLOSS SUPREME",
+        "title": "Farbiaca vlasová maska Gloss Supreme - karamelová, 145 ml",
+        "price": 8.45,
+        "unit_info": "145 ml (5,83 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "9000101776799.webp",
+            "9000101776799-1.webp",
+            "9000101776799-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3142982\/schwarzkopf-gloss-supreme-farbiaca-vlasova-maska-gloss-supreme-karamelova"
+    },
+    {
+        "ean": "3600542659048",
+        "name": "GARNIER olia Farbiaca vlasová maska Gloss Scandi Blonde, 150 ml",
+        "brand": "GARNIER olia",
+        "title": "Farbiaca vlasová maska Gloss Scandi Blonde, 150 ml",
+        "price": 6.95,
+        "unit_info": "150 ml (4,63 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542659048.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118832\/garnier-olia-farbiaca-vlasova-maska-gloss-scandi-blonde"
+    },
+    {
+        "ean": "9000101776898",
+        "name": "Schwarzkopf GLOSS SUPREME Farbiaca vlasová maska Gloss Supreme - červená, 145 ml",
+        "brand": "Schwarzkopf GLOSS SUPREME",
+        "title": "Farbiaca vlasová maska Gloss Supreme - červená, 145 ml",
+        "price": 8.45,
+        "unit_info": "145 ml (5,83 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "9000101776898.webp",
+            "9000101776898-1.webp",
+            "9000101776898-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3142983\/schwarzkopf-gloss-supreme-farbiaca-vlasova-maska-gloss-supreme-cervena"
+    },
+    {
+        "ean": "3600542659031",
+        "name": "GARNIER olia Farbiaca vlasová maska Gloss Old Money Blonde, 150 ml",
+        "brand": "GARNIER olia",
+        "title": "Farbiaca vlasová maska Gloss Old Money Blonde, 150 ml",
+        "price": 6.95,
+        "unit_info": "150 ml (4,63 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542659031.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118827\/garnier-olia-farbiaca-vlasova-maska-gloss-old-money-blonde"
+    },
+    {
+        "ean": "3600542659024",
+        "name": "GARNIER olia Farbiaca vlasová maska Gloss Cowboy Copper, 150 ml",
+        "brand": "GARNIER olia",
+        "title": "Farbiaca vlasová maska Gloss Cowboy Copper, 150 ml",
+        "price": 6.95,
+        "unit_info": "150 ml (4,63 € za 100 ml)",
+        "category": "kondicionery",
+        "images": [
+            "3600542659024.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118818\/garnier-olia-farbiaca-vlasova-maska-gloss-cowboy-copper"
+    },
+    {
+        "ean": "3600542656870",
+        "name": "GARNIER FRUCTIS Sprej na vlasy pre dokonalé uhladenie Diamond Sleek, 150 ml",
+        "brand": "GARNIER FRUCTIS",
+        "title": "Sprej na vlasy pre dokonalé uhladenie Diamond Sleek, 150 ml",
+        "price": 7.45,
+        "unit_info": "150 ml (4,97 € za 100 ml)",
+        "category": "styling",
+        "images": [
+            "3600542656870.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118749\/garnier-fructis-sprej-na-vlasy-pre-dokonale-uhladenie-diamond-sleek"
+    },
+    {
+        "ean": "8001841914244",
+        "name": "PANTENE PRO-V Bezoplachový sprej na vlasy Hydration SOS s kokosom, 150 ml",
+        "brand": "PANTENE PRO-V",
+        "title": "Bezoplachový sprej na vlasy Hydration SOS s kokosom, 150 ml",
+        "price": 5.15,
+        "unit_info": "150 ml (3,43 € za 100 ml)",
+        "category": "styling",
+        "images": [
+            "8001841914244.webp",
+            "8001841914244-1.webp",
+            "8001841914244-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2026977\/pantene-pro-v-bezoplachovy-sprej-na-vlasy-hydration-sos-s-kokosom"
+    },
+    {
+        "ean": "9000101744408",
+        "name": "Schwarzkopf taft Texturizačný stylingový sprej na vlasy Aloe Boost, 150 ml",
+        "brand": "Schwarzkopf taft",
+        "title": "Texturizačný stylingový sprej na vlasy Aloe Boost, 150 ml",
+        "price": 4.85,
+        "unit_info": "150 ml (3,23 € za 100 ml)",
+        "category": "styling",
+        "images": [
+            "9000101744408.webp",
+            "9000101744408-1.webp",
+            "9000101744408-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3043080\/schwarzkopf-taft-texturizacny-stylingovy-sprej-na-vlasy-aloe-boost"
+    },
+    {
+        "ean": "9000101775624",
+        "name": "Schwarzkopf taft Stylingový sprej na vlasy Aloe Boost, 150 ml",
+        "brand": "Schwarzkopf taft",
+        "title": "Stylingový sprej na vlasy Aloe Boost, 150 ml",
+        "price": 6.55,
+        "unit_info": "150 ml (4,37 € za 100 ml)",
+        "category": "styling",
+        "images": [
+            "9000101775624.webp",
+            "9000101775624-1.webp",
+            "9000101775624-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3117058\/schwarzkopf-taft-stylingovy-sprej-na-vlasy-aloe-boost"
+    },
+    {
+        "ean": "5037156299427",
+        "name": "John Frieda Sprej na vlasy Pro Filler+, 150 ml",
+        "brand": "John Frieda",
+        "title": "Sprej na vlasy Pro Filler+, 150 ml",
+        "price": 10.95,
+        "unit_info": "150 ml (7,30 € za 100 ml)",
+        "category": "styling",
+        "images": [
+            "5037156299427.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3123541\/john-frieda-sprej-na-vlasy-pro-filler"
+    },
+    {
+        "ean": "3600524076061",
+        "name": "L'ORÉAL PARiS REVITALIFT Čistiaca pleťová pena Revitalift Vitamin C + Salicylic Acid, 150 ml",
+        "brand": "L'ORÉAL PARiS REVITALIFT",
+        "title": "Čistiaca pleťová pena Revitalift Vitamin C + Salicylic Acid, 150 ml",
+        "price": 7.95,
+        "unit_info": "150 ml (5,30 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "3600524076061.webp",
+            "3600524076061-1.webp",
+            "3600524076061-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029913\/l-oreal-paris-revitalift-cistiaca-pletova-pena-revitalift-vitamin-c-salicylic-acid"
+    },
+    {
+        "ean": "9005800393827",
+        "name": "NIVEA Ošetrujúca čistiaca pleťová pena, 150 ml",
+        "brand": "NIVEA",
+        "title": "Ošetrujúca čistiaca pleťová pena, 150 ml",
+        "price": 5.45,
+        "unit_info": "150 ml (3,63 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "9005800393827.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3167170\/nivea-osetrujuca-cistiaca-pletova-pena"
+    },
+    {
+        "ean": "4005900289025",
+        "name": "NIVEA Osviežujúca čistiaca pleťová pena, 150 ml",
+        "brand": "NIVEA",
+        "title": "Osviežujúca čistiaca pleťová pena, 150 ml",
+        "price": 5.45,
+        "unit_info": "150 ml (3,63 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "4005900289025.webp",
+            "4005900289025-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3167191\/nivea-osviezujuca-cistiaca-pletova-pena"
+    },
+    {
+        "ean": "3574661471181",
+        "name": "Neutrogena Micelárna voda Hydro Boost 3v1, 400 ml",
+        "brand": "Neutrogena",
+        "title": "Micelárna voda Hydro Boost 3v1, 400 ml",
+        "price": 5.95,
+        "unit_info": "400 ml (1,49 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "3574661471181.webp",
+            "3574661471181-1.webp",
+            "3574661471181-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2107326\/neutrogena-micelarna-voda-hydro-boost-3v1"
+    },
+    {
+        "ean": "3600550476040",
+        "name": "Mixa Micelárna voda Optimal Tolerance, 400 ml",
+        "brand": "Mixa",
+        "title": "Micelárna voda Optimal Tolerance, 400 ml",
+        "price": 7.95,
+        "unit_info": "400 ml (1,99 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "3600550476040.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2076624\/mixa-micelarna-voda-optimal-tolerance"
+    },
+    {
+        "ean": "9005800297606",
+        "name": "NIVEA Dvojfázová micelárna voda Waterproof Expert, 400 ml",
+        "brand": "NIVEA",
+        "title": "Dvojfázová micelárna voda Waterproof Expert, 400 ml",
+        "price": 6.45,
+        "unit_info": "400 ml (1,61 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "9005800297606.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1722910\/nivea-dvojfazova-micelarna-voda-waterproof-expert"
+    },
+    {
+        "ean": "9005800391465",
+        "name": "NIVEA Dvojfázová micelárna voda Brightening, 400 ml",
+        "brand": "NIVEA",
+        "title": "Dvojfázová micelárna voda Brightening, 400 ml",
+        "price": 6.45,
+        "unit_info": "400 ml (1,61 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "9005800391465.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1923695\/nivea-dvojfazova-micelarna-voda-brightening"
+    },
+    {
+        "ean": "3600541940550",
+        "name": "GARNIER SKIN NATURALS Micelárna voda na citlivú pleť 3v1, 700 ml",
+        "brand": "GARNIER SKIN NATURALS",
+        "title": "Micelárna voda na citlivú pleť 3v1, 700 ml",
+        "price": 6.95,
+        "unit_info": "700 ml (0,99 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "3600541940550.webp",
+            "3600541940550-1.webp",
+            "3600541940550-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2114091\/garnier-skin-naturals-micelarna-voda-na-citlivu-plet-3v1"
+    },
+    {
+        "ean": "3600542081351",
+        "name": "GARNIER SKIN NATURALS Micelárna voda 3v1, 100 ml",
+        "brand": "GARNIER SKIN NATURALS",
+        "title": "Micelárna voda 3v1, 100 ml",
+        "price": 2.95,
+        "unit_info": "",
+        "category": "cistenie-plete",
+        "images": [
+            "3600542081351.webp",
+            "3600542081351-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2098771\/garnier-skin-naturals-micelarna-voda-3v1"
+    },
+    {
+        "ean": "3600542382885",
+        "name": "GARNIER SKIN ACTIVE Micelárna voda na citlivú pleť 3v1, 200 ml",
+        "brand": "GARNIER SKIN ACTIVE",
+        "title": "Micelárna voda na citlivú pleť 3v1, 200 ml",
+        "price": 4.95,
+        "unit_info": "200 ml (2,48 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "3600542382885.webp",
+            "3600542382885-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2123856\/garnier-skin-active-micelarna-voda-na-citlivu-plet-3v1"
+    },
+    {
+        "ean": "9005800395838",
+        "name": "NIVEA Upokojujúca micelárna voda pre citlivú pleť, 400 ml",
+        "brand": "NIVEA",
+        "title": "Upokojujúca micelárna voda pre citlivú pleť, 400 ml",
+        "price": 6.45,
+        "unit_info": "400 ml (1,61 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "9005800395838.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1898860\/nivea-upokojujuca-micelarna-voda-pre-citlivu-plet"
+    },
+    {
+        "ean": "9005800397504",
+        "name": "NIVEA Dvojfázová čistiaca micelárna voda Rose Touch, 400 ml",
+        "brand": "NIVEA",
+        "title": "Dvojfázová čistiaca micelárna voda Rose Touch, 400 ml",
+        "price": 6.45,
+        "unit_info": "400 ml (1,61 € za 100 ml)",
+        "category": "cistenie-plete",
+        "images": [
+            "9005800397504.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1913385\/nivea-dvojfazova-cistiaca-micelarna-voda-rose-touch"
+    },
+    {
+        "ean": "9005800396903",
+        "name": "NIVEA Vyživujúci denný pleťový krém 48h Caring SPF 30, 50 ml",
+        "brand": "NIVEA",
+        "title": "Vyživujúci denný pleťový krém 48h Caring SPF 30, 50 ml",
+        "price": 6.45,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "9005800396903.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3065625\/nivea-vyzivujuci-denny-pletovy-krem-48h-caring-spf-30"
+    },
+    {
+        "ean": "3600523982745",
+        "name": "L'ORÉAL PARiS REVITALIFT Denný pleťový krém Revitalift Filler [+Hyaluronic Acid], 50 ml",
+        "brand": "L'ORÉAL PARiS REVITALIFT",
+        "title": "Denný pleťový krém Revitalift Filler [+Hyaluronic Acid], 50 ml",
+        "price": 13.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3600523982745.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2123858\/l-oreal-paris-revitalift-denny-pletovy-krem-revitalift-filler-hyaluronic-acid"
+    },
+    {
+        "ean": "3600551153292",
+        "name": "Mixa Denný pleťový krém Invisible Hyaluronic Acid SPF 50, 50 ml",
+        "brand": "Mixa",
+        "title": "Denný pleťový krém Invisible Hyaluronic Acid SPF 50, 50 ml",
+        "price": 13.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3600551153292.webp",
+            "3600551153292-1.webp",
+            "3600551153292-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2561878\/mixa-denny-pletovy-krem-invisible-hyaluronic-acid-spf-50"
+    },
+    {
+        "ean": "9005800396880",
+        "name": "NIVEA Osviežujúci denný pleťový krém Refreshing SPF 30, 50 ml",
+        "brand": "NIVEA",
+        "title": "Osviežujúci denný pleťový krém Refreshing SPF 30, 50 ml",
+        "price": 6.45,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "9005800396880.webp",
+            "9005800396880-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3065597\/nivea-osviezujuci-denny-pletovy-krem-refreshing-spf-30"
+    },
+    {
+        "ean": "9005800390758",
+        "name": "NIVEA Denný pleťový krém proti vráskam Q10 Power Multi Protective SPF 30, 50 ml",
+        "brand": "NIVEA",
+        "title": "Denný pleťový krém proti vráskam Q10 Power Multi Protective SPF 30, 50 ml",
+        "price": 9.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "9005800390758.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1364133\/nivea-denny-pletovy-krem-proti-vraskam-q10-power-multi-protective-spf-30"
+    },
+    {
+        "ean": "4001638580229",
+        "name": "WELEDA Vyživujúci denný pleťový krém Skin Food, 40 ml",
+        "brand": "WELEDA",
+        "title": "Vyživujúci denný pleťový krém Skin Food, 40 ml",
+        "price": 17.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "4001638580229.webp",
+            "4001638580229-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028565\/weleda-vyzivujuci-denny-pletovy-krem-skin-food"
+    },
+    {
+        "ean": "3600540554789",
+        "name": "GARNIER SKIN NATURALS Zjemňujúci denný pleťový krém Rose, 50 ml",
+        "brand": "GARNIER SKIN NATURALS",
+        "title": "Zjemňujúci denný pleťový krém Rose, 50 ml",
+        "price": 5.65,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3600540554789.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2002876\/garnier-skin-naturals-zjemnujuci-denny-pletovy-krem-rose"
+    },
+    {
+        "ean": "9005800403991",
+        "name": "NIVEA Spevňujúci denný pleťový krém proti vráskam Q10 Power, 50 ml",
+        "brand": "NIVEA",
+        "title": "Spevňujúci denný pleťový krém proti vráskam Q10 Power, 50 ml",
+        "price": 9.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "9005800403991.webp",
+            "9005800403991-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2036691\/nivea-spevnujuci-denny-pletovy-krem-proti-vraskam-q10-power"
+    },
+    {
+        "ean": "8592807611920",
+        "name": "Mixa Denný a nočný pleťový krém Hyalurogel, 100 ml",
+        "brand": "Mixa",
+        "title": "Denný a nočný pleťový krém Hyalurogel, 100 ml",
+        "price": 16.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "8592807611920.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2117439\/mixa-denny-a-nocny-pletovy-krem-hyalurogel"
+    },
+    {
+        "ean": "3574661720692",
+        "name": "Neutrogena Denný a nočný pleťový krém proti vráskam Retinol Boost, 100 ml",
+        "brand": "Neutrogena",
+        "title": "Denný a nočný pleťový krém proti vráskam Retinol Boost, 100 ml",
+        "price": 21.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3574661720692.webp",
+            "3574661720692-1.webp",
+            "3574661720692-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2026038\/neutrogena-denny-a-nocny-pletovy-krem-proti-vraskam-retinol-boost"
+    },
+    {
+        "ean": "8592807358320",
+        "name": "L'ORÉAL PARiS Denný a nočný pleťový krém Hyaluron Specialist [+HA], 100 ml",
+        "brand": "L'ORÉAL PARiS",
+        "title": "Denný a nočný pleťový krém Hyaluron Specialist [+HA], 100 ml",
+        "price": 17.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "8592807358320.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2117444\/l-oreal-paris-denny-a-nocny-pletovy-krem-hyaluron-specialist-ha"
+    },
+    {
+        "ean": "3600523775651",
+        "name": "L'ORÉAL PARiS Nočný pleťový krém Hyaluron Specialist + HA, 50 ml",
+        "brand": "L'ORÉAL PARiS",
+        "title": "Nočný pleťový krém Hyaluron Specialist + HA, 50 ml",
+        "price": 9.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3600523775651.webp",
+            "3600523775651-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2113694\/l-oreal-paris-nocny-pletovy-krem-hyaluron-specialist-ha"
+    },
+    {
+        "ean": "8595003137508",
+        "name": "Dermacol Intenzívny omladzujúci denný a nočný pleťový krém Collagen+, 100 ml",
+        "brand": "Dermacol",
+        "title": "Intenzívny omladzujúci denný a nočný pleťový krém Collagen+, 100 ml",
+        "price": 13.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "8595003137508.webp",
+            "8595003137508-1.webp",
+            "8595003137508-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119226\/dermacol-intenzivny-omladzujuci-denny-a-nocny-pletovy-krem-collagen"
+    },
+    {
+        "ean": "3600523201419",
+        "name": "L'ORÉAL PARiS REVITALIFT Nočný pleťový krém proti vráskam Revitalift Filler [HA], 50 ml",
+        "brand": "L'ORÉAL PARiS REVITALIFT",
+        "title": "Nočný pleťový krém proti vráskam Revitalift Filler [HA], 50 ml",
+        "price": 13.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "3600523201419.webp",
+            "3600523201419-1.webp",
+            "3600523201419-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2088286\/l-oreal-paris-revitalift-nocny-pletovy-krem-proti-vraskam-revitalift-filler-ha"
+    },
+    {
+        "ean": "8592807710838",
+        "name": "L'ORÉAL PARiS REVITALIFT Denný a nočný pleťový krém proti vráskam Revitalift Filler, 100 ml",
+        "brand": "L'ORÉAL PARiS REVITALIFT",
+        "title": "Denný a nočný pleťový krém proti vráskam Revitalift Filler, 100 ml",
+        "price": 23.95,
+        "unit_info": "",
+        "category": "plet-kremy",
+        "images": [
+            "8592807710838.webp",
+            "8592807710838-1.webp",
+            "8592807710838-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3139793\/l-oreal-paris-revitalift-denny-a-nocny-pletovy-krem-proti-vraskam-revitalift-filler"
+    },
+    {
+        "ean": "3600542385312",
+        "name": "GARNIER SKIN NATURALS Hydratačná textilná pleťová maska Hydra Bomb s granátovým jablkom, 1 ks",
+        "brand": "GARNIER SKIN NATURALS",
+        "title": "Hydratačná textilná pleťová maska Hydra Bomb s granátovým jablkom, 1 ks",
+        "price": 2.95,
+        "unit_info": "",
+        "category": "plet-masky",
+        "images": [
+            "3600542385312.webp",
+            "3600542385312-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2093205\/garnier-skin-naturals-hydratacna-textilna-pletova-maska-hydra-bomb-s-granatovym-jablkom"
+    },
+    {
+        "ean": "3600524259686",
+        "name": "L'ORÉAL PARiS REVITALIFT Hydrogélová pleťová maska Revitalift Glass Skin, 1 ks",
+        "brand": "L'ORÉAL PARiS REVITALIFT",
+        "title": "Hydrogélová pleťová maska Revitalift Glass Skin, 1 ks",
+        "price": 4.95,
+        "unit_info": "",
+        "category": "plet-masky",
+        "images": [
+            "3600524259686.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3118535\/l-oreal-paris-revitalift-hydrogelova-pletova-maska-revitalift-glass-skin"
+    },
+    {
+        "ean": "3600542433303",
+        "name": "GARNIER SKIN NATURALS Pleťové sérum Vitamin C Super Glow, 30 ml",
+        "brand": "GARNIER SKIN NATURALS",
+        "title": "Pleťové sérum Vitamin C Super Glow, 30 ml",
+        "price": 11.45,
+        "unit_info": "",
+        "category": "plet-masky",
+        "images": [
+            "3600542433303.webp",
+            "3600542433303-1.webp",
+            "3600542433303-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2126550\/garnier-skin-naturals-pletove-serum-vitamin-c-super-glow"
+    },
+    {
+        "ean": "6920354836091",
+        "name": "Colgate Bieliaca zubná pasta Whitening, 75 ml",
+        "brand": "Colgate",
+        "title": "Bieliaca zubná pasta Whitening, 75 ml",
+        "price": 1.45,
+        "unit_info": "75 ml (1,93 € za 100 ml)",
+        "category": "zubne-pasty",
+        "images": [
+            "6920354836091.webp",
+            "6920354836091-1.webp",
+            "6920354836091-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2027528\/colgate-bieliaca-zubna-pasta-whitening"
+    },
+    {
+        "ean": "6920354835971",
+        "name": "Colgate Zubná pasta Triple Action, 75 ml",
+        "brand": "Colgate",
+        "title": "Zubná pasta Triple Action, 75 ml",
+        "price": 1.45,
+        "unit_info": "75 ml (1,93 € za 100 ml)",
+        "category": "zubne-pasty",
+        "images": [
+            "6920354835971.webp",
+            "6920354835971-1.webp",
+            "6920354835971-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2027527\/colgate-zubna-pasta-triple-action"
+    },
+    {
+        "ean": "4007965508004",
+        "name": "elmex Detská zubná pasta, 0-6 rokov, 50 ml",
+        "brand": "elmex",
+        "title": "Detská zubná pasta, 0-6 rokov, 50 ml",
+        "price": 3.95,
+        "unit_info": "50 ml (7,90 € za 100 ml)",
+        "category": "zubne-pasty",
+        "images": [
+            "4007965508004.webp",
+            "4007965508004-1.webp",
+            "4007965508004-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1011240\/elmex-detska-zubna-pasta-0-6-rokov"
+    },
+    {
+        "ean": "8718951313835",
+        "name": "Colgate Bieliaca zubná pasta Max White White Crystals, 75 ml",
+        "brand": "Colgate",
+        "title": "Bieliaca zubná pasta Max White White Crystals, 75 ml",
+        "price": 2.45,
+        "unit_info": "75 ml (3,27 € za 100 ml)",
+        "category": "zubne-pasty",
+        "images": [
+            "8718951313835.webp",
+            "8718951313835-1.webp",
+            "8718951313835-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2047694\/colgate-bieliaca-zubna-pasta-max-white-white-crystals"
+    },
+    {
+        "ean": "5054563234209",
+        "name": "SENSODYNE Zubná pasta Extra Whitening - 2 x 75 ml, 150 ml",
+        "brand": "SENSODYNE",
+        "title": "Zubná pasta Extra Whitening - 2 x 75 ml, 150 ml",
+        "price": 5.95,
+        "unit_info": "150 ml (3,97 € za 100 ml)",
+        "category": "zubne-pasty",
+        "images": [
+            "5054563234209.webp",
+            "5054563234209-1.webp",
+            "5054563234209-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2949789\/sensodyne-zubna-pasta-extra-whitening-2-x-75-ml"
+    },
+    {
+        "ean": "5054563265807",
+        "name": "Odol Detská zubná pasta Perlička jahodová chuť 3-6, 50 ml",
+        "brand": "Odol",
+        "title": "Detská zubná pasta Perlička jahodová chuť 3-6, 50 ml",
+        "price": 1.95,
+        "unit_info": "",
+        "category": "zubne-pasty",
+        "images": [
+            "5054563265807.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3087084\/odol-detska-zubna-pasta-perlicka-jahodova-chut-3-6"
+    },
+    {
+        "ean": "8714789966526",
+        "name": "elmex Detská zubná pasta 0 - 6 rokov, 100 ml",
+        "brand": "elmex",
+        "title": "Detská zubná pasta 0 - 6 rokov, 100 ml",
+        "price": 6.95,
+        "unit_info": "",
+        "category": "zubne-pasty",
+        "images": [
+            "8714789966526.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2127586\/elmex-detska-zubna-pasta-0-6-rokov"
+    },
+    {
+        "ean": "8017331097120",
+        "name": "Biorepair Detská zubná pasta Kids 0-6 rokov, jahodová, 50 ml",
+        "brand": "Biorepair",
+        "title": "Detská zubná pasta Kids 0-6 rokov, jahodová, 50 ml",
+        "price": 3.45,
+        "unit_info": "",
+        "category": "zubne-pasty",
+        "images": [
+            "8017331097120.webp",
+            "8017331097120-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2120705\/biorepair-detska-zubna-pasta-kids-0-6-rokov-jahodova"
+    },
+    {
+        "ean": "7612412428094",
+        "name": "CURAPROX Detská zubná kefka Baby 4100 ultra soft, 0-4 roky, 1 ks",
+        "brand": "CURAPROX",
+        "title": "Detská zubná kefka Baby 4100 ultra soft, 0-4 roky, 1 ks",
+        "price": 5.95,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412428094.webp",
+            "7612412428094-1.webp",
+            "7612412428094-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1903619\/curaprox-detska-zubna-kefka-baby-4100-ultra-soft-0-4-roky"
+    },
+    {
+        "ean": "7612412423594",
+        "name": "CURAPROX Jednozväzková zubná kefka Single 1006, 1 ks",
+        "brand": "CURAPROX",
+        "title": "Jednozväzková zubná kefka Single 1006, 1 ks",
+        "price": 6.45,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412423594.webp",
+            "7612412423594-1.webp",
+            "7612412423594-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2063453\/curaprox-jednozvazkova-zubna-kefka-single-1006"
+    },
+    {
+        "ean": "7038513866304",
+        "name": "Jordan Detská zubná kefka Extra Soft 0-2 roky, 1 ks",
+        "brand": "Jordan",
+        "title": "Detská zubná kefka Extra Soft 0-2 roky, 1 ks",
+        "price": 2.65,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7038513866304.webp",
+            "7038513866304-1.webp",
+            "7038513866304-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2102292\/jordan-detska-zubna-kefka-extra-soft-0-2-roky"
+    },
+    {
+        "ean": "7612412429077",
+        "name": "CURAPROX Detská zubná kefka kids ultra soft, 1 ks",
+        "brand": "CURAPROX",
+        "title": "Detská zubná kefka kids ultra soft, 1 ks",
+        "price": 5.95,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412429077.webp",
+            "7612412429077-1.webp",
+            "7612412429077-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1919327\/curaprox-detska-zubna-kefka-kids-ultra-soft"
+    },
+    {
+        "ean": "9001616320828",
+        "name": "mam Detská zubná kefka s krátkou rúčkou Baby´s Brush - od 6. mesiaca, 1 ks",
+        "brand": "mam",
+        "title": "Detská zubná kefka s krátkou rúčkou Baby´s Brush - od 6. mesiaca, 1 ks",
+        "price": 3.45,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "9001616320828.webp",
+            "9001616320828-1.webp",
+            "9001616320828-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2012939\/mam-detska-zubna-kefka-s-kratkou-ruckou-baby-s-brush-od-6-mesiaca"
+    },
+    {
+        "ean": "7612412427417",
+        "name": "CURAPROX Medzizubné kefky Prime Refill veľ. 07, 8 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Refill veľ. 07, 8 ks",
+        "price": 8.95,
+        "unit_info": "8 ks (1,12 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427417.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119671\/curaprox-medzizubne-kefky-prime-refill-vel-07"
+    },
+    {
+        "ean": "7612412427592",
+        "name": "CURAPROX Medzizubné kefky Prime Refill, veľ. 011, 8 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Refill, veľ. 011, 8 ks",
+        "price": 8.95,
+        "unit_info": "8 ks (1,12 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427592.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119670\/curaprox-medzizubne-kefky-prime-refill-vel-011"
+    },
+    {
+        "ean": "7612412427479",
+        "name": "CURAPROX Medzizubné kefky Prime Refill, veľ. 08, 8 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Refill, veľ. 08, 8 ks",
+        "price": 8.95,
+        "unit_info": "8 ks (1,12 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427479.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119672\/curaprox-medzizubne-kefky-prime-refill-vel-08"
+    },
+    {
+        "ean": "7612412427356",
+        "name": "CURAPROX Medzizubné kefky Prime Refill, veľ. 06, 8 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Refill, veľ. 06, 8 ks",
+        "price": 8.95,
+        "unit_info": "8 ks (1,12 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427356.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2124803\/curaprox-medzizubne-kefky-prime-refill-vel-06"
+    },
+    {
+        "ean": "7612412427530",
+        "name": "CURAPROX Medzizubné kefky Prime Refill, veľ. 09, 8 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Refill, veľ. 09, 8 ks",
+        "price": 8.95,
+        "unit_info": "8 ks (1,12 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427530.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119669\/curaprox-medzizubne-kefky-prime-refill-vel-09"
+    },
+    {
+        "ean": "7612412430745",
+        "name": "CURAPROX Medzizubné kefky Prime Start Mixed, 1 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Start Mixed, 1 ks",
+        "price": 8.95,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412430745.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2028998\/curaprox-medzizubne-kefky-prime-start-mixed"
+    },
+    {
+        "ean": "7612412427660",
+        "name": "CURAPROX Medzizubné kefky Prime Start, veľ. 06, 5 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Start, veľ. 06, 5 ks",
+        "price": 8.95,
+        "unit_info": "5 ks (1,79 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412427660.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119238\/curaprox-medzizubne-kefky-prime-start-vel-06"
+    },
+    {
+        "ean": "7612412428308",
+        "name": "CURAPROX Medzizubné kefky Prime Start, veľ. 07, 5 ks",
+        "brand": "CURAPROX",
+        "title": "Medzizubné kefky Prime Start, veľ. 07, 5 ks",
+        "price": 8.95,
+        "unit_info": "5 ks (1,79 € za 1 ks)",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412428308.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2119240\/curaprox-medzizubne-kefky-prime-start-vel-07"
+    },
+    {
+        "ean": "7612412431223",
+        "name": "CURAPROX Držiak na medzizubné kefky UHS 409 blue, 3 ks",
+        "brand": "CURAPROX",
+        "title": "Držiak na medzizubné kefky UHS 409 blue, 3 ks",
+        "price": 3.95,
+        "unit_info": "",
+        "category": "zubne-kefky",
+        "images": [
+            "7612412431223.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2712947\/curaprox-drziak-na-medzizubne-kefky-uhs-409-blue"
+    },
+    {
+        "ean": "3574661802862",
+        "name": "Listerine Ústna voda Cool Mint Mild Taste, 750 ml",
+        "brand": "Listerine",
+        "title": "Ústna voda Cool Mint Mild Taste, 750 ml",
+        "price": 5.95,
+        "unit_info": "750 ml (0,79 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "3574661802862.webp",
+            "3574661802862-1.webp",
+            "3574661802862-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2033316\/listerine-ustna-voda-cool-mint-mild-taste"
+    },
+    {
+        "ean": "5054563267108",
+        "name": "Odol Ústna voda Perlička pre deti od 6 rokov, 300 ml",
+        "brand": "Odol",
+        "title": "Ústna voda Perlička pre deti od 6 rokov, 300 ml",
+        "price": 2.95,
+        "unit_info": "300 ml (0,98 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "5054563267108.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3104364\/odol-ustna-voda-perlicka-pre-deti-od-6-rokov"
+    },
+    {
+        "ean": "5054563205513",
+        "name": "parodontax Ústna voda Daily Gum Care Extra Fresh, 500 ml",
+        "brand": "parodontax",
+        "title": "Ústna voda Daily Gum Care Extra Fresh, 500 ml",
+        "price": 6.65,
+        "unit_info": "500 ml (1,33 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "5054563205513.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2125659\/parodontax-ustna-voda-daily-gum-care-extra-fresh"
+    },
+    {
+        "ean": "7612412427004",
+        "name": "CURAPROX Ústna voda Perio Plus Regenerate, 0,09% CHX, 200 ml",
+        "brand": "CURAPROX",
+        "title": "Ústna voda Perio Plus Regenerate, 0,09% CHX, 200 ml",
+        "price": 10.95,
+        "unit_info": "200 ml (5,48 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "7612412427004.webp",
+            "7612412427004-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2025978\/curaprox-ustna-voda-perio-plus-regenerate-0-09-chx"
+    },
+    {
+        "ean": "8590335000223",
+        "name": "CORSODYL Ústna voda, 200 ml",
+        "brand": "CORSODYL",
+        "title": "Ústna voda, 200 ml",
+        "price": 6.95,
+        "unit_info": "200 ml (3,48 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "8590335000223.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2098022\/corsodyl-ustna-voda"
+    },
+    {
+        "ean": "3574661802879",
+        "name": "Listerine Ústna voda Fresh Burst, 750 ml",
+        "brand": "Listerine",
+        "title": "Ústna voda Fresh Burst, 750 ml",
+        "price": 5.95,
+        "unit_info": "750 ml (0,79 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "3574661802879.webp",
+            "3574661802879-1.webp",
+            "3574661802879-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2033317\/listerine-ustna-voda-fresh-burst"
+    },
+    {
+        "ean": "5054563303400",
+        "name": "parodontax Ústna voda Active Gum & Breath, 500 ml",
+        "brand": "parodontax",
+        "title": "Ústna voda Active Gum & Breath, 500 ml",
+        "price": 6.65,
+        "unit_info": "500 ml (1,33 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "5054563303400.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3161592\/parodontax-ustna-voda-active-gum-breath"
+    },
+    {
+        "ean": "3574661787190",
+        "name": "Listerine Ústna voda Smart Rinse Mild Berry, 500 ml",
+        "brand": "Listerine",
+        "title": "Ústna voda Smart Rinse Mild Berry, 500 ml",
+        "price": 4.95,
+        "unit_info": "500 ml (0,99 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "3574661787190.webp",
+            "3574661787190-1.webp",
+            "3574661787190-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2031464\/listerine-ustna-voda-smart-rinse-mild-berry"
+    },
+    {
+        "ean": "8718951560741",
+        "name": "meridol Ústna voda bez alkoholu, 400 ml",
+        "brand": "meridol",
+        "title": "Ústna voda bez alkoholu, 400 ml",
+        "price": 6.95,
+        "unit_info": "400 ml (1,74 € za 100 ml)",
+        "category": "ustne-vody",
+        "images": [
+            "8718951560741.webp",
+            "8718951560741-1.webp",
+            "8718951560741-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1767523\/meridol-ustna-voda-bez-alkoholu"
+    },
+    {
+        "ean": "3086123437739",
+        "name": "BIC Dámsky jednorazový holiaci strojček Miss Soleil colour collection, 8 ks",
+        "brand": "BIC",
+        "title": "Dámsky jednorazový holiaci strojček Miss Soleil colour collection, 8 ks",
+        "price": 6.95,
+        "unit_info": "8 ks (0,87 € za 1 ks)",
+        "category": "holenie",
+        "images": [
+            "3086123437739.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2025991\/bic-damsky-jednorazovy-holiaci-strojcek-miss-soleil-colour-collection"
+    },
+    {
+        "ean": "4027800571482",
+        "name": "WILKINSON SWORD Dámsky jednorazový holiaci strojček My Intuition Comfort Cherry Blossom, 8 ks",
+        "brand": "WILKINSON SWORD",
+        "title": "Dámsky jednorazový holiaci strojček My Intuition Comfort Cherry Blossom, 8 ks",
+        "price": 7.95,
+        "unit_info": "6 ks (1,33 € za 1 ks)",
+        "category": "holenie",
+        "images": [
+            "4027800571482.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1595437\/wilkinson-sword-damsky-jednorazovy-holiaci-strojcek-my-intuition-comfort-cherry-blossom"
+    },
+    {
+        "ean": "8720689055604",
+        "name": "PHILIPS OneBlade Dámsky holiaci strojček na intímne partie Intimate SkinProtect blade QP1930\/22, 1 ks",
+        "brand": "PHILIPS OneBlade",
+        "title": "Dámsky holiaci strojček na intímne partie Intimate SkinProtect blade QP1930\/22, 1 ks",
+        "price": 29.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "8720689055604.webp",
+            "8720689055604-1.webp",
+            "8720689055604-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2722997\/philips-oneblade-damsky-holiaci-strojcek-na-intimne-partie-intimate-skinprotect-blade-qp1930-22"
+    },
+    {
+        "ean": "7702018886166",
+        "name": "Gillette Venus Dámsky holiaci strojček ComfortGlide Breeze + 2 náhradné hlavice, 1 ks",
+        "brand": "Gillette Venus",
+        "title": "Dámsky holiaci strojček ComfortGlide Breeze + 2 náhradné hlavice, 1 ks",
+        "price": 11.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "7702018886166.webp",
+            "7702018886166-1.webp",
+            "7702018886166-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2036966\/gillette-venus-damsky-holiaci-strojcek-comfortglide-breeze-2-nahradne-hlavice"
+    },
+    {
+        "ean": "7702018609994",
+        "name": "Gillette Venus Dámsky holiaci strojček PRO Smooth Sensitive Rosegold + 3 NH a držiak, 1 ks",
+        "brand": "Gillette Venus",
+        "title": "Dámsky holiaci strojček PRO Smooth Sensitive Rosegold + 3 NH a držiak, 1 ks",
+        "price": 19.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "7702018609994.webp",
+            "7702018609994-1.webp",
+            "7702018609994-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2118860\/gillette-venus-damsky-holiaci-strojcek-pro-smooth-sensitive-rosegold-3-nh-a-drziak"
+    },
+    {
+        "ean": "4027800176403",
+        "name": "WILKINSON SWORD Dámsky holiaci strojček Intuition Complete Care + 4 náhradné hlavice, 4 ks",
+        "brand": "WILKINSON SWORD",
+        "title": "Dámsky holiaci strojček Intuition Complete Care + 4 náhradné hlavice, 4 ks",
+        "price": 14.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "4027800176403.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3119461\/wilkinson-sword-damsky-holiaci-strojcek-intuition-complete-care-4-nahradne-hlavice"
+    },
+    {
+        "ean": "7702018469727",
+        "name": "Gillette Venus Dámsky holiaci strojček Comfortglide Spa Breeze + 4 NH, 1 ks",
+        "brand": "Gillette Venus",
+        "title": "Dámsky holiaci strojček Comfortglide Spa Breeze + 4 NH, 1 ks",
+        "price": 18.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "7702018469727.webp",
+            "7702018469727-1.webp",
+            "7702018469727-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111374\/gillette-venus-damsky-holiaci-strojcek-comfortglide-spa-breeze-4-nh"
+    },
+    {
+        "ean": "7702018363490",
+        "name": "Gillette Venus Dámsky holiaci strojček Smooth + 4 NH, 1 ks",
+        "brand": "Gillette Venus",
+        "title": "Dámsky holiaci strojček Smooth + 4 NH, 1 ks",
+        "price": 17.45,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "7702018363490.webp",
+            "7702018363490-1.webp",
+            "7702018363490-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111376\/gillette-venus-damsky-holiaci-strojcek-smooth-4-nh"
+    },
+    {
+        "ean": "8700216356794",
+        "name": "Gillette Pánsky holiaci strojček Fusion5 + 5 náhradných hlavíc, 1 ks",
+        "brand": "Gillette",
+        "title": "Pánsky holiaci strojček Fusion5 + 5 náhradných hlavíc, 1 ks",
+        "price": 24.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "8700216356794.webp",
+            "8700216356794-1.webp",
+            "8700216356794-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2486674\/gillette-pansky-holiaci-strojcek-fusion5-5-nahradnych-hlavic"
+    },
+    {
+        "ean": "9005800249209",
+        "name": "NIVEA MEN Pena na holenie Sensitive Cool, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Pena na holenie Sensitive Cool, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "9005800249209.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1861269\/nivea-men-pena-na-holenie-sensitive-cool"
+    },
+    {
+        "ean": "4005808310715",
+        "name": "NIVEA MEN Pena na holenie Sensitive, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Pena na holenie Sensitive, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "4005808310715.webp",
+            "4005808310715-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1572503\/nivea-men-pena-na-holenie-sensitive"
+    },
+    {
+        "ean": "8006530159142",
+        "name": "Gillette Pena na holenie na citlivú pleť Sensitive, 250 ml",
+        "brand": "Gillette",
+        "title": "Pena na holenie na citlivú pleť Sensitive, 250 ml",
+        "price": 3.15,
+        "unit_info": "250 ml (1,26 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "8006530159142.webp",
+            "8006530159142-1.webp",
+            "8006530159142-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3124753\/gillette-pena-na-holenie-na-citlivu-plet-sensitive"
+    },
+    {
+        "ean": "9005800394725",
+        "name": "NIVEA MEN Pena na holenie Hydrocare, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Pena na holenie Hydrocare, 200 ml",
+        "price": 4.95,
+        "unit_info": "200 ml (2,48 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "9005800394725.webp",
+            "9005800394725-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3100357\/nivea-men-pena-na-holenie-hydrocare"
+    },
+    {
+        "ean": "9005800294759",
+        "name": "NIVEA MEN Pena na holenie Sensitive Recovery, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Pena na holenie Sensitive Recovery, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "9005800294759.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1891102\/nivea-men-pena-na-holenie-sensitive-recovery"
+    },
+    {
+        "ean": "7702018966783",
+        "name": "Gillette Venus Náhradné holiace hlavice Comfortglide Spa Breeze, 4 ks",
+        "brand": "Gillette Venus",
+        "title": "Náhradné holiace hlavice Comfortglide Spa Breeze, 4 ks",
+        "price": 17.95,
+        "unit_info": "4 ks (4,49 € za 1 ks)",
+        "category": "holenie",
+        "images": [
+            "7702018966783.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1585994\/gillette-venus-nahradne-holiace-hlavice-comfortglide-spa-breeze"
+    },
+    {
+        "ean": "7702018322862",
+        "name": "Gillette Venus Dámsky holiaci strojček Comfortglide Spa Breeze + 2 NH, 1 ks",
+        "brand": "Gillette Venus",
+        "title": "Dámsky holiaci strojček Comfortglide Spa Breeze + 2 NH, 1 ks",
+        "price": 11.95,
+        "unit_info": "",
+        "category": "holenie",
+        "images": [
+            "7702018322862.webp",
+            "7702018322862-1.webp",
+            "7702018322862-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2105006\/gillette-venus-damsky-holiaci-strojcek-comfortglide-spa-breeze-2-nh"
+    },
+    {
+        "ean": "7702018886364",
+        "name": "Gillette Venus Náhradné holiace hlavice Comfortglide Breeze, 4 ks",
+        "brand": "Gillette Venus",
+        "title": "Náhradné holiace hlavice Comfortglide Breeze, 4 ks",
+        "price": 19.95,
+        "unit_info": "4 ks (4,99 € za 1 ks)",
+        "category": "holenie",
+        "images": [
+            "7702018886364.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2036965\/gillette-venus-nahradne-holiace-hlavice-comfortglide-breeze"
+    },
+    {
+        "ean": "4005808265312",
+        "name": "NIVEA MEN Gél na holenie Sensitive, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Gél na holenie Sensitive, 200 ml",
+        "price": 5.15,
+        "unit_info": "200 ml (2,58 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "4005808265312.webp",
+            "4005808265312-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1572508\/nivea-men-gel-na-holenie-sensitive"
+    },
+    {
+        "ean": "8700216591850",
+        "name": "Gillette Gél na holenie Series Soothing Sensitive 2 x 200 ml, 400 ml",
+        "brand": "Gillette",
+        "title": "Gél na holenie Series Soothing Sensitive 2 x 200 ml, 400 ml",
+        "price": 9.45,
+        "unit_info": "400 ml (2,36 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "8700216591850.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2971718\/gillette-gel-na-holenie-series-soothing-sensitive-2-x-200-ml"
+    },
+    {
+        "ean": "7702018617098",
+        "name": "Gillette Gél na holenie Fusion Sensitive, 200 ml",
+        "brand": "Gillette",
+        "title": "Gél na holenie Fusion Sensitive, 200 ml",
+        "price": 5.65,
+        "unit_info": "200 ml (2,83 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "7702018617098.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2023913\/gillette-gel-na-holenie-fusion-sensitive"
+    },
+    {
+        "ean": "3014260214692",
+        "name": "Gillette Gél na holenie Series Soothing Sensitive, 200 ml",
+        "brand": "Gillette",
+        "title": "Gél na holenie Series Soothing Sensitive, 200 ml",
+        "price": 5.65,
+        "unit_info": "200 ml (2,83 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "3014260214692.webp",
+            "3014260214692-1.webp",
+            "3014260214692-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1866617\/gillette-gel-na-holenie-series-soothing-sensitive"
+    },
+    {
+        "ean": "9005800308432",
+        "name": "NIVEA MEN Gél na holenie 3-dňového strniska Sensitive, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Gél na holenie 3-dňového strniska Sensitive, 200 ml",
+        "price": 5.15,
+        "unit_info": "200 ml (2,58 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "9005800308432.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2113616\/nivea-men-gel-na-holenie-3-dnoveho-strniska-sensitive"
+    },
+    {
+        "ean": "7702018290994",
+        "name": "Gillette Gél na holenie Mach3 Extra Comfort, 200 ml",
+        "brand": "Gillette",
+        "title": "Gél na holenie Mach3 Extra Comfort, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "7702018290994.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2067885\/gillette-gel-na-holenie-mach3-extra-comfort"
+    },
+    {
+        "ean": "9005800394732",
+        "name": "NIVEA MEN Gél na holenie Hydrocare, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Gél na holenie Hydrocare, 200 ml",
+        "price": 5.15,
+        "unit_info": "200 ml (2,58 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "9005800394732.webp",
+            "9005800394732-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3100250\/nivea-men-gel-na-holenie-hydrocare"
+    },
+    {
+        "ean": "7702018981588",
+        "name": "Gillette Gél na holenie Original, 200 ml",
+        "brand": "Gillette",
+        "title": "Gél na holenie Original, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "7702018981588.webp",
+            "7702018981588-1.webp",
+            "7702018981588-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2125578\/gillette-gel-na-holenie-original"
+    },
+    {
+        "ean": "4005900613103",
+        "name": "NIVEA MEN Gél na holenie Sensitive Cool, 200 ml",
+        "brand": "NIVEA MEN",
+        "title": "Gél na holenie Sensitive Cool, 200 ml",
+        "price": 5.15,
+        "unit_info": "200 ml (2,58 € za 100 ml)",
+        "category": "holenie",
+        "images": [
+            "4005900613103.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1907442\/nivea-men-gel-na-holenie-sensitive-cool"
+    },
+    {
+        "ean": "9005800243306",
+        "name": "NIVEA MEN Sprchovací gél Active Clean, 500 ml",
+        "brand": "NIVEA MEN",
+        "title": "Sprchovací gél Active Clean, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "9005800243306.webp",
+            "9005800243306-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1904713\/nivea-men-sprchovaci-gel-active-clean"
+    },
+    {
+        "ean": "9005800404080",
+        "name": "NIVEA MEN Sprchovací gél Active Clean 3v1, 887 ml",
+        "brand": "NIVEA MEN",
+        "title": "Sprchovací gél Active Clean 3v1, 887 ml",
+        "price": 6.95,
+        "unit_info": "887 ml (0,78 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "9005800404080.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3132899\/nivea-men-sprchovaci-gel-active-clean-3v1"
+    },
+    {
+        "ean": "3600523232635",
+        "name": "L'ORÉAL PARiS MEN EXPERT Sprchovací gél Hydra Power Mountain Water 5v1, 300 ml",
+        "brand": "L'ORÉAL PARiS MEN EXPERT",
+        "title": "Sprchovací gél Hydra Power Mountain Water 5v1, 300 ml",
+        "price": 3.95,
+        "unit_info": "300 ml (1,32 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "3600523232635.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3153491\/l-oreal-paris-men-expert-sprchovaci-gel-hydra-power-mountain-water-5v1"
+    },
+    {
+        "ean": "8006540818824",
+        "name": "Old Spice Sprchovací gél Captain 3v1, 1 000 ml",
+        "brand": "Old Spice",
+        "title": "Sprchovací gél Captain 3v1, 1 000 ml",
+        "price": 9.95,
+        "unit_info": "1 000 ml (1,00 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "8006540818824.webp",
+            "8006540818824-1.webp",
+            "8006540818824-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1917558\/old-spice-sprchovaci-gel-captain-3v1"
+    },
+    {
+        "ean": "8700216859820",
+        "name": "Old Spice Sprchovací gél Captain 3v1, 400 ml",
+        "brand": "Old Spice",
+        "title": "Sprchovací gél Captain 3v1, 400 ml",
+        "price": 4.45,
+        "unit_info": "400 ml (1,11 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "8700216859820.webp",
+            "8700216859820-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2110825\/old-spice-sprchovaci-gel-captain-3v1"
+    },
+    {
+        "ean": "8700216610933",
+        "name": "Old Spice Sprchovací gél Bearglove 3v1, 1 000 ml",
+        "brand": "Old Spice",
+        "title": "Sprchovací gél Bearglove 3v1, 1 000 ml",
+        "price": 9.95,
+        "unit_info": "1 000 ml (1,00 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "8700216610933.webp",
+            "8700216610933-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3058492\/old-spice-sprchovaci-gel-bearglove-3v1"
+    },
+    {
+        "ean": "9005800351711",
+        "name": "NIVEA MEN Sprchovací gél Sensitive, 1 000 ml",
+        "brand": "NIVEA MEN",
+        "title": "Sprchovací gél Sensitive, 1 000 ml",
+        "price": 6.45,
+        "unit_info": "1 000 ml (0,65 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "9005800351711.webp",
+            "9005800351711-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2125333\/nivea-men-sprchovaci-gel-sensitive"
+    },
+    {
+        "ean": "4005808782734",
+        "name": "NIVEA MEN Sprchovací gél Sport 3v1, 500 ml",
+        "brand": "NIVEA MEN",
+        "title": "Sprchovací gél Sport 3v1, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "4005808782734.webp",
+            "4005808782734-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1566714\/nivea-men-sprchovaci-gel-sport-3v1"
+    },
+    {
+        "ean": "9005800286570",
+        "name": "NIVEA MEN Sprchovací gél Sensitive, 500 ml",
+        "brand": "NIVEA MEN",
+        "title": "Sprchovací gél Sensitive, 500 ml",
+        "price": 3.95,
+        "unit_info": "500 ml (0,79 € za 100 ml)",
+        "category": "muzska-starostlivost",
+        "images": [
+            "9005800286570.webp",
+            "9005800286570-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1566732\/nivea-men-sprchovaci-gel-sensitive"
+    },
+    {
+        "ean": "7702018620265",
+        "name": "Gillette Voda po holení Sea Mist, 100 ml",
+        "brand": "Gillette",
+        "title": "Voda po holení Sea Mist, 100 ml",
+        "price": 7.25,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "7702018620265.webp",
+            "7702018620265-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2075685\/gillette-voda-po-holeni-sea-mist"
+    },
+    {
+        "ean": "5000174440256",
+        "name": "Old Spice Voda po holení Whitewater, 100 ml",
+        "brand": "Old Spice",
+        "title": "Voda po holení Whitewater, 100 ml",
+        "price": 13.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "5000174440256.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2081244\/old-spice-voda-po-holeni-whitewater"
+    },
+    {
+        "ean": "7702018620326",
+        "name": "Gillette Voda po holení Energizing, 100 ml",
+        "brand": "Gillette",
+        "title": "Voda po holení Energizing, 100 ml",
+        "price": 7.25,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "7702018620326.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2077223\/gillette-voda-po-holeni-energizing"
+    },
+    {
+        "ean": "4005808588763",
+        "name": "NIVEA MEN Voda po holení Sensitive, 100 ml",
+        "brand": "NIVEA MEN",
+        "title": "Voda po holení Sensitive, 100 ml",
+        "price": 9.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "4005808588763.webp",
+            "4005808588763-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2003143\/nivea-men-voda-po-holeni-sensitive"
+    },
+    {
+        "ean": "5900017102467",
+        "name": "NIVEA MEN Osviežujúca voda po holení Fresh Kick, 100 ml",
+        "brand": "NIVEA MEN",
+        "title": "Osviežujúca voda po holení Fresh Kick, 100 ml",
+        "price": 9.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "5900017102467.webp",
+            "5900017102467-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1885811\/nivea-men-osviezujuca-voda-po-holeni-fresh-kick"
+    },
+    {
+        "ean": "5011321772335",
+        "name": "Old Spice Voda po holení Original, 100 ml",
+        "brand": "Old Spice",
+        "title": "Voda po holení Original, 100 ml",
+        "price": 13.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "5011321772335.webp",
+            "5011321772335-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1398456\/old-spice-voda-po-holeni-original"
+    },
+    {
+        "ean": "5900017102566",
+        "name": "NIVEA MEN Voda po holení Deep Comfort, 100 ml",
+        "brand": "NIVEA MEN",
+        "title": "Voda po holení Deep Comfort, 100 ml",
+        "price": 9.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "5900017102566.webp",
+            "5900017102566-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2101239\/nivea-men-voda-po-holeni-deep-comfort"
+    },
+    {
+        "ean": "5900017102443",
+        "name": "NIVEA MEN Voda po holení Hydrocare, 100 ml",
+        "brand": "NIVEA MEN",
+        "title": "Voda po holení Hydrocare, 100 ml",
+        "price": 9.45,
+        "unit_info": "",
+        "category": "muzska-starostlivost",
+        "images": [
+            "5900017102443.webp",
+            "5900017102443-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3100251\/nivea-men-voda-po-holeni-hydrocare"
+    },
+    {
+        "ean": "4015400437932",
+        "name": "Naturella Hygienické vložky Camomile Classic Night, 14 ks",
+        "brand": "Naturella",
+        "title": "Hygienické vložky Camomile Classic Night, 14 ks",
+        "price": 2.45,
+        "unit_info": "14 ks (0,18 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "4015400437932.webp",
+            "4015400437932-1.webp",
+            "4015400437932-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2085393\/naturella-hygienicke-vlozky-camomile-classic-night"
+    },
+    {
+        "ean": "4015400318026",
+        "name": "Naturella Hygienické vložky Camomile Classic maxi, 16 ks",
+        "brand": "Naturella",
+        "title": "Hygienické vložky Camomile Classic maxi, 16 ks",
+        "price": 2.45,
+        "unit_info": "16 ks (0,15 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "4015400318026.webp",
+            "4015400318026-1.webp",
+            "4015400318026-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2085391\/naturella-hygienicke-vlozky-camomile-classic-maxi"
+    },
+    {
+        "ean": "8001090850638",
+        "name": "Naturella Hygienické vložky Classic Normal, 18 ks",
+        "brand": "Naturella",
+        "title": "Hygienické vložky Classic Normal, 18 ks",
+        "price": 2.45,
+        "unit_info": "18 ks (0,14 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "8001090850638.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2099257\/naturella-hygienicke-vlozky-classic-normal"
+    },
+    {
+        "ean": "4015400259459",
+        "name": "always Hygienické vložky classic clean feel protection maxi, 9 ks",
+        "brand": "always",
+        "title": "Hygienické vložky classic clean feel protection maxi, 9 ks",
+        "price": 1.95,
+        "unit_info": "9 ks (0,22 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "4015400259459.webp",
+            "4015400259459-1.webp",
+            "4015400259459-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029147\/always-hygienicke-vlozky-classic-clean-feel-protection-maxi"
+    },
+    {
+        "ean": "8700216450423",
+        "name": "always Hygienické vložky Ultra Secure Night Extra, 32 ks",
+        "brand": "always",
+        "title": "Hygienické vložky Ultra Secure Night Extra, 32 ks",
+        "price": 8.95,
+        "unit_info": "32 ks (0,28 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "8700216450423.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2723100\/always-hygienicke-vlozky-ultra-secure-night-extra"
+    },
+    {
+        "ean": "8006540098257",
+        "name": "Naturella Hygienické vložky s krídelkami Camomile Ultra normal plus, 18 ks",
+        "brand": "Naturella",
+        "title": "Hygienické vložky s krídelkami Camomile Ultra normal plus, 18 ks",
+        "price": 3.95,
+        "unit_info": "18 ks (0,22 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "8006540098257.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2127135\/naturella-hygienicke-vlozky-s-kridelkami-camomile-ultra-normal-plus"
+    },
+    {
+        "ean": "4015400259275",
+        "name": "always Hygienické vložky classic clean feel protection normal, 10 ks",
+        "brand": "always",
+        "title": "Hygienické vložky classic clean feel protection normal, 10 ks",
+        "price": 1.95,
+        "unit_info": "10 ks (0,20 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "4015400259275.webp",
+            "4015400259275-1.webp",
+            "4015400259275-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2029106\/always-hygienicke-vlozky-classic-clean-feel-protection-normal"
+    },
+    {
+        "ean": "8700216450348",
+        "name": "always Hygienické vložky Ultra normal, 56 ks",
+        "brand": "always",
+        "title": "Hygienické vložky Ultra normal, 56 ks",
+        "price": 8.95,
+        "unit_info": "56 ks (0,16 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "8700216450348.webp",
+            "8700216450348-1.webp",
+            "8700216450348-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2723049\/always-hygienicke-vlozky-ultra-normal"
+    },
+    {
+        "ean": "8001090444912",
+        "name": "always Hygienické vložky Platinum normal, 16 ks",
+        "brand": "always",
+        "title": "Hygienické vložky Platinum normal, 16 ks",
+        "price": 4.45,
+        "unit_info": "16 ks (0,28 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "8001090444912.webp",
+            "8001090444912-1.webp",
+            "8001090444912-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111010\/always-hygienicke-vlozky-platinum-normal"
+    },
+    {
+        "ean": "3574661900483",
+        "name": "o.b. Tampóny ExtraProtect Super Plus, 36 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ExtraProtect Super Plus, 36 ks",
+        "price": 9.45,
+        "unit_info": "36 ks (0,26 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900483.webp",
+            "3574661900483-1.webp",
+            "3574661900483-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134376\/o-b-tampony-extraprotect-super-plus"
+    },
+    {
+        "ean": "3574661900322",
+        "name": "o.b. Tampóny ProComfort Normal, 64 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ProComfort Normal, 64 ks",
+        "price": 11.95,
+        "unit_info": "64 ks (0,19 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900322.webp",
+            "3574661900322-1.webp",
+            "3574661900322-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3133727\/o-b-tampony-procomfort-normal"
+    },
+    {
+        "ean": "3574661900490",
+        "name": "o.b. Tampóny ExtraProtect Super Plus, 16 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ExtraProtect Super Plus, 16 ks",
+        "price": 4.85,
+        "unit_info": "16 ks (0,30 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900490.webp",
+            "3574661900490-1.webp",
+            "3574661900490-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134392\/o-b-tampony-extraprotect-super-plus"
+    },
+    {
+        "ean": "3574661900377",
+        "name": "o.b. Tampóny ExtraProtect Super, 42 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ExtraProtect Super, 42 ks",
+        "price": 9.45,
+        "unit_info": "42 ks (0,23 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900377.webp",
+            "3574661900377-1.webp",
+            "3574661900377-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134384\/o-b-tampony-extraprotect-super"
+    },
+    {
+        "ean": "3574661900414",
+        "name": "o.b. Tampóny ProComfort Normal, 16 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ProComfort Normal, 16 ks",
+        "price": 4.15,
+        "unit_info": "16 ks (0,26 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900414.webp",
+            "3574661900414-1.webp",
+            "3574661900414-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134120\/o-b-tampony-procomfort-normal"
+    },
+    {
+        "ean": "3574661900445",
+        "name": "o.b. Tampóny ExtraProtect Super, 16 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ExtraProtect Super, 16 ks",
+        "price": 4.45,
+        "unit_info": "16 ks (0,28 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900445.webp",
+            "3574661900445-1.webp",
+            "3574661900445-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134319\/o-b-tampony-extraprotect-super"
+    },
+    {
+        "ean": "3574661857633",
+        "name": "o.b. Tampóny ProComfort Super Plus, 32 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ProComfort Super Plus, 32 ks",
+        "price": 7.45,
+        "unit_info": "32 ks (0,23 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661857633.webp",
+            "3574661857633-1.webp",
+            "3574661857633-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3134367\/o-b-tampony-procomfort-super-plus"
+    },
+    {
+        "ean": "3574661900315",
+        "name": "o.b. Tampóny ProComfort Super, 54 ks",
+        "brand": "o.b.",
+        "title": "Tampóny ProComfort Super, 54 ks",
+        "price": 11.95,
+        "unit_info": "54 ks (0,22 € za 1 ks)",
+        "category": "vlozky-tampony",
+        "images": [
+            "3574661900315.webp",
+            "3574661900315-1.webp",
+            "3574661900315-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3133698\/o-b-tampony-procomfort-super"
+    },
+    {
+        "ean": "4103040144959",
+        "name": "sebamed Intímna umývacia emulzia s pH 3,8, 200 ml",
+        "brand": "sebamed",
+        "title": "Intímna umývacia emulzia s pH 3,8, 200 ml",
+        "price": 6.15,
+        "unit_info": "200 ml (3,08 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "4103040144959.webp",
+            "4103040144959-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2009196\/sebamed-intimna-umyvacia-emulzia-s-ph-3-8"
+    },
+    {
+        "ean": "4001638581103",
+        "name": "WELEDA Intímny gél vlora, 200 ml",
+        "brand": "WELEDA",
+        "title": "Intímny gél vlora, 200 ml",
+        "price": 8.95,
+        "unit_info": "200 ml (4,48 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "4001638581103.webp",
+            "4001638581103-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3119808\/weleda-intimny-gel-vlora"
+    },
+    {
+        "ean": "9005800354538",
+        "name": "NIVEA Umývacia emulzia na intímnu hygienu intimo Sensitive, 250 ml",
+        "brand": "NIVEA",
+        "title": "Umývacia emulzia na intímnu hygienu intimo Sensitive, 250 ml",
+        "price": 4.45,
+        "unit_info": "250 ml (1,78 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "9005800354538.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2075375\/nivea-umyvacia-emulzia-na-intimnu-hygienu-intimo-sensitive"
+    },
+    {
+        "ean": "9005800354521",
+        "name": "NIVEA Umývacia emulzia na intímnu hygienu intimo Fresh Comfort, 250 ml",
+        "brand": "NIVEA",
+        "title": "Umývacia emulzia na intímnu hygienu intimo Fresh Comfort, 250 ml",
+        "price": 4.45,
+        "unit_info": "250 ml (1,78 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "9005800354521.webp",
+            "9005800354521-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2026928\/nivea-umyvacia-emulzia-na-intimnu-hygienu-intimo-fresh-comfort"
+    },
+    {
+        "ean": "5901887023616",
+        "name": "ziaja Ochranný krémový gél na intímnu hygienu s kyselinou mliečnou, 500 ml",
+        "brand": "ziaja",
+        "title": "Ochranný krémový gél na intímnu hygienu s kyselinou mliečnou, 500 ml",
+        "price": 5.45,
+        "unit_info": "500 ml (1,09 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5901887023616.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2113304\/ziaja-ochranny-kremovy-gel-na-intimnu-hygienu-s-kyselinou-mliecnou"
+    },
+    {
+        "ean": "5901887023630",
+        "name": "ziaja Regeneračný krémový gél na intímnu hygienu s kyselinou laktobionovou, 500 ml",
+        "brand": "ziaja",
+        "title": "Regeneračný krémový gél na intímnu hygienu s kyselinou laktobionovou, 500 ml",
+        "price": 5.45,
+        "unit_info": "500 ml (1,09 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5901887023630.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2127212\/ziaja-regeneracny-kremovy-gel-na-intimnu-hygienu-s-kyselinou-laktobionovou"
+    },
+    {
+        "ean": "5400951992426",
+        "name": "LACTACYD Intímny gél Classic, 200 ml",
+        "brand": "LACTACYD",
+        "title": "Intímny gél Classic, 200 ml",
+        "price": 4.75,
+        "unit_info": "200 ml (2,38 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5400951992426.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3164316\/lactacyd-intimny-gel-classic"
+    },
+    {
+        "ean": "8594060894492",
+        "name": "LACTACYD Intímna umývacia emulzia Femina, 200 ml",
+        "brand": "LACTACYD",
+        "title": "Intímna umývacia emulzia Femina, 200 ml",
+        "price": 3.75,
+        "unit_info": "200 ml (1,88 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "8594060894492.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2080442\/lactacyd-intimna-umyvacia-emulzia-femina"
+    },
+    {
+        "ean": "8594060896311",
+        "name": "LACTACYD Intímna umývacia emulzia s prebiotikami, 200 ml",
+        "brand": "LACTACYD",
+        "title": "Intímna umývacia emulzia s prebiotikami, 200 ml",
+        "price": 4.45,
+        "unit_info": "200 ml (2,23 € za 100 ml)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "8594060896311.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2116999\/lactacyd-intimna-umyvacia-emulzia-s-prebiotikami"
+    },
+    {
+        "ean": "5391520945632",
+        "name": "LACTACYD Antibakteriálne vlhčené utierky na intímnu hygienu, 15 ks",
+        "brand": "LACTACYD",
+        "title": "Antibakteriálne vlhčené utierky na intímnu hygienu, 15 ks",
+        "price": 3.35,
+        "unit_info": "15 ks (22,33 € za 100 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5391520945632.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2098760\/lactacyd-antibakterialne-vlhcene-utierky-na-intimnu-hygienu"
+    },
+    {
+        "ean": "5391520945625",
+        "name": "LACTACYD Vlhčené utierky na intímnu hygienu Sensitive, 15 ks",
+        "brand": "LACTACYD",
+        "title": "Vlhčené utierky na intímnu hygienu Sensitive, 15 ks",
+        "price": 3.35,
+        "unit_info": "15 ks (22,33 € za 100 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5391520945625.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2080440\/lactacyd-vlhcene-utierky-na-intimnu-hygienu-sensitive"
+    },
+    {
+        "ean": "5391520945649",
+        "name": "LACTACYD Vlhčené utierky na intímnu hygienu Femina, 15 ks",
+        "brand": "LACTACYD",
+        "title": "Vlhčené utierky na intímnu hygienu Femina, 15 ks",
+        "price": 3.35,
+        "unit_info": "15 ks (22,33 € za 100 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5391520945649.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2080439\/lactacyd-vlhcene-utierky-na-intimnu-hygienu-femina"
+    },
+    {
+        "ean": "42419884",
+        "name": "NIVEA Vlhčené utierky na intímnu hygienu intimo aloe water, 15 ks",
+        "brand": "NIVEA",
+        "title": "Vlhčené utierky na intímnu hygienu intimo aloe water, 15 ks",
+        "price": 2.55,
+        "unit_info": "15 ks (17,00 € za 100 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "42419884.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2124802\/nivea-vlhcene-utierky-na-intimnu-hygienu-intimo-aloe-water"
+    },
+    {
+        "ean": "5900627074246",
+        "name": "Veet Voskové pásiky na citlivú pokožku Professional Sensitive Skin, 40 ks",
+        "brand": "Veet",
+        "title": "Voskové pásiky na citlivú pokožku Professional Sensitive Skin, 40 ks",
+        "price": 17.95,
+        "unit_info": "40 ks (0,45 € za 1 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5900627074246.webp",
+            "5900627074246-1.webp",
+            "5900627074246-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2036339\/veet-voskove-pasiky-na-citlivu-pokozku-professional-sensitive-skin"
+    },
+    {
+        "ean": "5900627027259",
+        "name": "Veet Voskové pásiky na citlivú pokožku Professional Sensitive Skin, 12 ks",
+        "brand": "Veet",
+        "title": "Voskové pásiky na citlivú pokožku Professional Sensitive Skin, 12 ks",
+        "price": 7.45,
+        "unit_info": "12 ks (0,62 € za 1 ks)",
+        "category": "intimna-kozmetika",
+        "images": [
+            "5900627027259.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2019622\/veet-voskove-pasiky-na-citlivu-pokozku-professional-sensitive-skin"
+    },
+    {
+        "ean": "8001841104614",
+        "name": "Pampers Premium Care Plienky veľkosť 1 (2 - 5 kg), 26 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienky veľkosť 1 (2 - 5 kg), 26 ks",
+        "price": 4.65,
+        "unit_info": "26 ks (0,18 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8001841104614.webp",
+            "8001841104614-1.webp",
+            "8001841104614-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111532\/pampers-premium-care-plienky-velkost-1-2-5-kg"
+    },
+    {
+        "ean": "8700216346757",
+        "name": "Pampers Premium Care Plienky veľkosť 1 (2 - 5 kg) mesačné balenie, 156 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienky veľkosť 1 (2 - 5 kg) mesačné balenie, 156 ks",
+        "price": 27.95,
+        "unit_info": "156 ks (0,18 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8700216346757.webp",
+            "8700216346757-1.webp",
+            "8700216346757-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2486074\/pampers-premium-care-plienky-velkost-1-2-5-kg-mesacne-balenie"
+    },
+    {
+        "ean": "8001841104652",
+        "name": "Pampers Premium Care Plienky veľkosť 2 (4 - 8 kg), 23 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienky veľkosť 2 (4 - 8 kg), 23 ks",
+        "price": 4.65,
+        "unit_info": "23 ks (0,20 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8001841104652.webp",
+            "8001841104652-1.webp",
+            "8001841104652-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2111533\/pampers-premium-care-plienky-velkost-2-4-8-kg"
+    },
+    {
+        "ean": "8006530315838",
+        "name": "Pampers Premium Care Plienkové nohavičky Premium Care Pants veľ. 5 (11 - 17 kg), 108 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienkové nohavičky Premium Care Pants veľ. 5 (11 - 17 kg), 108 ks",
+        "price": 42.95,
+        "unit_info": "108 ks (0,40 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8006530315838.webp",
+            "8006530315838-1.webp",
+            "8006530315838-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3138185\/pampers-premium-care-plienkove-nohavicky-premium-care-pants-vel-5-11-17-kg"
+    },
+    {
+        "ean": "8006530315852",
+        "name": "Pampers Premium Care Plienkové nohavičky Premium Care Pants veľ. 4 (9 - 15 kg), 124 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienkové nohavičky Premium Care Pants veľ. 4 (9 - 15 kg), 124 ks",
+        "price": 42.95,
+        "unit_info": "124 ks (0,35 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8006530315852.webp",
+            "8006530315852-1.webp",
+            "8006530315852-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3137228\/pampers-premium-care-plienkove-nohavicky-premium-care-pants-vel-4-9-15-kg"
+    },
+    {
+        "ean": "8006530315814",
+        "name": "Pampers Premium Care Plienkové nohavičky Premium Care Pants veľ. 6 (13 - 19 kg), 96 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienkové nohavičky Premium Care Pants veľ. 6 (13 - 19 kg), 96 ks",
+        "price": 42.95,
+        "unit_info": "96 ks (0,45 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8006530315814.webp",
+            "8006530315814-1.webp",
+            "8006530315814-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3138186\/pampers-premium-care-plienkove-nohavicky-premium-care-pants-vel-6-13-19-kg"
+    },
+    {
+        "ean": "8006530315869",
+        "name": "Pampers Premium Care Plienkové nohavičky Premium Care Pants veľ. 3 (6 - 11 kg), 152 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienkové nohavičky Premium Care Pants veľ. 3 (6 - 11 kg), 152 ks",
+        "price": 42.95,
+        "unit_info": "152 ks (0,28 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8006530315869.webp",
+            "8006530315869-1.webp",
+            "8006530315869-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3138175\/pampers-premium-care-plienkove-nohavicky-premium-care-pants-vel-3-6-11-kg"
+    },
+    {
+        "ean": "8006530315784",
+        "name": "Pampers Premium Care Plienkové nohavičky Premium Care Pants veľ. 7 (15+ kg), 84 ks",
+        "brand": "Pampers Premium Care",
+        "title": "Plienkové nohavičky Premium Care Pants veľ. 7 (15+ kg), 84 ks",
+        "price": 42.95,
+        "unit_info": "84 ks (0,51 € za 1 ks)",
+        "category": "plienky",
+        "images": [
+            "8006530315784.webp",
+            "8006530315784-1.webp",
+            "8006530315784-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3138183\/pampers-premium-care-plienkove-nohavicky-premium-care-pants-vel-7-15-kg"
+    },
+    {
+        "ean": "8001841062754",
+        "name": "Pampers Vlhčené utierky Sensitive - 4 x 80, 320 ks",
+        "brand": "Pampers",
+        "title": "Vlhčené utierky Sensitive - 4 x 80, 320 ks",
+        "price": 8.95,
+        "unit_info": "320 ks (2,80 € za 100 ks)",
+        "category": "detska-hygiena",
+        "images": [
+            "8001841062754.webp",
+            "8001841062754-1.webp",
+            "8001841062754-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1888279\/pampers-vlhcene-utierky-sensitive-4-x-80"
+    },
+    {
+        "ean": "8001841078052",
+        "name": "Pampers Vlhčené utierky Fresh clean 4 x 80, 320 ks",
+        "brand": "Pampers",
+        "title": "Vlhčené utierky Fresh clean 4 x 80, 320 ks",
+        "price": 8.95,
+        "unit_info": "320 ks (2,80 € za 100 ks)",
+        "category": "detska-hygiena",
+        "images": [
+            "8001841078052.webp",
+            "8001841078052-1.webp",
+            "8001841078052-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1888280\/pampers-vlhcene-utierky-fresh-clean-4-x-80"
+    },
+    {
+        "ean": "8006530134583",
+        "name": "Pampers Vlhčené utierky Fresh Clean 9 x 80, 720 ks",
+        "brand": "Pampers",
+        "title": "Vlhčené utierky Fresh Clean 9 x 80, 720 ks",
+        "price": 19.95,
+        "unit_info": "720 ks (2,77 € za 100 ks)",
+        "category": "detska-hygiena",
+        "images": [
+            "8006530134583.webp",
+            "8006530134583-1.webp",
+            "8006530134583-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/3123563\/pampers-vlhcene-utierky-fresh-clean-9-x-80"
+    },
+    {
+        "ean": "4001638523127",
+        "name": "WELEDA baby Nechtíkový detský šampón na telo a vlasy, 200 ml",
+        "brand": "WELEDA baby",
+        "title": "Nechtíkový detský šampón na telo a vlasy, 200 ml",
+        "price": 8.45,
+        "unit_info": "200 ml (4,23 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "4001638523127.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/1491981\/weleda-baby-nechtikovy-detsky-sampon-na-telo-a-vlasy"
+    },
+    {
+        "ean": "9005800397092",
+        "name": "NIVEA Detský sprchovací gél a šampón 2v1 Boy, 500 ml",
+        "brand": "NIVEA",
+        "title": "Detský sprchovací gél a šampón 2v1 Boy, 500 ml",
+        "price": 4.75,
+        "unit_info": "500 ml (0,95 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "9005800397092.webp",
+            "9005800397092-1.webp",
+            "9005800397092-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2114742\/nivea-detsky-sprchovaci-gel-a-sampon-2v1-boy"
+    },
+    {
+        "ean": "4103040114204",
+        "name": "sebamed baby Detský šampón, 150 ml",
+        "brand": "sebamed baby",
+        "title": "Detský šampón, 150 ml",
+        "price": 4.45,
+        "unit_info": "150 ml (2,97 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "4103040114204.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2000209\/sebamed-baby-detsky-sampon"
+    },
+    {
+        "ean": "3574669907200",
+        "name": "Johnson's baby Detský šampón na vlasy Shiny Drops, 500 ml",
+        "brand": "Johnson's baby",
+        "title": "Detský šampón na vlasy Shiny Drops, 500 ml",
+        "price": 4.45,
+        "unit_info": "500 ml (0,89 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "3574669907200.webp",
+            "3574669907200-1.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2110763\/johnson-s-baby-detsky-sampon-na-vlasy-shiny-drops"
+    },
+    {
+        "ean": "3574669907712",
+        "name": "Johnson's baby Detský šampón na vlasy Bedtime na dobrú noc, 500 ml",
+        "brand": "Johnson's baby",
+        "title": "Detský šampón na vlasy Bedtime na dobrú noc, 500 ml",
+        "price": 4.45,
+        "unit_info": "500 ml (0,89 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "3574669907712.webp",
+            "3574669907712-1.webp",
+            "3574669907712-2.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2124540\/johnson-s-baby-detsky-sampon-na-vlasy-bedtime-na-dobru-noc"
+    },
+    {
+        "ean": "9005800369112",
+        "name": "NIVEA BABY Detský sprchovací gél pre celé telo a vlasy head to toe, 500 ml",
+        "brand": "NIVEA BABY",
+        "title": "Detský sprchovací gél pre celé telo a vlasy head to toe, 500 ml",
+        "price": 5.95,
+        "unit_info": "500 ml (1,19 € za 100 ml)",
+        "category": "detska-hygiena",
+        "images": [
+            "9005800369112.webp"
+        ],
+        "source": "https:\/\/www.mojadm.sk\/p\/d\/2032375\/nivea-baby-detsky-sprchovaci-gel-pre-cele-telo-a-vlasy-head-to-toe"
+    }
+]

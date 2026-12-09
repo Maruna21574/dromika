@@ -1,0 +1,13 @@
+config/config.php
+storage/logs/*
+storage/cache/*
+!storage/**/.gitkeep
+node_modules
+vendor/
+uploads/*
+!uploads/.gitkeep
+storage/*
+!storage/.gitkeep
+www.dromika.sk*.png
+_dev.php
+ovf.sh

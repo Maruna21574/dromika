@@ -1,0 +1,5 @@
+<div class="adm-head"><h1>Zákazníci</h1></div>
+<form class="filter-bar" method="get"><input class="input grow" name="q" value="<?= e($q) ?>" placeholder="Hľadať podľa mena alebo e-mailu…"><button class="btn btn--sm">Hľadať</button></form>
+<div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Zákazník</th><th>Registrácia</th><th class="num">Objednávky</th><th class="num">Nákupy</th><th class="num">Body</th><th></th></tr></thead><tbody>
+<?php foreach ($users as $u): ?><tr><td><a href="/admin/zakaznici/<?= (int)$u['id'] ?>"><b><?= e($u['first_name'] . ' ' . $u['last_name']) ?></b></a><br><small class="muted"><?= e($u['email']) ?></small></td><td><?= d($u['created_at']) ?></td><td class="num"><?= (int)$u['orders_n'] ?></td><td class="num"><b><?= money($u['spent']) ?></b></td><td class="num"><b><?= num($u['points']) ?></b></td><td class="num"><a class="btn btn--ghost btn--sm" href="/admin/zakaznici/<?= (int)$u['id'] ?>">Detail</a></td></tr><?php endforeach; ?>
+<?php if (!$users): ?><tr><td colspan="6" class="muted" style="padding:30px;text-align:center">Žiadni zákazníci.</td></tr><?php endif; ?></tbody></table></div></div>

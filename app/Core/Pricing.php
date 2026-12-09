@@ -1,0 +1,50 @@
+<?php
+/** Výpočet cien košíka: doprava, poplatky, zľavy z odmien, body. */
+final class Pricing
+{
+    public const SHIPPING = [
+        'courier' => ['label' => 'Kuriér na adresu', 'desc' => 'Doručenie do 1–3 pracovných dní', 'setting' => 'ship_courier'],
+        'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
+    ];
+    public const PAYMENT = [
+        'gopay' => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
+        'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
+    ];
+
+    public static function shippingPrice(string $method): float { return (float)setting(self::SHIPPING[$method]['setting'] ?? 'ship_courier'); }
+
+    public static function quote(array $lines, string $ship = 'courier', string $pay = 'gopay', ?array $userReward = null): array
+    {
+        $subtotal = 0.0;
+        foreach ($lines as $l) $subtotal += $l['total'];
+        $subtotal = round($subtotal, 2);
+
+        $shipping = self::shippingPrice($ship);
+        $freeFrom = (float)setting('free_shipping_from');
+        $freeShip = $subtotal >= $freeFrom;
+        $discount = 0.0; $gift = null; $rewardLabel = null;
+
+        if ($userReward) {
+            $rewardLabel = $userReward['name'];
+            switch ($userReward['type']) {
+                case 'fixed':   $discount = min((float)$userReward['value'], $subtotal); break;
+                case 'percent': $discount = round($subtotal * (float)$userReward['value'] / 100, 2); break;
+                case 'free_shipping': $freeShip = true; break;
+                case 'free_product':
+                    if ($userReward['product_id']) $gift = DB::one('SELECT * FROM products WHERE id = ?', [$userReward['product_id']]);
+                    break;
+            }
+        }
+        if ($freeShip) $shipping = 0.0;
+        $fee = $pay === 'cod' ? (float)setting('cod_fee') : 0.0;
+        $total = round(max(0, $subtotal - $discount) + $shipping + $fee, 2);
+        $points = (int)floor(max(0, $subtotal - $discount) * (float)setting('points_per_euro'));
+
+        return [
+            'subtotal' => $subtotal, 'shipping' => $shipping, 'fee' => $fee, 'discount' => round($discount, 2),
+            'total' => $total, 'points' => $points, 'gift' => $gift, 'reward_label' => $rewardLabel,
+            'free_from' => $freeFrom, 'missing_for_free' => max(0, round($freeFrom - $subtotal, 2)),
+            'free_shipping' => $freeShip,
+        ];
+    }
+}
