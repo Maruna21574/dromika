@@ -247,3 +247,4 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 .loyalty .rail::before{left:7px;top:8px;bottom:8px}
 }
 @media(max-width:640px){.toasts{left:12px;right:12px;bottom:max(16px,env(safe-area-inset-bottom));align-items:stretch}.toast{min-width:0;max-width:none;width:100%;box-sizing:border-box;padding:11px 12px;gap:10px;font-size:14px}.toast span{min-width:0}.toast a{padding:8px 12px;font-size:12.5px}}
+@media(max-width:779px){.cart-layout{gap:14px}.cart-layout>.cl-list{display:contents}.cl-list>.cl{order:1}.cart-layout>.sum-panel{order:2;margin:6px 0 14px}.cl-list>.cx,.cl-list>.back,.cl-list>.seller{order:3}.cl-list>.back{justify-self:start}}
