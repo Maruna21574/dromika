@@ -9,7 +9,7 @@ RewriteEngine On
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # chránené priečinky
-RewriteRule ^(app|config|database|tools|storage|brand-source)(/|$) - [F,L]
+RewriteRule ^(app|config|database|tools|storage|vendor|brand-source)(/|$) - [F,L]
 RewriteRule ^(composer\.(json|lock)|\.git|\.gitignore|README\.md)$ - [F,L]
 
 # front controller
