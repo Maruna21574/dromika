@@ -215,3 +215,5 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 .rc span{font-size:.84rem;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .rc b{font-size:.95rem;margin-top:2px}
 @media(max-width:700px),(pointer:coarse){.portal-badge,.portal-tag,.portal-prog,.portal-note{display:none}.portal-ui{bottom:max(9vh,34px);gap:12px}.portal-go{height:54px;padding:0 32px;font-size:16px}.portal-svg{will-change:transform;transform:translateZ(0)}.portal-skip{top:max(16px,env(safe-area-inset-top))}}
+@media(max-width:1099px){.header .hd-main{justify-content:flex-start}.header .hd-main .logo{order:0}.header .hd-main .actions{order:1;margin-left:auto}.header .hd-main .burger{order:2;margin-left:2px}}
+@media(max-width:560px){.header .hd-main{gap:6px}.header .hd-main .logo img{width:128px;height:auto}.header .actions{gap:2px}.header .actions .act:not(.cart-pill) .lbl{display:none}.header .cart-pill{padding:0 12px;gap:7px}.header .cart-pill .lbl{display:none}.header .hd-main>*{min-width:0}}
