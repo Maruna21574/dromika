@@ -129,3 +129,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 420px) { .pay-logos.pd-pay img, .footer .pay-logos img { height: 40px; } .sum-panel .pay-logos img { height: 34px; } }
 .pd-rate.norate { color: #7a88a6; .stars { --c: #d3dae6; } }
 @media (max-width: 420px) { .pay-logos.pd-pay { gap: 6px; } .pay-logos.pd-pay img { height: 36px; } }
+
+/* našepkávač na mobile */
+.search-m .suggest{top:calc(100% + 8px);max-height:65vh;overflow-y:auto}
+.search-m .suggest a{padding:10px 12px;gap:10px}

@@ -87,7 +87,7 @@
     <div class="cn-end"><a href="/pre-podniky" class="b2b-link"><?= icon('package') ?> Pre podniky</a><a href="/vernostny-program"><?= icon('award') ?> Odmeny</a></div>
   </div></nav>
 </header>
-<div class="search-m"><form action="/hladat" method="get"><span class="s-ic"><?= icon('search', 20) ?></span><input type="search" name="q" placeholder="Hľadať produkt…" aria-label="Hľadať"></form></div>
+<div class="search-m"><form action="/hladat" method="get" autocomplete="off"><span class="s-ic"><?= icon('search', 20) ?></span><input type="search" name="q" placeholder="Hľadať produkt…" aria-label="Hľadať" data-suggest><div class="suggest"></div></form></div>
 <div class="drawer-bg" id="drawer-bg"></div>
 <aside class="drawer" id="menu" aria-label="Menu">
   <div class="d-head"><img src="<?= asset('img/dromika-logo-navy.svg') ?>" alt="Dromika"><button type="button" data-close aria-label="Zavrieť"><?= icon('close', 24) ?></button></div>

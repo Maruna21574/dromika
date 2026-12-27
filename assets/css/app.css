@@ -417,3 +417,12 @@ main:has(.co-page),body:has(.co-page){background:#f4f7fc}
 @media (min-width:1100px){.co-page .co-submit{margin-right:436px}}
 @media (max-width:639px){.co-page .co-submit #pay-btn{height:72px;font-size:16.5px;padding:0 14px;line-height:1.25}.co-page .co-seller{margin-top:50px}.co-page .co-seller .seller>div{padding:22px 20px}}
 .co-page .co-submit>span{display:block;line-height:1.5}.co-page .co-submit>span .i{display:inline-block;vertical-align:-3px;margin-right:4px}
+
+/* našepkávač na mobile */
+.search-m .suggest{top:calc(100% + 8px);max-height:65vh;overflow-y:auto}
+.search-m .suggest a{padding:10px 12px;gap:10px}
+
+/* rýchla objednávka: biely rám aj okolo hlavičky */
+.qw{border:3px solid #fff}
+.qw header{border-radius:22px 22px 0 0}
+@media (max-width:639px){.qw{border-bottom:0}}

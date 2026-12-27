@@ -4,7 +4,7 @@ final class CheckoutController extends Controller
     private function formDefaults(): array
     {
         $u = Auth::user() ?: [];
-        $f = ['email' => '', 'first_name' => '', 'last_name' => '', 'phone' => '', 'street' => '', 'city' => '', 'zip' => '', 'company' => '', 'ico' => '', 'dic' => '', 'ic_dph' => '', 'note' => '', 'pickup_point' => ''];
+        $f = ['email' => '', 'first_name' => '', 'last_name' => '', 'phone' => '', 'street' => '', 'city' => '', 'zip' => '', 'company' => '', 'ico' => '', 'dic' => '', 'ic_dph' => '', 'note' => '', 'pickup_point' => '', 'marketing' => ''];
         foreach ($f as $k => $_) $f[$k] = old($k, $u[$k] ?? '');
         $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::onlineAvailable()) $f['payment'] = 'cod'; $f['reward'] = old('reward', '');
         return $f;
@@ -44,7 +44,7 @@ final class CheckoutController extends Controller
         $lines = Cart::lines();
         if (!$lines) redirect('/kosik');
         $f = [];
-        foreach (['email', 'first_name', 'last_name', 'phone', 'street', 'city', 'zip', 'company', 'ico', 'dic', 'ic_dph', 'note', 'pickup_point', 'shipping', 'payment', 'reward'] as $k) $f[$k] = trim((string)($_POST[$k] ?? ''));
+        foreach (['email', 'first_name', 'last_name', 'phone', 'street', 'city', 'zip', 'company', 'ico', 'dic', 'ic_dph', 'note', 'pickup_point', 'shipping', 'payment', 'reward', 'marketing'] as $k) $f[$k] = trim((string)($_POST[$k] ?? ''));
         if (!empty($_SESSION['cart_extra'])) { $f['note'] = mb_substr(trim($f['note'] . "
 [Tovar mimo ponuky – potvrdiť cenu]
 " . implode("
@@ -77,9 +77,13 @@ final class CheckoutController extends Controller
         catch (RuntimeException $e) { keep_old($f); flash('error', $e->getMessage()); redirect('/kosik'); }
 
         Cart::clear();
+        if (!empty($_POST['marketing'])) {
+            try { Newsletter::subscribe($f['email'], $f['first_name']); } // nesmie zhodiť hotovú objednávku
+            catch (Throwable $e) { @file_put_contents(ROOT . '/storage/logs/error.log', date('c') . ' ' . $e . "\n", FILE_APPEND); }
+        }
         $_SESSION['last_order'] = $order['number'];
         $verify = $createAccount && Signup::start(['email' => mb_strtolower($f['email']), 'password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'first_name' => $f['first_name'], 'last_name' => $f['last_name'],
-            'phone' => $f['phone'], 'street' => $f['street'], 'city' => $f['city'], 'zip' => $f['zip'], 'company' => $f['company'], 'ico' => $f['ico'], 'dic' => $f['dic'], 'ic_dph' => $f['ic_dph']], (int)$order['id']);
+            'phone' => $f['phone'], 'street' => $f['street'], 'city' => $f['city'], 'zip' => $f['zip'], 'company' => $f['company'], 'ico' => $f['ico'], 'dic' => $f['dic'], 'ic_dph' => $f['ic_dph'], 'marketing_consent' => empty($_POST['marketing']) ? 0 : 1], (int)$order['id']);
         if ($f['payment'] === 'cod') {
             Orders::sendConfirmation((int)$order['id']);
             if ($verify) { flash('success', 'Objednávku č. ' . $order['number'] . ' sme prijali. Na vytvorenie účtu ešte zadajte kód z e-mailu.'); redirect('/overenie'); }

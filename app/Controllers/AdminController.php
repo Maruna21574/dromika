@@ -317,8 +317,8 @@ final class AdminController extends Controller
     {
         Newsletter::install();
         $this->page('admin/newsletters', ['title' => 'Newsletter | Admin', 'adminNav' => 'newsletter',
-            'subscribers' => (int)DB::val('SELECT COUNT(*) FROM users WHERE marketing_consent = 1'),
-            'rows' => DB::all("SELECT n.*, (SELECT COUNT(*) FROM newsletter_queue q WHERE q.newsletter_id = n.id AND q.status = 'sent') sent_n FROM newsletters n ORDER BY n.id DESC LIMIT 100")]);
+            'subscribers' => count(Newsletter::audience()),
+            'rows' => DB::all("SELECT n.*, (SELECT COUNT(*) FROM newsletter_mail_queue q WHERE q.newsletter_id = n.id AND q.status = 'sent') sent_n FROM newsletters n ORDER BY n.id DESC LIMIT 100")]);
     }
     public function newsletter(array $p): void
     {
@@ -328,7 +328,7 @@ final class AdminController extends Controller
         $sel = implode(',', Newsletter::ids($n['product_ids'])) ?: '0';
         $this->page('admin/newsletter', ['title' => 'Newsletter | Admin', 'adminNav' => 'newsletter', 'n' => $n, 'stats' => Newsletter::stats((int)$n['id']),
             'products' => DB::all("SELECT id, name, price, old_price FROM products WHERE is_active = 1 AND (old_price > price OR id IN ($sel)) ORDER BY (id IN ($sel)) DESC, name LIMIT 300"),
-            'customers' => DB::all('SELECT id, email, first_name, last_name FROM users WHERE marketing_consent = 1 ORDER BY last_name, first_name')]);
+            'customers' => Newsletter::audience()]);
     }
     public function newsletterSave(array $p): void
     {
@@ -353,7 +353,7 @@ final class AdminController extends Controller
             'button_text' => mb_substr((string)input('button_text'), 0, 80), 'button_url' => preg_match('~^https?://~i', $url) ? mb_substr($url, 0, 255) : '',
             'product_ids' => implode(',', array_slice(array_values(array_unique(array_filter($ids))), 0, 12)),
             'audience' => input('audience') === 'selected' ? 'selected' : 'all',
-            'user_ids' => implode(',', array_map('intval', (array)($_POST['users'] ?? []))),
+            'user_ids' => implode(',', Newsletter::emails(implode(',', array_filter((array)($_POST['users'] ?? []), 'is_string')))),
         ];
         if (!empty($_POST['remove_banner'])) $data['banner'] = '';
         $f = $_FILES['banner'] ?? null;

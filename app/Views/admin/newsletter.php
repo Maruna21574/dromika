@@ -1,4 +1,4 @@
-<?php $id = (int)$n['id']; $draft = $n['status'] === 'draft'; $sel = Newsletter::ids($n['product_ids']); $selU = Newsletter::ids($n['user_ids']); ?>
+<?php $id = (int)$n['id']; $draft = $n['status'] === 'draft'; $sel = Newsletter::ids($n['product_ids']); $selU = Newsletter::emails($n['user_ids']); ?>
 <div class="adm-head"><div><a class="small" href="/admin/newsletter">← Newsletter</a><h1><?= $id ? e($n['subject']) : 'Nový e-mail' ?></h1></div>
   <?php if ($id): ?><div class="acts"><a class="btn btn--sm btn--ghost" target="_blank" href="/admin/newsletter/<?= $id ?>/nahlad"><?= icon('eye', 16) ?> Náhľad</a>
     <form method="post" action="/admin/newsletter/<?= $id ?>"><?= csrf_field() ?><button class="btn btn--sm btn--ghost" name="action" value="copy">Vytvoriť kópiu</button></form></div><?php endif; ?></div>
@@ -39,7 +39,7 @@
     <label class="check"><input type="radio" name="audience" value="all" <?= $n['audience'] === 'all' ? 'checked' : '' ?>> <span>Všetkým so súhlasom (<?= count($customers) ?>)</span></label>
     <label class="check" style="margin:8px 0 12px"><input type="radio" name="audience" value="selected" <?= $n['audience'] === 'selected' ? 'checked' : '' ?>> <span>Iba vybraným:</span></label>
     <input class="input" type="search" data-filter="#nl-users" placeholder="Hľadať zákazníka…" style="margin-bottom:10px">
-    <div id="nl-users" style="max-height:240px;overflow:auto"><?php foreach ($customers as $c): ?><label class="check" style="margin-bottom:6px"><input type="checkbox" name="users[]" value="<?= (int)$c['id'] ?>" <?= in_array((int)$c['id'], $selU, true) ? 'checked' : '' ?>> <span><?= e(trim($c['first_name'] . ' ' . $c['last_name'])) ?> <small class="muted"><?= e($c['email']) ?></small></span></label><?php endforeach; ?></div>
+    <div id="nl-users" style="max-height:240px;overflow:auto"><?php foreach ($customers as $c): ?><label class="check" style="margin-bottom:6px"><input type="checkbox" name="users[]" value="<?= e($c['email']) ?>" <?= in_array(mb_strtolower($c['email']), $selU, true) ? 'checked' : '' ?>> <span><?= e(trim($c['first_name'] . ' ' . $c['last_name'])) ?> <small class="muted"><?= e($c['email']) ?></small></span></label><?php endforeach; ?></div>
   </div></div>
   <div class="panel"><div class="p-h"><h3>Skúška a odoslanie</h3></div><div class="p-b">
     <button class="btn btn--block btn--ghost" name="action" value="save" style="margin-bottom:16px">Uložiť koncept</button>

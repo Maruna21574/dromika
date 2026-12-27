@@ -1,5 +1,5 @@
 <?php
-/* Newsletter: kampane, fronta príjemcov a odhlásenie. Posiela sa len zákazníkom so súhlasom (marketing_consent). */
+/* Newsletter: kampane, fronta príjemcov a odhlásenie. Posiela sa len so súhlasom: účty (marketing_consent) a odberatelia z pokladne. */
 final class Newsletter
 {
     public static function install(): void
@@ -13,12 +13,55 @@ final class Newsletter
             status VARCHAR(10) NOT NULL DEFAULT 'draft',
             created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
-        DB::exec("CREATE TABLE IF NOT EXISTS newsletter_queue (
+        DB::exec("CREATE TABLE IF NOT EXISTS newsletter_mail_queue (
             id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-            newsletter_id INT UNSIGNED NOT NULL, user_id INT UNSIGNED NOT NULL,
+            newsletter_id INT UNSIGNED NOT NULL, email VARCHAR(190) NOT NULL,
             status VARCHAR(10) NOT NULL DEFAULT 'queued', sent_at DATETIME NULL,
-            UNIQUE KEY uq (newsletter_id, user_id), INDEX (newsletter_id, status)
+            UNIQUE KEY uq (newsletter_id, email), INDEX (newsletter_id, status)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        self::installSubscribers();
+    }
+
+    /** Odberatelia bez účtu (súhlas z pokladne). */
+    private static function installSubscribers(): void
+    {
+        DB::exec("CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+            email VARCHAR(190) NOT NULL PRIMARY KEY, first_name VARCHAR(80) NOT NULL DEFAULT '',
+            active TINYINT(1) NOT NULL DEFAULT 1, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    }
+
+    public static function subscribe(string $email, string $firstName): void
+    {
+        $email = mb_strtolower(trim($email));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) return;
+        // kto má účet, tomu platí nastavenie v účte
+        if ($id = DB::val('SELECT id FROM users WHERE email = ?', [$email])) { DB::update('users', ['marketing_consent' => 1], 'id = ?', [$id]); return; }
+        self::installSubscribers();
+        DB::exec('INSERT INTO newsletter_subscribers (email, first_name) VALUES (?, ?) ON DUPLICATE KEY UPDATE active = 1, first_name = VALUES(first_name)', [$email, mb_substr($firstName, 0, 80)]);
+    }
+
+    public static function unsubscribe(string $email): void
+    {
+        self::installSubscribers();
+        DB::exec('UPDATE users SET marketing_consent = 0 WHERE email = ?', [$email]);
+        DB::exec('UPDATE newsletter_subscribers SET active = 0 WHERE email = ?', [$email]);
+    }
+
+    /** Všetci so súhlasom, kľúčom je e-mail. Pri zhode s účtom rozhoduje súhlas v účte. */
+    public static function audience(): array
+    {
+        self::installSubscribers();
+        $out = [];
+        foreach (DB::all("SELECT email, first_name, last_name FROM users WHERE marketing_consent = 1
+            UNION ALL SELECT s.email, s.first_name, '' FROM newsletter_subscribers s WHERE s.active = 1 AND NOT EXISTS (SELECT 1 FROM users u WHERE u.email = s.email)
+            ORDER BY last_name, first_name") as $r) $out[mb_strtolower($r['email'])] = $r;
+        return $out;
+    }
+
+    public static function emails(?string $csv): array
+    {
+        return array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)$csv)))));
     }
 
     public static function ids(?string $csv): array
@@ -33,8 +76,8 @@ final class Newsletter
         if ($s === null && ($s = (string)setting('newsletter_secret', '')) === '') { $s = bin2hex(random_bytes(24)); set_setting('newsletter_secret', $s); }
         return $s;
     }
-    public static function token(int $userId): string { return substr(hash_hmac('sha256', 'unsub:' . $userId, self::secret()), 0, 32); }
-    public static function unsubscribeUrl(int $userId): string { return abs_url('/newsletter/odhlasit?u=' . $userId . '&t=' . self::token($userId)); }
+    public static function token(string $email): string { return substr(hash_hmac('sha256', 'unsub:' . mb_strtolower($email), self::secret()), 0, 32); }
+    public static function unsubscribeUrl(string $email): string { return abs_url('/newsletter/odhlasit?e=' . rawurlencode($email) . '&t=' . self::token($email)); }
 
     // ---- obsah e-mailu ----------------------------------------------------
     public static function products(array $n): array
@@ -84,7 +127,7 @@ final class Newsletter
 
     public static function deliver(array $n, array $user): bool
     {
-        $url = self::unsubscribeUrl((int)$user['id']);
+        $url = self::unsubscribeUrl($user['email']);
         return Mailer::send($user['email'], $n['subject'], self::render($n, (string)$user['first_name'], $url),
             ['List-Unsubscribe: <' . $url . '>', 'List-Unsubscribe-Post: List-Unsubscribe=One-Click']);
     }
@@ -92,19 +135,15 @@ final class Newsletter
     // ---- odosielanie po dávkach --------------------------------------------
     public static function recipients(array $n): array
     {
-        $where = "marketing_consent = 1";
-        if ($n['audience'] === 'selected') {
-            $ids = self::ids($n['user_ids']);
-            if (!$ids) return [];
-            $where .= ' AND id IN (' . implode(',', $ids) . ')';
-        }
-        return DB::all("SELECT id, email, first_name FROM users WHERE $where ORDER BY id");
+        $all = self::audience();
+        if ($n['audience'] === 'selected') $all = array_intersect_key($all, array_flip(self::emails($n['user_ids'])));
+        return array_values($all);
     }
 
     public static function enqueue(array $n): int
     {
         $list = self::recipients($n);
-        foreach ($list as $u) DB::exec('INSERT IGNORE INTO newsletter_queue (newsletter_id, user_id) VALUES (?, ?)', [$n['id'], $u['id']]);
+        foreach ($list as $u) DB::exec('INSERT IGNORE INTO newsletter_mail_queue (newsletter_id, email) VALUES (?, ?)', [$n['id'], $u['email']]);
         if ($list) DB::update('newsletters', ['status' => 'sending'], 'id = ?', [$n['id']]);
         return count($list);
     }
@@ -112,19 +151,21 @@ final class Newsletter
     public static function stats(int $id): array
     {
         $s = ['total' => 0, 'queued' => 0, 'sent' => 0, 'failed' => 0, 'skipped' => 0, 'sending' => 0];
-        foreach (DB::all('SELECT status, COUNT(*) c FROM newsletter_queue WHERE newsletter_id = ? GROUP BY status', [$id]) as $r) { $s[$r['status']] = (int)$r['c']; $s['total'] += (int)$r['c']; }
+        foreach (DB::all('SELECT status, COUNT(*) c FROM newsletter_mail_queue WHERE newsletter_id = ? GROUP BY status', [$id]) as $r) { $s[$r['status']] = (int)$r['c']; $s['total'] += (int)$r['c']; }
         return $s;
     }
 
     public static function sendBatch(array $n, int $limit = 3, ?callable $send = null): array
     {
         $send ??= [self::class, 'deliver'];
-        foreach (DB::all("SELECT id, user_id FROM newsletter_queue WHERE newsletter_id = ? AND status = 'queued' ORDER BY id LIMIT " . (int)$limit, [$n['id']]) as $q) {
-            DB::exec("UPDATE newsletter_queue SET status = 'sending' WHERE id = ?", [$q['id']]);
-            // súhlas sa overuje znova – zákazník sa mohol medzitým odhlásiť
-            $u = DB::one('SELECT id, email, first_name FROM users WHERE id = ? AND marketing_consent = 1', [$q['user_id']]);
+        $rows = DB::all("SELECT id, email FROM newsletter_mail_queue WHERE newsletter_id = ? AND status = 'queued' ORDER BY id LIMIT " . (int)$limit, [$n['id']]);
+        // súhlas sa overuje znova – príjemca sa mohol medzitým odhlásiť
+        $allowed = $rows ? self::audience() : [];
+        foreach ($rows as $q) {
+            DB::exec("UPDATE newsletter_mail_queue SET status = 'sending' WHERE id = ?", [$q['id']]);
+            $u = $allowed[mb_strtolower($q['email'])] ?? null;
             $status = !$u ? 'skipped' : ($send($n, $u) ? 'sent' : 'failed');
-            DB::exec('UPDATE newsletter_queue SET status = ?, sent_at = NOW() WHERE id = ?', [$status, $q['id']]);
+            DB::exec('UPDATE newsletter_mail_queue SET status = ?, sent_at = NOW() WHERE id = ?', [$status, $q['id']]);
         }
         $s = self::stats((int)$n['id']);
         if ($s['queued'] === 0) DB::update('newsletters', ['status' => 'sent'], 'id = ?', [$n['id']]);

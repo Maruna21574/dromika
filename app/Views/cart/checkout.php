@@ -98,6 +98,9 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
             <label class="check box"><input type="checkbox" name="create_account" value="1" id="create-account"> <span><b>Vytvoriť účet a zbierať body</b><small>Zadajte heslo – body, faktúry a históriu objednávok nájdete v účte.</small></span></label>
             <div class="field" id="pw-box" hidden><label for="password">Heslo (min. 8 znakov)</label><input class="input<?= $cls('password') ?>" type="password" id="password" name="password" autocomplete="new-password"><?= $err('password') ?></div>
           <?php endif; ?>
+          <?php if (empty(Auth::user()['marketing_consent'])): ?>
+            <label class="check box"><input type="checkbox" name="marketing" value="1" <?= !empty($f['marketing']) ? 'checked' : '' ?>> <span><b>Chcem dostávať zľavy a novinky e-mailom</b><small>Nepovinné. Odhlásiť sa môžete kedykoľvek.</small></span></label>
+          <?php endif; ?>
           <label class="check box"><input type="checkbox" name="terms" value="1"> <span>Súhlasím s <a href="/obchodne-podmienky" target="_blank">obchodnými podmienkami</a> a beriem na vedomie <a href="/ochrana-osobnych-udajov" target="_blank">zásady ochrany osobných údajov</a>.</span></label>
           <?= $err('terms') ?>
         </section>

@@ -81,8 +81,9 @@
   }));
 
   // ---------- vyhľadávanie – našepkávač ----------
-  const si = $('[data-suggest]'), sb = $('#suggest');
-  if (si && sb) {
+  $$('[data-suggest]').forEach(si => {
+    const form = si.closest('form'), sb = $('.suggest', form);
+    if (!sb) return;
     let timer, ctl;
     si.addEventListener('input', () => {
       clearTimeout(timer);
@@ -99,8 +100,8 @@
         } catch (e) {}
       }, 180);
     });
-    document.addEventListener('click', e => { if (!e.target.closest('.search')) sb.classList.remove('open'); });
-  }
+    document.addEventListener('click', e => { if (!form.contains(e.target)) sb.classList.remove('open'); });
+  });
   function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
 
   // ---------- filtre (AJAX bez reloadu) ----------
