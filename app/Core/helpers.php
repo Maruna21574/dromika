@@ -76,7 +76,7 @@ function settings_defaults(): array
         'company_ico' => '47095211', 'company_dic' => '1048256154', 'company_icdph' => 'SK1048256154',
         'company_register' => 'fyzická osoba – podnikateľ (živnostník), SK NACE 47190',
         'company_iban' => 'SK00 0000 0000 0000 0000 0000', 'company_bank' => 'Banka, a.s.',
-        'company_email' => 'info@dromika.sk', 'company_phone' => '+421 908 347 969',
+        'company_email' => 'info@dromika.sk', 'orders_email' => 'objednavky@dromika.sk', 'company_phone' => '+421 908 347 969',
         'shop_open_hours' => 'Denne 7:00–22:00',
         'points_per_euro' => '1', 'welcome_points' => '50', 'free_shipping_from' => '49',
         'packeta_api_key' => '', 'packeta_api_password' => '', 'packeta_sender' => '', 'packeta_weight' => '1', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '3.90', 'ship_packeta' => '2.90', 'ship_zilina' => '3.50', 'cod_fee' => '0',

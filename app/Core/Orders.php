@@ -182,7 +182,7 @@ final class Orders
             . (!empty($o['note']) ? '<p>Poznámka: ' . nl2br(e($o['note'])) . '</p>' : '')
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
             . '<tr><td colspan="2" style="padding-top:14px;font-size:17px"><strong>Spolu</strong></td><td align="right" style="padding-top:14px;font-size:22px;color:#f85156;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>';
-        Mailer::send((string)setting('company_email'), 'Nová objednávka č. ' . $o['number'] . ' – ' . money($o['total']), $admin);
+        Mailer::send((string)(setting('orders_email') ?: setting('company_email')), 'Nová objednávka č. ' . $o['number'] . ' – ' . money($o['total']), $admin);
     }
     public static function sendShipped(int $id): void
     {

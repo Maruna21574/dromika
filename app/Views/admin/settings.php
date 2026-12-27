@@ -12,6 +12,7 @@
     <div class="grid-2"><div class="field"><label>Google Search Console – overovací kód</label><input class="input" name="gsc_verification" value="<?= e($v['gsc_verification']) ?>" placeholder="obsah z meta značky google-site-verification"></div><div class="field"><label>Bing Webmaster – overovací kód</label><input class="input" name="bing_verification" value="<?= e($v['bing_verification']) ?>"></div></div>
     <div class="grid-2"><div class="field"><label>Facebook (odkaz)</label><input class="input" name="social_facebook" value="<?= e($v['social_facebook']) ?>" placeholder="https://www.facebook.com/…"></div><div class="field"><label>Instagram (odkaz)</label><input class="input" name="social_instagram" value="<?= e($v['social_instagram']) ?>" placeholder="https://www.instagram.com/…"></div></div>
     <div class="field"><label>E-mail</label><input class="input" name="company_email" value="<?= e($v['company_email']) ?>"></div><div class="field"><label>Telefón</label><input class="input" name="company_phone" value="<?= e($v['company_phone']) ?>"></div></div>
+    <div class="field"><label>E-mail, na ktorý chodia nové objednávky</label><input class="input" type="email" name="orders_email" value="<?= e($v['orders_email']) ?>"></div>
     <div class="field"><label>Otváracie hodiny zákazníckej podpory</label><input class="input" name="shop_open_hours" value="<?= e($v['shop_open_hours']) ?>"></div>
   </div></div></div>
 <div>
