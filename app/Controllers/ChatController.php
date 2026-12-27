@@ -159,8 +159,8 @@ final class ChatController extends Controller
     private function info(): array
     {
         return [
-            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'zdarma_od' => money(setting('free_shipping_from'))],
-            'dobierka_poplatok' => money(setting('cod_fee')), 'platba' => 'online kartou (GoPay) alebo dobierka',
+            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'kuriér Žilinský kraj' => money(setting('ship_zilina')), 'zdarma_od' => money(setting('free_shipping_from'))],
+            'dobierka_poplatok' => money(setting('cod_fee')), 'platba' => Pricing::onlineAvailable() ? 'online kartou (GoPay) alebo dobierka' : 'dobierka, online platbu pripravujeme',
             'kontakt' => ['email' => setting('company_email'), 'telefon' => setting('company_phone')],
             'predajna' => setting('shop_street') . ', ' . setting('shop_zip') . ' ' . setting('shop_city') . ' – ' . setting('shop_open_hours'),
             'vernostny_program' => 'Za každý nákup ' . setting('points_per_euro') . ' bod za 1 €, uvítací bonus ' . setting('welcome_points') . ' bodov; body sa menia na odmeny.',

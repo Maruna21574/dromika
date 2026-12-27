@@ -43,7 +43,7 @@
           <h2><?= e($sec['title']) ?></h2>
           <?php if ($sec['cat']): ?><a class="link-arrow" href="/kategoria/<?= e($sec['cat']) ?>">Celá kategória <?= icon('arrow-right', 18) ?></a><?php endif; ?>
         </div>
-        <div class="products products--3"><?php foreach ($sec['products'] as $p) include __DIR__ . '/../shop/_card.php'; ?></div>
+        <div class="products products--3"><?php $b2bNet = true; foreach ($sec['products'] as $p) include __DIR__ . '/../shop/_card.php'; ?></div>
         <?php if (count($sec['products']) > 3): ?><button type="button" class="btn btn--ghost seg-more" data-more="<?= $i ?>">Zobraziť všetky (<?= count($sec['products']) ?>)</button><?php endif; ?>
       </section>
       <?php endforeach; ?>

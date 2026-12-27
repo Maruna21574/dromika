@@ -54,7 +54,7 @@
       <?php if ($q['points'] > 0): ?><div class="earn"><?= icon('award', 20) ?><span>Za nákup získate <b><?= (int)$q['points'] ?> bodov</b><?= Auth::check() ? '' : ' (po prihlásení)' ?></span></div><?php endif; ?>
       <a class="btn btn--light btn--lg btn--block go" href="/pokladna">Pokračovať k pokladni <?= icon('arrow-right', 18) ?></a>
       <?= pay_logos() ?>
-      <ul class="trust"><li><?= icon('lock', 16) ?> Bezpečná platba cez GoPay</li><li><?= icon('refresh', 16) ?> 14 dní na vrátenie</li><li><?= icon('truck', 16) ?> Doručenie do 1–3 pracovných dní</li></ul>
+      <ul class="trust"><li><?= icon('lock', 16) ?> <?= Pricing::onlineAvailable() ? 'Bezpečná platba cez GoPay' : 'Platba dobierkou' ?></li><li><?= icon('refresh', 16) ?> 14 dní na vrátenie</li><li><?= icon('truck', 16) ?> Doručenie do 1–3 pracovných dní</li></ul>
     </aside>
   </div>
   <?php endif; ?>

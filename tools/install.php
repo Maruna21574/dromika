@@ -39,24 +39,21 @@ echo "Kategórie: " . count($catId) . " podkategórií.\n";
 
 // Produkty
 $n = 0; mt_srand(7); $all = [];
-foreach (['products.json', 'products_office.json', 'products_dm.json'] as $fn) if (is_file(ROOT . "/database/$fn")) foreach (json_decode(file_get_contents(ROOT . "/database/$fn"), true) ?: [] as $q) { $q['_retail'] = ($fn === 'products_dm.json'); $all[] = $q; }
+foreach (['products.json', 'products_office.json', 'products_lamitec.json', 'products_dm.json', 'products_baby.json', 'products_basics.json'] as $fn) if (is_file(ROOT . "/database/$fn")) foreach (json_decode(file_get_contents(ROOT . "/database/$fn"), true) ?: [] as $q) { $q['_retail'] = ($fn === 'products_dm.json'); $all[] = $q; }
 if ($all) {
     foreach ($all as $k => $p) {
         if (!isset($catId[$p['category']]) || DB::val('SELECT id FROM products WHERE ean = ?', [$p['ean']])) continue;
+        // fotky mohli byť prevedené do WebP (tools/optimize_images.php) – použijeme existujúci súbor
+        $p['images'] = array_values(array_filter(array_map(function ($f) { if (is_file(ROOT . '/uploads/products/' . $f)) return $f; $w = preg_replace('~\.[a-z0-9]+$~i', '.webp', $f); return is_file(ROOT . '/uploads/products/' . $w) ? $w : null; }, $p['images'] ?? [])));
         if (empty($p['images'][0]) || !is_file(ROOT . '/uploads/products/' . $p['images'][0])) continue;
         $slug = slugify($p['name']); $s = $slug; $x = 2;
         while (DB::val('SELECT id FROM products WHERE slug = ?', [$s])) $s = $slug . '-' . $x++;
-        // cena z JSON = nákupná cena dodávateľa s DPH; predajná = nákup + prirážka 45 % (lacné), 40 % (stredné), 35 % (drahšie)
-        if (!empty($p['_retail'])) { $costNet = null; } // dm: v JSON je maloobchodná cena, nákupnú cenu doplňte v administrácii
-        else {
-            $costNet = round((float)$p['price'] / 1.23, 2);
-            $markup = $p['price'] < 3 ? 45 : ($p['price'] < 8 ? 40 : 35);
-            $p['price'] = price_from_markup($costNet, $markup, 23.0);
-        }
+        // predajná cena = cena z webu zdroja (Magano / Activa / dm) bez prirážky; nákupnú cenu doplňte v administrácii
+        $costNet = null;
         DB::insert('products', [
             'cost_price' => $costNet, 'ean' => $p['ean'], 'name' => $p['name'], 'slug' => $s, 'brand' => $p['brand'], 'category_id' => $catId[$p['category']],
             'unit_info' => $p['unit_info'], 'price' => $p['price'], 'vat_rate' => 23, 'stock' => mt_rand(0, 25) === 0 ? 0 : mt_rand(12, 120),
-            'image' => $p['images'][0] ?? '', 'images' => json_encode($p['images']), 'is_featured' => ($k % 7 === 0 && $p['category'] !== 'papier' && !in_array($p['category'], ['zosity-bloky','pisacie-potreby','zakladace-archivacia','drobne-potreby'], true)) ? 1 : 0, 'source_url' => $p['source'],
+            'image' => $p['images'][0] ?? '', 'images' => json_encode($p['images']), 'is_featured' => ($k % 7 === 0 && $p['category'] !== 'papier' && !in_array($p['category'], ['zosity-bloky','pisacie-potreby','zakladace-archivacia','drobne-potreby','skolske-potreby'], true)) ? 1 : 0, 'source_url' => $p['source'],
             'sold_count' => mt_rand(0, 60),
             'description' => $p['description'] ?? null, 'ingredients' => $p['ingredients'] ?? null, 'storage' => $p['storage'] ?? null,
         ]);
@@ -93,4 +90,5 @@ if (isset($o['demo']) && !DB::val("SELECT id FROM users WHERE email = 'demo@drom
     echo "Demo zákazník: demo@dromika.sk / Demo1234!\n";
 }
 passthru(PHP_BINARY . ' ' . escapeshellarg(__DIR__ . '/fill_descriptions.php'));
+passthru(PHP_BINARY . ' ' . escapeshellarg(__DIR__ . '/cleanup_catalog.php') . ' --apply');
 echo "Hotovo.\n";

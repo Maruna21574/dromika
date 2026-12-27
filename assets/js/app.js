@@ -237,7 +237,10 @@
 
   // ---------- cookies ----------
   const ck = $('#cookie');
-  if (ck && !localStorage.getItem('dr_cookie')) ck.classList.add('show');
+  if (ck && !localStorage.getItem('dr_cookie')) {
+    ck.classList.add('show');
+    if (getComputedStyle(ck).display === 'none') ck.classList.remove('show'); // skrytá lišta nesmie odsúvať plávajúce tlačidlá
+  }
   $('#cookie-ok') && $('#cookie-ok').addEventListener('click', () => { localStorage.setItem('dr_cookie', '1'); ck.classList.remove('show'); });
 })();
 

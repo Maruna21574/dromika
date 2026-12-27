@@ -1,49 +1,37 @@
 <?php
 /**
- * Segmenty pre podniky. Každý segment má sekcie; produkty sa vyberajú podľa slugov kategórií a/alebo kľúčových slov v názve.
- * Formát sekcie: [nadpis, [slugy kategórií], regex v názve (voliteľné)]
+ * Segmenty pre podniky – iba základný spotrebný tovar, ktorý prevádzka minie každý mesiac.
+ * Sekcia: [nadpis, [slugy kategórií], regex v názve alebo null]. Ak sú zadané kategórie aj regex, musia platiť OBE.
  */
+$TP   = ['Toaletný papier', ['papierova-hygiena'], 'toaletn'];
+$UT   = ['Papierové utierky', ['papierova-hygiena'], 'utierk|uterák', 'kozmetick'];
+$SERV = ['Servítky a vreckovky', ['papierova-hygiena'], 'servít|vreckov'];
+$MYD  = ['Mydlo a dezinfekcia rúk', ['mydla', 'cistiace-prostriedky'], 'mydl|dezinfek'];
+$RIAD = ['Saponát na riad', ['umyvanie-riadu'], 'riad|jar|fairy|pur|clin|frosch', 'umývačk|umyvack|úmyvačk|tablet|kapsul|kapsl|soľ|lešti|gél do|caps'];
+$UMYV = ['Do umývačky riadu', ['umyvanie-riadu'], 'umývačk|umyvack|tablet|kapsul|finish|somat|soľ|lešti'];
+$WC   = ['WC a kúpeľňa', ['cistiace-prostriedky'], 'wc|toalet|domestos|savo|harpic|kúpeľ|bref'];
+$POV  = ['Čistenie povrchov a podláh', ['cistiace-prostriedky'], 'podlah|univerz|povrch|okn|sklo|mr\\. proper|cif|ajax|odmast|odmasť|kuchyn'];
+$VREC = ['Vrecia na odpad', ['domace-potreby'], 'vrec|vreck'];
+$POM  = ['Rukavice, hubky a handry', ['domace-potreby'], 'rukavic|hubk|handr|utierka|mikrovl|mop'];
+$VON  = ['Osviežovače vzduchu', ['domace-potreby', 'cistiace-prostriedky'], 'osviež|osviez|air wick|glade|ambi pur|vôň'];
+$PAP  = ['Kancelársky papier', ['papier'], null];
+$PIS  = ['Perá a písacie potreby', ['pisacie-potreby'], 'pero|ceruz|zvýraz|popisov|fix'];
+$ZAK  = ['Zakladače a obaly', ['zakladace-archivacia'], null];
+$DROB = ['Drobné kancelárske potreby', ['drobne-potreby', 'zosity-bloky'], 'lepiac|spink|spon|bloč|blok|zošív|nožnic|batér|post-it|záložk'];
+$PRAN = ['Pranie', ['pranie', 'avivaze'], null];
+$VLH  = ['Vlhčené obrúsky', ['detska-hygiena', 'papierova-hygiena', 'intimna-kozmetika'], 'vlhčen'];
+$INK  = ['Inkontinencia', ['inkontinencia'], null];
+$TELO = ['Sprchovanie a starostlivosť o telo', ['sprchovanie', 'telova-kozmetika'], null];
+$DET  = ['Detská hygiena', ['detska-hygiena'], null];
+$PLI  = ['Plienky', ['plienky'], null];
+
 return [
-  'kancelarie' => ['Kancelárie', 'users', 'Čistá a upravená kancelária bez starostí', 'Toaletný papier, utierky, mydlá a čistiace prostriedky pre kancelárie, coworkingy a administratívne budovy.', [
-    ['Papier a utierky', ['papierova-hygiena'], null],
-    ['Hygiena rúk', ['mydla'], 'dezinfek'],
-    ['Čistenie priestorov', ['cistiace-prostriedky'], null],
-    ['Kuchynka a riad', ['umyvanie-riadu', 'domace-potreby'], null]]],
-  'kaviarne' => ['Kaviarne', 'drop', 'Všetko pre prevádzku, kde záleží na detailoch', 'Umývanie riadu, utierky, čistiace prostriedky a hygiena rúk pre kaviarne, cukrárne a bistrá.', [
-    ['Umývanie riadu', ['umyvanie-riadu'], null],
-    ['Utierky a papier', ['papierova-hygiena'], null],
-    ['Čistenie a dezinfekcia', ['cistiace-prostriedky'], 'dezinfek'],
-    ['Hygiena rúk', ['mydla'], null],
-    ['Pomôcky', ['domace-potreby'], 'hubk|rukavic|handr']]],
-  'restauracie' => ['Reštaurácie', 'spray', 'Hygiena kuchyne aj sály na jednom mieste', 'Odmasťovače, prostriedky na riad, utierky a hygiena pre reštaurácie, jedálne a stravovacie zariadenia.', [
-    ['Umývanie riadu a umývačky', ['umyvanie-riadu'], null],
-    ['Čistiace prostriedky', ['cistiace-prostriedky'], null],
-    ['Papier a utierky', ['papierova-hygiena'], null],
-    ['Hygiena rúk', ['mydla'], null],
-    ['Pomôcky a rukavice', ['domace-potreby'], null]]],
-  'kina' => ['Kiná a kultúrne zariadenia', 'star', 'Čisté sály, toalety a vstupné priestory', 'Prostriedky pre kiná, divadlá a kultúrne domy: toalety, podlahy, osviežovače a hygiena návštevníkov.', [
-    ['Toalety a papier', ['papierova-hygiena'], null],
-    ['Hygiena rúk', ['mydla'], null],
-    ['Čistenie podláh a povrchov', ['cistiace-prostriedky'], null],
-    ['Osviežovače a vône', ['domace-potreby'], 'osvie|vzduch|sviec']]],
-  'skoly' => ['Školy', 'award', 'Bezpečná hygiena pre žiakov aj personál', 'Mydlá, papier a čistiace prostriedky pre základné a stredné školy, jedálne a telocvične.', [
-    ['Hygiena rúk', ['mydla'], null],
-    ['Papier a utierky', ['papierova-hygiena'], null],
-    ['Čistenie tried a chodieb', ['cistiace-prostriedky'], null],
-    ['Šatne a telocvičňa', ['deodoranty', 'sprchovanie'], null]]],
-  'skolky' => ['Škôlky a jasle', 'baby', 'Jemné a bezpečné pre najmenších', 'Vlhčené obrúsky, detská hygiena, jemné mydlá a čistiace prostriedky pre škôlky a detské skupiny.', [
-    ['Detská hygiena', ['detska-hygiena', 'plienky'], null],
-    ['Mydlá a umývanie rúk', ['mydla'], null],
-    ['Papier a utierky', ['papierova-hygiena'], null],
-    ['Čistenie a pranie', ['cistiace-prostriedky', 'pranie', 'avivaze'], null]]],
-  'detske-domovy' => ['Detské domovy a sociálne služby', 'home', 'Pranie a hygiena pre veľké domácnosti', 'Veľké balenia pracích prostriedkov, hygieny a starostlivosti o telo pre detské domovy a zariadenia sociálnych služieb.', [
-    ['Pranie a aviváže', ['pranie', 'avivaze'], null],
-    ['Starostlivosť o telo', ['sprchovanie', 'mydla', 'sampony', 'deodoranty'], null],
-    ['Detská hygiena', ['detska-hygiena', 'plienky'], null],
-    ['Čistenie a papier', ['cistiace-prostriedky', 'papierova-hygiena'], null]]],
-  'ubytovanie' => ['Ubytovanie a wellness', 'gift', 'Komfort pre hostí od prvej minúty', 'Sprchové gély, šampóny, mydlá, pranie a papier pre hotely, penzióny, apartmány a wellness.', [
-    ['Kúpeľňa hostí', ['sprchovanie', 'sampony', 'mydla'], null],
-    ['Pranie bielizne', ['pranie', 'avivaze'], null],
-    ['Papier a hygiena', ['papierova-hygiena'], null],
-    ['Čistenie izieb', ['cistiace-prostriedky'], null]]],
+  'kaviarne' => ['Kaviarne a bistrá', 'drop', 'Čo kaviareň minie každý mesiac', 'Saponát, tablety do umývačky, utierky, servítky, mydlo a čistiace prostriedky pre kaviarne, cukrárne a bistrá.', [$RIAD, $UMYV, $UT, $SERV, $MYD, $TP, $POV, $WC, $VREC, $POM]],
+  'restauracie' => ['Reštaurácie', 'spray', 'Spotrebný tovar pre kuchyňu aj sálu', 'Umývanie riadu, odmasťovače, utierky, servítky, hygiena rúk a vrecia na odpad pre reštaurácie a jedálne.', [$UMYV, $RIAD, $POV, $UT, $SERV, $MYD, $TP, $WC, $VREC, $POM]],
+  'kancelarie' => ['Kancelárie a firmy', 'users', 'Čistá kancelária a všetko na písanie', 'Toaletný papier, utierky, mydlo, kuchynka a kancelárske potreby pre firmy, kancelárie a coworkingy.', [$TP, $UT, $MYD, $RIAD, $UMYV, $PAP, $PIS, $ZAK, $DROB, $WC, $VREC, $VON]],
+  'skoly' => ['Základné a stredné školy', 'award', 'Hygiena pre žiakov a papier pre učiteľov', 'Toaletný papier, utierky, mydlo, čistiace prostriedky a kancelárske potreby pre školy.', [$TP, $UT, $MYD, $WC, $POV, $VREC, $PAP, $PIS, $DROB, $POM]],
+  'skolky' => ['Škôlky a jasle', 'baby', 'Jemná hygiena pre najmenších', 'Vlhčené obrúsky, detská hygiena, plienky, papier, mydlo a čistiace prostriedky pre škôlky a jasle.', [$VLH, $DET, $PLI, $TP, $UT, $MYD, $WC, $POV, $PRAN, $VREC]],
+  'vysoke-skoly' => ['Vysoké školy a internáty', 'award', 'Toalety, kuchynky a kancelárie fakúlt', 'Spotrebný tovar pre fakulty, internáty a študentské domovy: papier, hygiena, čistenie a kancelárske potreby.', [$TP, $UT, $MYD, $WC, $POV, $RIAD, $VREC, $PAP, $PIS, $DROB]],
+  'domovy-dochodcov' => ['Domovy dôchodcov a sociálne služby', 'home', 'Starostlivosť o klientov každý deň', 'Inkontinenčné pomôcky, vlhčené obrúsky, hygiena tela, pranie a čistenie pre domovy dôchodcov a zariadenia sociálnych služieb.', [$INK, $VLH, $TELO, $MYD, $TP, $UT, $PRAN, $WC, $POV, $POM]],
+  'ubytovanie' => ['Ubytovanie a penzióny', 'gift', 'Pripravená izba pre každého hosťa', 'Toaletný papier, mydlá, sprchové gély, pranie a čistiace prostriedky pre penzióny, hotely a apartmány.', [$TP, $MYD, $TELO, $PRAN, $WC, $POV, $UT, $VREC, $VON]],
 ];

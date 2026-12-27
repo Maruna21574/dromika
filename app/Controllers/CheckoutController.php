@@ -6,7 +6,7 @@ final class CheckoutController extends Controller
         $u = Auth::user() ?: [];
         $f = ['email' => '', 'first_name' => '', 'last_name' => '', 'phone' => '', 'street' => '', 'city' => '', 'zip' => '', 'company' => '', 'ico' => '', 'dic' => '', 'ic_dph' => '', 'note' => '', 'pickup_point' => ''];
         foreach ($f as $k => $_) $f[$k] = old($k, $u[$k] ?? '');
-        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', 'gopay'); $f['reward'] = old('reward', '');
+        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::onlineAvailable()) $f['payment'] = 'cod'; $f['reward'] = old('reward', '');
         return $f;
     }
 
@@ -32,7 +32,8 @@ final class CheckoutController extends Controller
         csrf_check();
         $lines = Cart::lines();
         $ship = isset(Pricing::SHIPPING[$_POST['shipping'] ?? '']) ? $_POST['shipping'] : 'courier';
-        $pay = isset(Pricing::PAYMENT[$_POST['payment'] ?? '']) ? $_POST['payment'] : 'gopay';
+        $pay = isset(Pricing::PAYMENT[$_POST['payment'] ?? '']) ? $_POST['payment'] : Pricing::defaultPayment();
+        if (!Pricing::onlineAvailable()) $pay = 'cod';
         $q = Pricing::quote($lines, $ship, $pay, $this->voucher($_POST['reward'] ?? ''));
         json_out(['html' => View::partial('cart/_summary', ['lines' => $lines, 'q' => $q, 'ship' => $ship])]);
     }
@@ -54,7 +55,9 @@ final class CheckoutController extends Controller
         if (!preg_match('/^\+?[0-9 ]{9,16}$/', $f['phone'])) $errors['phone'] = 'Zadajte platné telefónne číslo.';
         if (!preg_match('/^\d{3}\s?\d{2}$/', $f['zip'])) $errors['zip'] = 'PSČ v tvare 811 01.';
         if (!isset(Pricing::SHIPPING[$f['shipping']])) $errors['shipping'] = 'Vyberte dopravu.';
+        if ($f['shipping'] === 'zilina' && !isset($errors['zip']) && !Pricing::inZilinaRegion($f['zip'])) $errors['zip'] = 'Toto PSČ nie je v Žilinskom kraji. Zvoľte inú dopravu.';
         if (!isset(Pricing::PAYMENT[$f['payment']])) $errors['payment'] = 'Vyberte spôsob platby.';
+        if ($f['payment'] === 'gopay' && !Pricing::onlineAvailable()) $errors['payment'] = 'Online platbu ešte pripravujeme. Vyberte dobierku.';
         if ($f['shipping'] === 'packeta' && $f['pickup_point'] === '') $errors['pickup_point'] = 'Zadajte výdajné miesto Zásielkovne.';
         if (empty($_POST['terms'])) $errors['terms'] = 'Musíte súhlasiť s obchodnými podmienkami.';
         $createAccount = !Auth::check() && !empty($_POST['create_account']);

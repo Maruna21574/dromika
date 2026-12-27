@@ -276,3 +276,28 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 @media(max-width:639px){.slide--cream .sa-chip{align-self:flex-end}}
 @media(max-width:639px){.slide--blush .pgrid .pg-im{padding:4px;display:flex;align-items:center;justify-content:center}.slide--blush .pgrid .pg-im img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}}
 .portal.portal-lite{background:#0b2455;overflow:hidden}.portal-lite #portal-cam>rect{display:none}.portal-lite .portal-svg{will-change:auto;transform:none}
+.p-net{display:block;font-size:12px;color:#5b6b8a;margin-top:-2px}
+
+.tile.is-off{cursor:not-allowed;background:#f1f2f5;border-color:#e1e3e8;filter:grayscale(1);opacity:.6}.tile.is-off:hover{border-color:#e1e3e8}.tile.is-off::after{visibility:hidden}
+
+/* portál: animované logo */
+.portal-tag{display:block}
+.p-drop,.p-l{transform-box:fill-box;transform-origin:50% 100%}
+.p-drop{animation:p-fall 1s cubic-bezier(.5,0,.6,1) backwards,p-breathe 3.2s 2.4s ease-in-out infinite}
+.p-l{animation:p-pop .6s calc(.75s + var(--i)*80ms) cubic-bezier(.3,1.7,.5,1) backwards,p-wave 4.5s calc(3s + var(--i)*90ms) ease-in-out infinite}
+#portal-fill{animation:p-open .4s 2s forwards}
+.portal-tag span{display:inline-block;animation:p-up .55s 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+.portal-tag span:nth-child(2){animation-delay:1.8s}
+.portal-tag span:nth-child(3){animation-delay:2s}
+.portal-go{animation:p-up .55s 2.3s cubic-bezier(.2,.8,.2,1) backwards}
+.portal-go .i{animation:portal-bob 1.6s ease-in-out infinite}
+.portal-hint{animation:p-up .55s 2.5s backwards}
+.portal-zoom .p-drop,.portal-zoom .p-l,.portal-zoom #portal-fill{animation:none}
+@keyframes p-fall{0%{transform:translateY(-520px) scale(.8,1.25)}62%{transform:translateY(0) scale(.92,1.1)}74%{transform:scale(1.18,.8)}87%{transform:translateY(-14px) scale(.95,1.06)}100%{transform:none}}
+@keyframes p-breathe{0%,100%{transform:none}50%{transform:scale(1.035,.97)}}
+@keyframes p-pop{from{opacity:0;transform:translateY(90px) scale(.4) rotate(14deg)}to{opacity:1;transform:none}}
+@keyframes p-wave{0%,14%,100%{transform:none}7%{transform:translateY(-16px)}}
+@keyframes p-open{to{opacity:0}}
+@keyframes p-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.portal-go{margin-top:20px}

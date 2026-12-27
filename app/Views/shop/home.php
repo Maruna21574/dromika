@@ -71,7 +71,7 @@ $pts = $rewards ? array_slice($rewards, 0, 3) : [];
           <b>ZADARMO</b>
           <div class="sa-bar"><i></i></div>
           <div class="sa-scale"><span>0 €</span><span>od <?= (int)setting('free_shipping_from') ?> €</span></div>
-          <div class="sa-rows"><div><span>Kuriér</span><b><?= money(Pricing::shippingPrice('courier')) ?></b></div><div><span>Zásielkovňa</span><b><?= money(Pricing::shippingPrice('packeta')) ?></b></div></div>
+          <div class="sa-rows"><div><span>Kuriér</span><b><?= money(Pricing::shippingPrice('courier')) ?></b></div><div><span>Žilinský kraj</span><b><?= money(Pricing::shippingPrice('zilina')) ?></b></div><div><span>Zásielkovňa</span><b><?= money(Pricing::shippingPrice('packeta')) ?></b></div></div>
         </div>
         <span class="sa-chip c1"><?= icon('clock', 16) ?> Doručenie 1–3 dni</span>
         <span class="sa-chip c2"><?= icon('refresh', 16) ?> 14 dní na vrátenie</span>
@@ -87,7 +87,7 @@ $pts = $rewards ? array_slice($rewards, 0, 3) : [];
 </div></section>
 <?php ob_start(); ?><div class="perks">
   <div><span><?= icon('truck', 24) ?></span><b>Doprava zadarmo</b><small>od <?= money(setting('free_shipping_from')) ?>, kuriér alebo Zásielkovňa</small></div>
-  <div><span><?= icon('shield', 24) ?></span><b>Bezpečná platba</b><small>karta, Apple Pay, Google Pay alebo dobierka</small></div>
+  <div><span><?= icon('shield', 24) ?></span><b>Bezpečná platba</b><small><?= Pricing::onlineAvailable() ? 'karta, Apple Pay, Google Pay alebo dobierka' : 'dobierka, online platbu pripravujeme' ?></small></div>
   <div><span><?= icon('refresh', 24) ?></span><b>14 dní na vrátenie</b><small>bez udania dôvodu</small></div>
   <div><span><?= icon('award', 24) ?></span><b>Body za každý nákup</b><small>1 € = 1 bod, ktorý sa vám vráti</small></div>
 </div><?php $perksHtml = ob_get_clean(); ?>

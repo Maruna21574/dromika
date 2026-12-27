@@ -4,12 +4,20 @@ final class Pricing
 {
     public const SHIPPING = [
         'courier' => ['label' => 'Kuriér na adresu', 'desc' => 'Doručenie do 1–3 pracovných dní', 'setting' => 'ship_courier'],
+        'zilina'  => ['label' => 'Kuriér – Žilinský kraj', 'desc' => 'Doručenie na adresu v Žilinskom kraji', 'setting' => 'ship_zilina'],
         'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
     ];
     public const PAYMENT = [
         'gopay' => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
         'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
     ];
+
+    /** Online platba je dostupná, až keď je GoPay zapnutý v config.php. */
+    public static function onlineAvailable(): bool { return GoPay::enabled(); }
+    public static function defaultPayment(): string { return self::onlineAvailable() ? 'gopay' : 'cod'; }
+
+    /** PSČ okresov Žilinského kraja (BY, CA, DK, KM, LM, MT, NO, RK, TR, TS, ZA). */
+    public static function inZilinaRegion(string $zip): bool { return (bool)preg_match('/^(01[0-5]|02[2-46-9]|03[1-4689])\d{2}$/', str_replace(' ', '', $zip)); }
 
     public static function shippingPrice(string $method): float { return (float)setting(self::SHIPPING[$method]['setting'] ?? 'ship_courier'); }
 

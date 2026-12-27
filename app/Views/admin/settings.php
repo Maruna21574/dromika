@@ -17,8 +17,10 @@
 <div>
   <div class="panel"><div class="p-h"><h3>Doprava a poplatky</h3></div><div class="p-b">
     <div class="field"><label>Kuriér (€)</label><input class="input" name="ship_courier" value="<?= e($v['ship_courier']) ?>"></div>
+    <div class="field"><label>Kuriér – Žilinský kraj (€)</label><input class="input" name="ship_zilina" value="<?= e($v['ship_zilina']) ?>"></div>
     <div class="field"><label>Zásielkovňa (€)</label><input class="input" name="ship_packeta" value="<?= e($v['ship_packeta']) ?>"></div>
     <div class="field"><label>Zásielkovňa – API kľúč widgetu (výber výdajných miest)</label><input class="input" name="packeta_api_key" value="<?= e($v['packeta_api_key']) ?>" placeholder="z client.packeta.com → Podpora → API"></div>
+    <div class="field"><label>Mapy.cz – API kľúč (automatické dopĺňanie adries)</label><input class="input" name="mapy_api_key" value="<?= e($v['mapy_api_key']) ?>" placeholder="z developer.mapy.com"></div>
     <div class="field"><label>Dobierka – poplatok (€)</label><input class="input" name="cod_fee" value="<?= e($v['cod_fee']) ?>"></div>
     <div class="field"><label>Doprava zadarmo od (€)</label><input class="input" name="free_shipping_from" value="<?= e($v['free_shipping_from']) ?>"></div></div></div>
   <div class="panel"><div class="p-h"><h3>Vernostný program a faktúry</h3></div><div class="p-b">

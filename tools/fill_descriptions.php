@@ -35,6 +35,7 @@ $T = [ // slug => [čo to je, na čo sa používa, tip]
  'zosity-bloky' => ['zošit alebo blok', 'písanie poznámok, školu aj kanceláriu', ''],
  'pisacie-potreby' => ['písacia potreba', 'písanie a kreslenie v škole, kancelárii aj doma', ''],
  'zakladace-archivacia' => ['kancelársky zakladač alebo archivačná pomôcka', 'prehľadné ukladanie a archiváciu dokumentov', ''],
+ 'skolske-potreby' => ['školská alebo výtvarná potreba', 'školu, kreslenie, maľovanie a tvorenie', 'Výrobky pre deti používajte pod dohľadom dospelej osoby.'],
  'drobne-potreby' => ['kancelárska pomôcka', 'každodennú prácu v kancelárii, škole aj doma', ''],
 ];
 $intro = [

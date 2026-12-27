@@ -18,6 +18,7 @@ $off = ($p['old_price'] && $p['old_price'] > $p['price']) ? (int)round((1 - $p['
     <a class="p-name" href="/produkt/<?= e($p['slug']) ?>"><?= e($p['name']) ?></a>
     <?php if ($rt): ?><span class="p-rate"><?= stars($rt['avg']) ?> <small><?= number_format($rt['avg'], 1, ',', '') ?> (<?= $rt['n'] ?>)</small></span><?php endif; ?>
     <div class="p-price"><span class="price"><?= money($p['price']) ?></span><?php if ($off): ?><span class="old"><?= money($p['old_price']) ?></span><?php endif; ?></div>
+    <?php if (!empty($b2bNet)): ?><span class="p-net"><?= money(round($p['price'] / (1 + $p['vat_rate'] / 100), 2)) ?> bez DPH</span><?php endif; ?>
     <span class="p-unit"><?= e(unit_label($p['unit_info'], $p['name'])) ?: '&nbsp;' ?></span>
     <?php if ($out): ?><span class="stock stock--out">Momentálne nedostupné</span><?php endif; ?>
   </div>

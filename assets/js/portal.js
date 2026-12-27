@@ -21,7 +21,9 @@
   };
   const ease = t => 1 - Math.pow(1 - t, 3);
   const svgEl = document.getElementById('portal-svg');
+  const fill = document.getElementById('portal-fill');
   const draw = p => {
+    if (p > 0.001) { el.classList.add('portal-zoom'); fill.style.display = 'none'; }   // pri zoome stíchnu animácie a otvorí sa „o“
     if (mob) {                                                // lite: len GPU transform, bez masky
       const f = Math.min(1, Math.max(0, (p - 0.25) / 0.45));
       svgEl.style.transform = `scale(${Math.pow(16, p).toFixed(4)})`;

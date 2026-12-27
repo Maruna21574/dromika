@@ -9,7 +9,6 @@
 <?php endif; if (setting('bing_verification')): ?><meta name="msvalidate.01" content="<?= e(setting('bing_verification')) ?>">
 <?php endif; ?><meta name="format-detection" content="telephone=yes">
 <meta name="theme-color" content="#0b2455">
-<meta property="og:locale" content="sk_SK">
 <?php if (!empty($noindex)): ?><meta name="robots" content="noindex, follow"><?php endif; ?>
 <link rel="canonical" href="<?= e(abs_url(strtok($_SERVER['REQUEST_URI'], '?'))) ?>">
 <meta property="og:title" content="<?= e($title ?? 'Dromika') ?>">
@@ -143,6 +142,7 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>window.DR = { csrf: <?= json_encode(csrf_token()) ?> };</script>
 <?php if (trim((string)setting('packeta_api_key', ''))): ?><script>window.PACKETA_KEY = <?= json_encode(trim((string)setting('packeta_api_key'))) ?>;</script><?php endif; ?>
+<?php if (trim((string)setting('mapy_api_key', ''))): ?><script>window.MAPY_KEY = <?= json_encode(trim((string)setting('mapy_api_key'))) ?>;</script><script src="<?= asset('js/address.js') ?>" defer></script><?php endif; ?>
 <script src="<?= asset('js/app.js') ?>" defer></script>
 <script src="<?= asset('js/wish.js') ?>" defer></script>
 <script src="<?= asset('js/recent.js') ?>" defer></script>

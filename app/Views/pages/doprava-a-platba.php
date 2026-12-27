@@ -2,6 +2,7 @@
 <div class="prose">
 <h2>Spôsoby doručenia</h2>
 <table><thead><tr><th>Spôsob</th><th>Doba doručenia</th><th>Cena</th></tr></thead><tbody>
+<tr><td>Kuriér – Žilinský kraj</td><td>podľa dohody</td><td><?= money(setting('ship_zilina')) ?></td></tr>
 <tr><td>Kuriér na adresu</td><td>1–3 pracovné dni</td><td><?= money(setting('ship_courier')) ?></td></tr>
 <tr><td>Zásielkovňa (Packeta) – výdajné miesto alebo Z-BOX</td><td>1–3 pracovné dni</td><td><?= money(setting('ship_packeta')) ?></td></tr></tbody></table>
 <p><b>Doprava zadarmo</b> pri objednávke od <?= money(setting('free_shipping_from')) ?>. Doručujeme na území Slovenskej republiky. Objednávky prijaté do 14:00 expedujeme v ten istý pracovný deň (ak je tovar skladom), ostatné nasledujúci pracovný deň. <?= vat_note() ?></p>
@@ -9,8 +10,8 @@
 
 <h2>Spôsoby platby</h2>
 <table><thead><tr><th>Spôsob</th><th>Popis</th><th>Poplatok</th></tr></thead><tbody>
-<tr><td>Online cez GoPay</td><td>platobná karta (Visa, Mastercard), Apple Pay, Google Pay, rýchly bankový prevod</td><td>zadarmo</td></tr>
-<tr><td>Dobierka</td><td>platba pri prevzatí zásielky kuriérovi alebo na výdajnom mieste</td><td><?= money(setting('cod_fee')) ?></td></tr></tbody></table>
+<tr><td>Online cez GoPay</td><td>platobná karta (Visa, Mastercard), Apple Pay, Google Pay, rýchly bankový prevod</td><td><?= Pricing::onlineAvailable() ? 'zadarmo' : 'pripravujeme' ?></td></tr>
+<tr><td>Dobierka</td><td>platba pri prevzatí zásielky kuriérovi alebo na výdajnom mieste</td><td><?= (float)setting('cod_fee') > 0 ? money(setting('cod_fee')) : 'zadarmo' ?></td></tr></tbody></table>
 <p>Údaje o platobnej karte nikdy neukladáme ani nevidíme, platbu spracúva certifikovaný poskytovateľ GoPay s.r.o. Po úspešnej platbe vám e-mailom pošleme potvrdenie a faktúru (daňový doklad) v elektronickej podobe, ktorú nájdete aj vo svojom účte.</p>
 
 <h2>Prevzatie zásielky</h2>

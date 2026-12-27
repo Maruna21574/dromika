@@ -29,7 +29,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
         <section class="co-card">
           <h2><i><?= $step() ?></i> Doprava</h2>
           <div class="tiles">
-            <?php $ic = ['courier' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
+            <?php $ic = ['courier' => 'truck', 'zilina' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
               <label class="tile"><input type="radio" name="shipping" value="<?= $k ?>" <?= $f['shipping'] === $k ? 'checked' : '' ?>>
                 <span class="t-ic"><?= icon($ic[$k] ?? 'box', 26) ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= e($s['desc']) ?></small></span>
@@ -70,11 +70,11 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
         <section class="co-card">
           <h2><i><?= $step() ?></i> Platba</h2>
           <div class="tiles">
-            <?php $pi = ['gopay' => 'card', 'cod' => 'receipt']; foreach (Pricing::PAYMENT as $k => $s): ?>
-              <label class="tile"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?>>
+            <?php $pi = ['gopay' => 'card', 'cod' => 'receipt']; foreach (Pricing::PAYMENT as $k => $s): $off = $k === 'gopay' && !Pricing::onlineAvailable(); ?>
+              <label class="tile<?= $off ? ' is-off' : '' ?>"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?><?= $off ? ' disabled' : '' ?>>
                 <span class="t-ic"><?= icon($pi[$k] ?? 'card', 26) ?></span>
-                <span class="t-t"><b><?= e($s['label']) ?></b><small><?= e($s['desc']) ?></small></span>
-                <span class="t-p"><?= $k === 'cod' ? '+' . money(setting('cod_fee')) : 'Zadarmo' ?></span></label>
+                <span class="t-t"><b><?= e($s['label']) ?></b><small><?= $off ? 'Pripravujeme platobnú bránu' : e($s['desc']) ?></small></span>
+                <span class="t-p"><?= $off ? '' : ($k === 'cod' && (float)setting('cod_fee') > 0 ? '+' . money(setting('cod_fee')) : 'Zadarmo') ?></span></label>
             <?php endforeach; ?>
           </div>
         </section>
@@ -107,7 +107,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
     </div>
     <div class="co-submit">
       <button class="btn btn--lg" type="submit" id="pay-btn"><?= icon('lock', 18) ?> Objednať s povinnosťou platby</button>
-      <span><?= icon('shield', 16) ?> Údaje sú prenášané šifrovane. Platby spracúva GoPay.</span><?= pay_logos() ?>
+      <span><?= icon('shield', 16) ?> Údaje sú prenášané šifrovane. <?= Pricing::onlineAvailable() ? 'Platby spracúva GoPay.' : 'Platobnú bránu pripravujeme, zatiaľ platíte dobierkou.' ?></span><?= Pricing::onlineAvailable() ? pay_logos() : '' ?>
     </div>
     <div class="co-seller"><?= View::partial('partials/seller') ?></div>
   </form>

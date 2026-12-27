@@ -11,9 +11,12 @@ final class B2BController extends Controller
         $where = []; $par = [];
         if ($ids) { $where[] = 'category_id IN (' . implode(',', array_map('intval', array_column($ids, 'id'))) . ')'; }
         if ($kw) { $where[] = 'name REGEXP ?'; $par[] = $kw; }
+        if (!empty($sec[3])) { $where[] = 'name NOT REGEXP ?'; $par[] = $sec[3]; }
         if (!$where) return [];
         // ak je zadaný kľúčový výraz a kategórie, slúži kľúčový výraz len ako doplnok (zobrazia sa produkty z kategórie aj zhody)
-        return DB::all('SELECT * FROM products WHERE is_active = 1 AND stock > 0 AND (' . implode(' OR ', $where) . ') ORDER BY sold_count DESC, is_featured DESC LIMIT ' . (int)$limit, $par);
+        // kategória AJ kľúčové slovo; väčšie balenia (litre, desiatky kusov/rolí) uprednostníme – pre prevádzky sú výhodnejšie
+        $big = '(name REGEXP "([2-9]|[1-9][0-9]) ?(l|kg)\\\\b|[1-9][0-9]{1,2} ?(ks|rol|kotúč|PD|praní)|maxi|mega|jumbo|xxl|professional|náhradná náplň")';
+        return DB::all('SELECT * FROM products WHERE is_active = 1 AND stock > 0 AND (' . implode(' AND ', $where) . ') ORDER BY ' . $big . ' DESC, sold_count DESC, is_featured DESC LIMIT ' . (int)$limit, $par);
     }
 
     public function index(): void
@@ -28,7 +31,7 @@ final class B2BController extends Controller
         $segs = $this->segments();
         if (!isset($segs[$p['slug']])) { $this->notFound(); return; }
         $s = $segs[$p['slug']]; $sections = [];
-        foreach ($s[4] as $sec) { $pr = $this->sectionProducts($sec, 24); if ($pr) $sections[] = ['title' => $sec[0], 'cat' => $sec[1][0] ?? '', 'products' => $pr]; }
+        foreach ($s[4] as $sec) { $pr = $this->sectionProducts($sec, 8); if ($pr) $sections[] = ['title' => $sec[0], 'cat' => $sec[1][0] ?? '', 'products' => $pr]; }
         $this->view('b2b/segment', ['title' => $s[0] . ' – produkty pre podniky | Dromika', 'metaDesc' => $s[3], 'slug' => $p['slug'], 's' => $s, 'sections' => $sections, 'segments' => $segs, 'f' => $this->formData($s[0])]);
     }
 

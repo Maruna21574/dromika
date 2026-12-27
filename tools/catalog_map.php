@@ -41,10 +41,12 @@ return [
   'intimna-hygiena' => ['Intímna hygiena', 'heart', [
     'vlozky-tampony'      => ['Vložky a tampóny', ['hygienické vložky', 'tampóny']],
     'intimna-kozmetika'   => ['Intímna kozmetika', ['intímna umývacia emulzia', 'intímne obrúsky']],
+    'inkontinencia'       => ['Inkontinencia', ['inkontinencia']],
   ]],
   'dieta' => ['Dieťa', 'baby', [
     'plienky'             => ['Plienky', ['plienky', 'plienkové nohavičky']],
     'detska-hygiena'      => ['Detská hygiena', ['vlhčené obrúsky', 'detský šampón']],
+    'dojcenske-potreby'   => ['Dojčenské potreby', ['dojčenská fľaša']],
   ]],
   'kancelaria' => ['Kancelária', 'edit', [
     'papier'               => ['Papier', ['xerografický papier']],
@@ -52,5 +54,6 @@ return [
     'pisacie-potreby'      => ['Písacie potreby', ['pero']],
     'zakladace-archivacia' => ['Zakladače a archivácia', ['zakladač']],
     'drobne-potreby'       => ['Drobné kancelárske potreby', ['zošívačka']],
+    'skolske-potreby'      => ['Školské a výtvarné potreby', ['pastelky']],
   ]],
 ];
