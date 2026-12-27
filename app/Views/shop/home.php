@@ -7,7 +7,7 @@ $tops = array_values($navTree);
 $layout = [[2, 2]];
 $pts = $rewards ? array_slice($rewards, 0, 3) : [];
 ?>
-<?php include __DIR__ . '/../partials/portal.php'; ?>
+<?php $showIntro = false; /* úvodná animácia je vypnutá; zapnete ju zmenou na true */ if ($showIntro) include __DIR__ . '/../partials/portal.php'; ?>
 <section class="hero2"><div class="container">
   <div class="hslides" data-hero data-theme="navy">
 
