@@ -88,12 +88,30 @@ final class AdminController extends Controller
                 case 'paid': Orders::markPaid($id); flash('success', 'Objednávka bola označená ako zaplatená.'); break;
                 case 'unpaid': DB::update('orders', ['payment_status' => 'unpaid', 'paid_at' => null], 'id = ?', [$id]); flash('success', 'Platba bola označená ako nezaplatená.'); break;
                 case 'invoice': Orders::ensureInvoice($id); flash('success', 'Faktúra bola vygenerovaná.'); break;
+                case 'packeta':
+                    if ($o['shipping_method'] !== 'packeta') throw new RuntimeException('Objednávka nemá dopravu Packetou.');
+                    if ($o['status'] === 'cancelled') throw new RuntimeException('Objednávka je stornovaná.');
+                    if ($o['tracking_number'] !== '') throw new RuntimeException('Objednávka už má číslo zásielky. Ak ju chcete podať znova, najprv ho zmažte.');
+                    $code = Packeta::createPacket(Packeta::packetAttributes($o, (string)input('point_id'), (float)str_replace(',', '.', (string)input('weight'))));
+                    DB::update('orders', ['tracking_number' => $code], 'id = ?', [$id]);
+                    flash('success', 'Zásielka ' . $code . ' bola vytvorená v Packete.'); break;
                 case 'tracking':
                     DB::update('orders', ['tracking_number' => mb_substr(trim((string)input('tracking')), 0, 80)], 'id = ?', [$id]);
                     flash('success', 'Číslo zásielky bolo uložené.'); break;
             }
         } catch (Throwable $e) { flash('error', $e->getMessage()); }
         redirect('/admin/objednavky/' . $id);
+    }
+
+    public function packetaLabel(array $p): void
+    {
+        $o = Orders::find((int)$p['id']);
+        if (!$o || !($pid = Packeta::packetId((string)$o['tracking_number']))) { $this->notFound(); return; }
+        try { $pdf = Packeta::labelPdf($pid); }
+        catch (Throwable $e) { flash('error', $e->getMessage()); redirect('/admin/objednavky/' . (int)$o['id']); }
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: inline; filename="stitok-' . preg_replace('/\W/', '', $o['number']) . '.pdf"');
+        echo $pdf;
     }
 
     public function invoice(array $p): void
@@ -298,7 +316,7 @@ final class AdminController extends Controller
     public function settingsSave(): void
     {
         csrf_check();
-        foreach (array_keys(settings_defaults()) as $k) if (isset($_POST[$k])) set_setting($k, trim((string)$_POST[$k]));
+        foreach (array_keys(settings_defaults()) as $k) if (isset($_POST[$k]) && !($k === 'packeta_api_password' && trim((string)$_POST[$k]) === '')) set_setting($k, trim((string)$_POST[$k]));
         flash('success', 'Nastavenia boli uložené.'); redirect('/admin/nastavenia');
     }
 }

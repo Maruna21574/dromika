@@ -22,3 +22,57 @@ body.admin { background: #eff2f8; }
 .switch { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; cursor: pointer; input { width: 18px; height: 18px; accent-color: $navy-900; } }
 .login-wrap { max-width: 440px; margin: 60px auto; }
 .profit-box { border: 1px dashed #b8c6e2; border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; background: #f4f7fc; b { font-size: 1.3rem; color: $navy-900; } span { font-size: 12.5px; color: $muted; } }
+
+/* ---- Účet a admin: koralové akcenty, menej jednoliaty vzhľad ---- */
+.acc-nav .who .avatar,.acc-nav .who span.avatar{color:#fff;font-size:20px}
+.acc-nav{overflow:hidden;box-shadow:0 18px 40px -28px rgba(11,36,85,.35)}
+.acc-nav .who{margin:-12px -12px 12px;padding:22px 24px 20px;background:linear-gradient(150deg,#12337a,#0b2455 60%,#061a40);border-bottom:4px solid #f85156}
+.acc-nav .who .avatar{background:#f85156;box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.acc-nav .who b{color:#fff}
+.acc-nav .who span:not(.avatar){color:#b9ccf5}
+.acc-nav a.active,.acc-nav a.active:hover{background:#fff0f0;color:#0b2455;font-weight:700;box-shadow:inset 4px 0 0 #f85156}
+.acc-nav a.active .i{color:#f85156}
+.acc-nav a:not(.active):hover .i{color:#f85156}
+@media (max-width:1099px){.acc-nav{overflow-x:auto}}
+.acc .card{box-shadow:0 18px 40px -30px rgba(11,36,85,.35)}
+.acc .kpis .kpi{border-top:4px solid #0b2455}
+.acc .kpis .kpi:nth-child(2){border-top-color:#f85156}
+.acc .kpis .kpi:nth-child(3){border-top-color:#6e9bff}
+.acc .loyal .prog .bar i{background:linear-gradient(90deg,#f85156,#ff9a7d)}
+.acc .tbl th,.o-items th{background:#0b2455;color:#dce6fb;border-bottom:0}
+.acc .addr>div{background:#f4f7fc;border-radius:14px;padding:16px 18px}
+.acc .addr>div+div{background:#fff3f2}
+.acc .addr h4{color:#e03e43}
+.acc .timeline .st.cur{color:#e03e43}
+.acc .timeline .st.cur::before{background:#f85156;box-shadow:0 0 0 6px rgba(248,81,86,.2)}
+.acc .timeline .st.done::before{background-color:#f85156}
+.acc .timeline .st.done::after{background:#f85156}
+.o-items .o-img{width:92px}
+.o-items .pimg{width:68px;height:68px;background:#fff;border:1px solid #e1e7f0;border-radius:12px;padding:5px}
+.o-items .o-name a{color:#0b2455;font-weight:700}
+.o-items .o-name a:hover{color:#e03e43;text-decoration:underline}
+.o-items .o-name small{display:block;margin-top:3px}
+.o-items tr.o-total td{background:#fff3f2;border-top:2px solid #f85156;color:#0b2455}
+
+body.admin{background:#eef2fa}
+.adm-side{background:linear-gradient(180deg,#0b2455,#061a40)}
+.adm-side nav a.active{background:#f85156;color:#fff;box-shadow:0 10px 22px -10px rgba(248,81,86,.8)}
+.adm-side nav a.active .n{background:#fff;color:#e03e43}
+.adm-head h1{position:relative;padding-left:16px}
+.adm-head h1::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:5px;border-radius:3px;background:#f85156}
+.panel{box-shadow:0 18px 40px -30px rgba(11,36,85,.4)}
+.panel .p-h{background:linear-gradient(90deg,#f4f7fc,#fff)}
+.panel .p-h h3{display:flex;align-items:center;gap:10px;color:#0b2455}
+.panel .p-h h3::before{content:'';width:8px;height:18px;border-radius:3px;background:#f85156}
+body.admin .tbl th{background:#f1f5fc;color:#0b2455}
+body.admin .o-items th{background:#0b2455;color:#dce6fb}
+body.admin .tbl tbody tr:hover td{background:#fff8f7}
+.kpis4 .kpi{position:relative;overflow:hidden;border-top:4px solid #0b2455;box-shadow:0 18px 40px -30px rgba(11,36,85,.4)}
+.kpis4 .kpi:nth-child(2){border-top-color:#6e9bff;background:linear-gradient(160deg,#eef4ff,#fff 60%)}
+.kpis4 .kpi:nth-child(3){border-top-color:#12805c;background:linear-gradient(160deg,#e9f7f1,#fff 60%)}
+.kpis4 .kpi:nth-child(4){border-top-color:#f85156;background:linear-gradient(160deg,#fff0ef,#fff 60%)}
+.kpis4 .kpi:nth-child(5){border-top-color:#e8a817;background:linear-gradient(160deg,#fdf6e3,#fff 60%)}
+.kpis4 .kpi.kpi--navy{background:linear-gradient(150deg,#12337a,#0b2455);border-top-color:#f85156}
+.chart .col .b{background:linear-gradient(180deg,#f85156,#0b2455)}
+.tabs a.active{background:#f85156;border-color:#f85156}
+@media (min-width:1200px){.kpis4{grid-template-columns:repeat(5,minmax(0,1fr))}}

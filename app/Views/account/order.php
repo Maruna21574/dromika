@@ -16,14 +16,14 @@ if ($o['status'] === 'pending' && $o['payment_status'] === 'paid') $curIdx = 1;
       <div><h4>Doprava a platba</h4><address><?= e($o['shipping_label']) ?><?= $o['pickup_point'] ? '<br>' . e($o['pickup_point']) : '' ?><br><?= $o['payment_method'] === 'cod' ? 'Dobierka' : 'Platba online (GoPay)' ?> · <?= status_badge($o['payment_status'], 'pay') ?><?= $o['tracking_number'] ? '<br>Č. zásielky: <b>' . e($o['tracking_number']) . '</b>' : '' ?></address></div>
     </div>
   </div>
-  <div class="card card--flush"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Produkt</th><th class="num">Cena</th><th class="num">Ks</th><th class="num">Spolu</th></tr></thead><tbody>
-    <?php foreach ($items as $it): $slug = $it['product_id'] ? DB::val('SELECT slug FROM products WHERE id = ?', [$it['product_id']]) : null; $img = $it['product_id'] ? DB::val('SELECT image FROM products WHERE id = ?', [$it['product_id']]) : ''; ?>
-      <tr><td><img class="pimg" src="<?= e(product_img($img)) ?>" alt=""></td><td><?= $slug ? '<a href="/produkt/' . e($slug) . '">' . e($it['name']) . '</a>' : e($it['name']) ?><br><small class="muted">EAN <?= e($it['ean']) ?></small></td><td class="num"><?= money($it['unit_price']) ?></td><td class="num"><?= (int)$it['qty'] ?></td><td class="num"><b><?= money($it['unit_price'] * $it['qty']) ?></b></td></tr>
+  <div class="card card--flush o-card"><div class="tbl-wrap"><table class="tbl o-items"><thead><tr><th></th><th>Produkt</th><th class="num">Cena</th><th class="num">Ks</th><th class="num">Spolu</th></tr></thead><tbody>
+    <?php foreach ($items as $it): $prod = $it['product_id'] ? DB::one('SELECT slug, image FROM products WHERE id = ?', [$it['product_id']]) : null; $url = $prod ? '/produkt/' . $prod['slug'] : null; ?>
+      <tr><td class="o-img"><?= $url ? '<a href="' . e($url) . '">' : '' ?><img class="pimg" src="<?= e(product_img($prod['image'] ?? '')) ?>" alt=""><?= $url ? '</a>' : '' ?></td><td class="o-name"><?= $url ? '<a href="' . e($url) . '">' . e($it['name']) . '</a>' : e($it['name']) ?><small class="muted">EAN <?= e($it['ean']) ?></small></td><td class="num"><?= money($it['unit_price']) ?></td><td class="num"><?= (int)$it['qty'] ?></td><td class="num"><b><?= money($it['unit_price'] * $it['qty']) ?></b></td></tr>
     <?php endforeach; ?>
     <tr><td colspan="4" class="num">Doprava</td><td class="num"><?= money($o['shipping_price']) ?></td></tr>
     <?php if ($o['payment_fee'] > 0): ?><tr><td colspan="4" class="num">Dobierka</td><td class="num"><?= money($o['payment_fee']) ?></td></tr><?php endif; ?>
     <?php if ($o['discount'] > 0): ?><tr><td colspan="4" class="num">Zľava</td><td class="num">−<?= money($o['discount']) ?></td></tr><?php endif; ?>
-    <tr><td colspan="4" class="num"><b>Spolu</b></td><td class="num"><b style="font-size:1.1rem"><?= money($o['total']) ?></b></td></tr>
+    <tr class="o-total"><td colspan="4" class="num"><b>Spolu</b></td><td class="num"><b style="font-size:1.1rem"><?= money($o['total']) ?></b></td></tr>
   </tbody></table></div></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap">
     <?php if ($o['invoice_number']): ?><a class="btn" href="/ucet/objednavky/<?= e($o['number']) ?>/faktura" target="_blank"><?= icon('receipt', 18) ?> Zobraziť faktúru <?= e($o['invoice_number']) ?></a><?php endif; ?>

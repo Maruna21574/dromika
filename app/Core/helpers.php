@@ -79,7 +79,7 @@ function settings_defaults(): array
         'company_email' => 'info@dromika.sk', 'company_phone' => '+421 908 347 969',
         'shop_open_hours' => 'Denne 7:00–22:00',
         'points_per_euro' => '1', 'welcome_points' => '50', 'free_shipping_from' => '49',
-        'packeta_api_key' => '', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '3.90', 'ship_packeta' => '2.90', 'ship_zilina' => '3.50', 'cod_fee' => '0',
+        'packeta_api_key' => '', 'packeta_api_password' => '', 'packeta_sender' => '', 'packeta_weight' => '1', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '3.90', 'ship_packeta' => '2.90', 'ship_zilina' => '3.50', 'cod_fee' => '0',
         'gsc_verification' => '', 'bing_verification' => '', 'ga4_id' => '', 'invoice_due_days' => '14', 'default_vat' => '23',
     ];
 }
@@ -136,7 +136,7 @@ function qs(array $override = [], array $drop = []): string
 }
 
 const ORDER_STATUS = [
-    'pending' => 'Čaká na platbu', 'processing' => 'Spracováva sa', 'shipped' => 'Odoslaná',
+    'pending' => 'Prijatá', 'processing' => 'Spracováva sa', 'shipped' => 'Odoslaná',
     'completed' => 'Dokončená', 'cancelled' => 'Zrušená',
 ];
 const PAY_STATUS = ['unpaid' => 'Nezaplatená', 'paid' => 'Zaplatená', 'failed' => 'Platba zlyhala', 'refunded' => 'Vrátená'];

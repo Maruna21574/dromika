@@ -7,7 +7,7 @@
     <div class="a-form">
       <h2>Prihlásenie</h2>
       <form method="post" action="/prihlasenie"><?= csrf_field() ?>
-        <div class="field"><label for="email">E-mail</label><input class="input" id="email" type="email" name="email" value="<?= e(old('email')) ?>" autocomplete="email" required autofocus></div>
+        <div class="field"><label for="email">E-mail</label><input class="input" id="email" type="text" inputmode="email" autocapitalize="none" name="email" value="<?= e(old('email')) ?>" autocomplete="email" required autofocus></div>
         <div class="field"><label for="password">Heslo</label><input class="input" id="password" type="password" name="password" autocomplete="current-password" required></div>
         <p class="small"><a href="/zabudnute-heslo">Zabudli ste heslo?</a></p>
         <button class="btn btn--lg btn--block" type="submit">Prihlásiť sa</button>

@@ -210,7 +210,8 @@
     if (ppBtn) ppBtn.addEventListener('click', () => {
       const open = () => window.Packeta.Widget.pick(window.PACKETA_KEY, p => {
         if (!p) return;
-        ppSet('Zásielkovňa: ' + p.name + ', ' + [p.street, p.zip, p.city].filter(Boolean).join(', ') + ' (ID ' + p.id + ')');
+        const pid = p.carrierId ? p.carrierId + ':' + (p.carrierPickupPointId || '') : p.id, tail = ' (ID ' + pid + ')';
+        ppSet(('Zásielkovňa: ' + p.name + ', ' + [p.street, p.zip, p.city].filter(Boolean).join(', ')).slice(0, 200 - tail.length) + tail);
         const z = $('#zip'), c = $('#city'), st = $('#street');
         if (z && !z.value && p.zip) z.value = p.zip;
         if (c && !c.value && p.city) c.value = p.city;

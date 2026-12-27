@@ -73,6 +73,7 @@ $r->get('/admin', [AdminController::class, 'dashboard']);
 $r->get('/admin/objednavky', [AdminController::class, 'orders']);
 $r->get('/admin/objednavky/{id}', [AdminController::class, 'order']);
 $r->post('/admin/objednavky/{id}', [AdminController::class, 'orderAction']);
+$r->get('/admin/objednavky/{id}/stitok', [AdminController::class, 'packetaLabel']);
 $r->get('/admin/objednavky/{id}/faktura', [AdminController::class, 'invoice']);
 $r->get('/admin/produkty', [AdminController::class, 'products']);
 $r->get('/admin/produkty/novy', [AdminController::class, 'productForm']);

@@ -19,7 +19,10 @@
     <div class="field"><label>Kuriér (€)</label><input class="input" name="ship_courier" value="<?= e($v['ship_courier']) ?>"></div>
     <div class="field"><label>Kuriér – Žilinský kraj (€)</label><input class="input" name="ship_zilina" value="<?= e($v['ship_zilina']) ?>"></div>
     <div class="field"><label>Zásielkovňa (€)</label><input class="input" name="ship_packeta" value="<?= e($v['ship_packeta']) ?>"></div>
-    <div class="field"><label>Zásielkovňa – API kľúč widgetu (výber výdajných miest)</label><input class="input" name="packeta_api_key" value="<?= e($v['packeta_api_key']) ?>" placeholder="z client.packeta.com → Podpora → API"></div>
+    <div class="field"><label>Zásielkovňa – API kľúč widgetu (výber výdajných miest)</label><input class="input" name="packeta_api_key" value="<?= e($v['packeta_api_key']) ?>" placeholder="client.packeta.com → Zákaznícka podpora"></div>
+    <div class="field"><label>Zásielkovňa – API heslo (odosielanie zásielok z adminu)</label><input class="input" type="password" name="packeta_api_password" value="" autocomplete="new-password" placeholder="<?= $v['packeta_api_password'] !== '' ? 'uložené – nechajte prázdne, ak sa nemení' : 'client.packeta.com → Zákaznícka podpora' ?>"></div>
+    <div class="grid-2"><div class="field"><label>Označenie odosielateľa v Packete</label><input class="input" name="packeta_sender" value="<?= e($v['packeta_sender']) ?>" placeholder="z Packety → Odosielatelia"></div>
+    <div class="field"><label>Predvolená hmotnosť (kg)</label><input class="input" name="packeta_weight" value="<?= e($v['packeta_weight']) ?>"></div></div>
     <div class="field"><label>Mapy.cz – API kľúč (automatické dopĺňanie adries)</label><input class="input" name="mapy_api_key" value="<?= e($v['mapy_api_key']) ?>" placeholder="z developer.mapy.com"></div>
     <div class="field"><label>Dobierka – poplatok (€)</label><input class="input" name="cod_fee" value="<?= e($v['cod_fee']) ?>"></div>
     <div class="field"><label>Doprava zadarmo od (€)</label><input class="input" name="free_shipping_from" value="<?= e($v['free_shipping_from']) ?>"></div></div></div>
