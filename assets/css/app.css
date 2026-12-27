@@ -324,3 +324,6 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 @keyframes ty-pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
 @keyframes ty-fall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(260px) rotate(calc(var(--r) + 420deg))}}
 @media(prefers-reduced-motion:reduce){.ty-confetti{display:none}.ty-hero .ty-mark{animation:none}}
+
+/* mobilný panel filtrov sa musí dať posúvať */
+.filters.open{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}

@@ -158,22 +158,14 @@ final class ShopController extends Controller
         $out = ROOT . '/assets/img/og/default.jpg';
         if ($photo && is_file($photo) && function_exists('imagecreatefromstring')) {
             $dir = ROOT . '/storage/og';
-            $cache = $dir . '/' . (int)$prod['id'] . '-' . md5($prod['image'] . filemtime($photo) . filemtime($tpl) . filemtime(ROOT . '/app/Core/OgImage.php')) . '.jpg';
-            if (!is_file($cache) && ($src = OgImage::cutout($photo) ?? @imagecreatefromstring(file_get_contents($photo)))) {
+            $cache = $dir . '/' . (int)$prod['id'] . '-' . md5($prod['image'] . filemtime($photo) . filemtime($tpl) . filemtime(__FILE__)) . '.jpg';
+            if (!is_file($cache) && ($src = @imagecreatefromstring(file_get_contents($photo)))) {
+                // fotka na bielej karte, ktorá je už súčasťou šablóny
                 $im = imagecreatefromjpeg($tpl);
                 $w = imagesx($src); $h = imagesy($src);
-                $card = imagecolorsforindex($src, imagecolorat($src, 0, 0))['alpha'] === 0; // fotka sa nedala vyrezať
-                $k = min(440 / $w, ($card ? 440 : 500) / $h);
+                $k = min(440 / $w, 440 / $h);
                 $nw = (int)round($w * $k); $nh = (int)round($h * $k);
-                $x = 900 - intdiv($nw, 2); $y = 574 - $nh - ($card ? 30 : 0);
-                if ($card) {
-                    $white = imagecolorallocate($im, 255, 255, 255); $r = 28; $p = 24;
-                    $x1 = $x - $p; $y1 = $y - $p; $x2 = $x + $nw + $p; $y2 = $y + $nh + $p;
-                    imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $white);
-                    imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $white);
-                    foreach ([[$x1 + $r, $y1 + $r], [$x2 - $r, $y1 + $r], [$x1 + $r, $y2 - $r], [$x2 - $r, $y2 - $r]] as [$cx, $cy]) imagefilledellipse($im, $cx, $cy, $r * 2, $r * 2, $white);
-                }
-                imagecopyresampled($im, $src, $x, $y, 0, 0, $nw, $nh, $w, $h);
+                imagecopyresampled($im, $src, 900 - intdiv($nw, 2), 315 - intdiv($nh, 2), 0, 0, $nw, $nh, $w, $h);
                 if (!is_dir($dir)) @mkdir($dir, 0775, true);
                 if (!@imagejpeg($im, $cache, 90)) { header('Content-Type: image/jpeg'); imagejpeg($im, null, 90); return; }
             }
