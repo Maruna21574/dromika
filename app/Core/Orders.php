@@ -154,10 +154,21 @@ final class Orders
         }
         $pay = $o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : ($o['payment_method'] === 'cod' ? 'Platba prebehne pri prevzatí zásielky (dobierka).' : 'Platba čaká na dokončenie.');
         $invoice = $o['invoice_number'] ? '<p><a href="' . e(abs_url('/faktura/' . $o['number'] . '/' . $o['access_token'])) . '">Zobraziť faktúru č. ' . e($o['invoice_number']) . '</a></p>' : '';
-        $html = '<h2 style="margin:0 0 8px;color:#0b2455">Ďakujeme za objednávku č. ' . e($o['number']) . '</h2>'
-            . '<p>Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>'
+        $label = 'font-size:11px;font-weight:bold;letter-spacing:1px;color:#7a89a8;text-transform:uppercase';
+        $line = static fn(string $n, string $v) => '<tr><td colspan="2" style="padding-top:8px;color:#5d6b86">' . $n . '</td><td align="right" style="padding-top:8px;white-space:nowrap">' . $v . '</td></tr>';
+        $html = '<h1 style="margin:0 0 10px;font-size:24px;line-height:1.3;color:#0b2455">Ďakujeme za objednávku</h1>'
+            . '<p style="margin:0 0 24px">Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>'
+            . '<table width="100%" cellspacing="0" style="background:#f6f8fc;border-left:4px solid #0b2455;margin-bottom:24px"><tr>'
+            . '<td style="padding:14px 16px"><span style="' . $label . '">Objednávka</span><br><strong style="color:#0b2455">' . e($o['number']) . '</strong></td>'
+            . '<td style="padding:14px 16px"><span style="' . $label . '">Dátum</span><br><strong style="color:#0b2455">' . date('j. n. Y', strtotime($o['created_at'])) . '</strong></td>'
+            . '<td style="padding:14px 16px"><span style="' . $label . '">Platba</span><br><strong style="color:#0b2455">' . ($o['payment_method'] === 'cod' ? 'Dobierka' : 'Online') . '</strong></td></tr></table>'
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
-            . '<tr><td colspan="2" style="padding-top:14px;font-size:17px"><strong>Spolu</strong></td><td align="right" style="padding-top:14px;font-size:22px;color:#f85156;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>'
+            . $line('Doprava', $o['shipping_price'] > 0 ? money($o['shipping_price']) : 'Zadarmo')
+            . ($o['payment_fee'] > 0 ? $line('Dobierka', money($o['payment_fee'])) : '')
+            . ($o['discount'] > 0 ? $line('Zľava', '−' . money($o['discount'])) : '')
+            . '<tr><td colspan="2" style="padding-top:14px;border-bottom:2px solid #0b2455;padding-bottom:12px;font-size:16px"><strong>Spolu s DPH</strong></td><td align="right" style="padding-top:14px;padding-bottom:12px;border-bottom:2px solid #0b2455;font-size:20px;color:#0b2455;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>'
+            . '<p style="margin:24px 0 0"><span style="' . $label . '">Doručenie</span><br><strong style="color:#0b2455">' . e($o['shipping_label']) . '</strong><br>'
+            . ($o['pickup_point'] ? e($o['pickup_point']) : e(trim($o['first_name'] . ' ' . $o['last_name'])) . '<br>' . e($o['street']) . ', ' . e(trim($o['zip'] . ' ' . $o['city']))) . '</p>'
             . ($o['points_earned'] > 0 && $o['user_id'] ? '<p>Za túto objednávku získate <strong>' . (int)$o['points_earned'] . ' bodov</strong> vernostného programu.</p>' : '')
             . Mailer::button($link, 'Zobraziť objednávku') . $invoice;
         Mailer::send($o['email'], 'Potvrdenie objednávky č. ' . $o['number'] . ' – Dromika', $html);
