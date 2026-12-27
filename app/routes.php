@@ -7,6 +7,7 @@ $r->get('/kategoria/{slug}', [ShopController::class, 'listing']);
 $r->get('/nakupny-zoznam', [ShopController::class, 'wishlist']);
 $r->get('/api/zoznam', [ShopController::class, 'wishlistApi']);
 $r->get('/produkt/{slug}', [ShopController::class, 'product']);
+$r->get('/og/produkt/{slug}', [ShopController::class, 'ogProduct']);
 $r->get('/hladat', [ShopController::class, 'search']);
 $r->get('/api/suggest', [ShopController::class, 'suggest']);
 $r->post('/api/chat', [ChatController::class, 'ask']);

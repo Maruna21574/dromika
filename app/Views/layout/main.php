@@ -24,7 +24,11 @@
   ["@type" => "WebSite", "@id" => abs_url("/#web"), "url" => abs_url("/"), "name" => "Dromika", "inLanguage" => "sk", "publisher" => ["@id" => abs_url("/#org")],
    "potentialAction" => ["@type" => "SearchAction", "target" => abs_url("/hladat") . "?q={search_term_string}", "query-input" => "required name=search_term_string"]]
 ]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR) ?></script>
-<meta property="og:image" content="<?= e($ogImage ?? abs_url(asset('img/og-image.jpg'))) ?>">
+<?php $ogImg = $ogImage ?? og_image(); ?>
+<meta property="og:image" content="<?= e($ogImg) ?>">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<?= e($title ?? 'Dromika – drogéria online') ?>">
+<meta name="twitter:image" content="<?= e($ogImg) ?>">
 <meta name="theme-color" content="#0b2455">
 <link rel="icon" type="image/png" sizes="32x32" href="<?= asset('img/favicon-32.png') ?>"><link rel="icon" type="image/png" sizes="192x192" href="<?= asset('img/favicon-192.png') ?>"><link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="<?= asset('img/apple-touch-icon.png') ?>">

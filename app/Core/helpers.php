@@ -103,6 +103,15 @@ function product_img(?string $file): string
     return $file && is_file(ROOT . '/uploads/products/' . $file) ? '/uploads/products/' . rawurlencode($file) : asset('img/placeholder.svg');
 }
 
+// Obrázok pre zdieľanie (Open Graph) podľa adresy stránky; súbory sú v assets/img/og/
+function og_image(): string
+{
+    $path = trim((string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+    $key = $path === '' ? 'home' : preg_replace(['#^kategoria/#', '#^pre-podniky/#', '#^pre-podniky$#'], ['kat-', 'b2b-', 'b2b'], $path);
+    if (!preg_match('/^[a-z0-9-]+$/', $key) || !is_file(ROOT . "/assets/img/og/$key.jpg")) $key = 'default';
+    return abs_url(asset("img/og/$key.jpg"));
+}
+
 function ean_valid(string $ean): bool
 {
     if (!preg_match('/^\d{8}$|^\d{12,14}$/', $ean)) return false;

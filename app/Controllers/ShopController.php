@@ -144,9 +144,46 @@ final class ShopController extends Controller
             'title' => $prod['name'] . ' | Dromika', 'ogType' => 'product',
             'metaDesc' => mb_substr($prod['name'] . ' – ' . money($prod['price']) . '. ' . trim(preg_replace('/\s+/u', ' ', strtok((string)($prod['description'] ?? ''), "
 "))) . ' Skladom, doručenie po celom Slovensku.', 0, 158),
-            'variants' => $variants, 'prod' => $prod, 'parent' => $parent, 'related' => $related, 'images' => $images, 'ogImage' => abs_url(product_img($prod['image'])),
+            'variants' => $variants, 'prod' => $prod, 'parent' => $parent, 'related' => $related, 'images' => $images, 'ogImage' => abs_url('/og/produkt/' . rawurlencode($prod['slug']) . '?v=' . max((int)@filemtime(ROOT . '/uploads/products/' . $prod['image']), (int)filemtime(ROOT . '/assets/img/og/_produkt.jpg'))),
             'points' => (int)floor($prod['price'] * (float)setting('points_per_euro')),
         ]);
+    }
+
+    // Obrázok produktu pre zdieľanie: fotka vsadená do značkovej šablóny 1200×630
+    public function ogProduct(array $p): void
+    {
+        $prod = DB::one('SELECT id, image FROM products WHERE slug = ? AND is_active = 1', [$p['slug']]);
+        $photo = $prod && $prod['image'] ? ROOT . '/uploads/products/' . $prod['image'] : '';
+        $tpl = ROOT . '/assets/img/og/_produkt.jpg';
+        $out = ROOT . '/assets/img/og/default.jpg';
+        if ($photo && is_file($photo) && function_exists('imagecreatefromstring')) {
+            $dir = ROOT . '/storage/og';
+            $cache = $dir . '/' . (int)$prod['id'] . '-' . md5($prod['image'] . filemtime($photo) . filemtime($tpl) . filemtime(ROOT . '/app/Core/OgImage.php')) . '.jpg';
+            if (!is_file($cache) && ($src = OgImage::cutout($photo) ?? @imagecreatefromstring(file_get_contents($photo)))) {
+                $im = imagecreatefromjpeg($tpl);
+                $w = imagesx($src); $h = imagesy($src);
+                $card = imagecolorsforindex($src, imagecolorat($src, 0, 0))['alpha'] === 0; // fotka sa nedala vyrezať
+                $k = min(440 / $w, ($card ? 440 : 500) / $h);
+                $nw = (int)round($w * $k); $nh = (int)round($h * $k);
+                $x = 900 - intdiv($nw, 2); $y = 574 - $nh - ($card ? 30 : 0);
+                if ($card) {
+                    $white = imagecolorallocate($im, 255, 255, 255); $r = 28; $p = 24;
+                    $x1 = $x - $p; $y1 = $y - $p; $x2 = $x + $nw + $p; $y2 = $y + $nh + $p;
+                    imagefilledrectangle($im, $x1 + $r, $y1, $x2 - $r, $y2, $white);
+                    imagefilledrectangle($im, $x1, $y1 + $r, $x2, $y2 - $r, $white);
+                    foreach ([[$x1 + $r, $y1 + $r], [$x2 - $r, $y1 + $r], [$x1 + $r, $y2 - $r], [$x2 - $r, $y2 - $r]] as [$cx, $cy]) imagefilledellipse($im, $cx, $cy, $r * 2, $r * 2, $white);
+                }
+                imagecopyresampled($im, $src, $x, $y, 0, 0, $nw, $nh, $w, $h);
+                if (!is_dir($dir)) @mkdir($dir, 0775, true);
+                if (!@imagejpeg($im, $cache, 90)) { header('Content-Type: image/jpeg'); imagejpeg($im, null, 90); return; }
+            }
+            if (is_file($cache)) $out = $cache;
+        }
+        header('Content-Type: image/jpeg');
+        header('Cache-Control: public, max-age=604800');
+        header_remove('Pragma'); header_remove('Expires');
+        header('Content-Length: ' . filesize($out));
+        readfile($out);
     }
 
     public function suggest(): void
