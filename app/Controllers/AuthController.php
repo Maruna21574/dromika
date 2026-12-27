@@ -52,14 +52,48 @@ final class AuthController extends Controller
         elseif (DB::val('SELECT id FROM users WHERE email = ?', [$d['email']])) $err = 'Účet s týmto e-mailom už existuje.';
         if ($err) { keep_old($d); flash('error', $err); redirect('/registracia'); }
 
-        $id = DB::insert('users', $d + ['password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'marketing_consent' => empty($_POST['marketing']) ? 0 : 1]);
+        if (!Signup::start($d + ['password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'marketing_consent' => empty($_POST['marketing']) ? 0 : 1])) {
+            keep_old($d); flash('error', 'Overovací e-mail sa nepodarilo odoslať. Skúste to prosím neskôr.'); redirect('/registracia');
+        }
+        redirect('/overenie');
+    }
+
+    public function verifyForm(): void
+    {
+        $p = Signup::pending();
+        if (!$p) redirect('/registracia');
+        $this->view('auth/verify', ['title' => 'Overenie e-mailu | Dromika', 'noindex' => true, 'email' => $p['user']['email']]);
+    }
+
+    public function verify(): void
+    {
+        csrf_check();
+        $r = Signup::verify((string)input('code'));
+        if (is_string($r)) { flash('error', $r); redirect(Signup::pending() ? '/overenie' : '/registracia'); }
+        [$id, $orderId] = $r;
         $cart = $_SESSION['cart'] ?? [];
-        Auth::login(DB::one('SELECT * FROM users WHERE id = ?', [$id]));
-        Loyalty::welcome((int)$id);
+        $u = DB::one('SELECT * FROM users WHERE id = ?', [$id]);
+        Auth::login($u);
+        Loyalty::welcome($id);
         $_SESSION['cart'] = $cart;
-        Mailer::send($d['email'], 'Vitajte v Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Vitajte, ' . e($d['first_name']) . '!</h2><p>Váš účet je pripravený. Za každý nákup získavate body, ktoré môžete vymeniť za zľavy, dopravu zdarma alebo darčeky.</p><p><a href="' . e(abs_url('/vernostny-program')) . '">Zistiť viac o vernostnom programe</a></p>');
-        flash('success', 'Registrácia prebehla úspešne. Vitajte v Dromika!');
+        Mailer::send($u['email'], 'Vitajte v Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Vitajte, ' . e($u['first_name']) . '!</h2><p>Váš účet je pripravený. Za každý nákup získavate body, ktoré môžete vymeniť za zľavy, dopravu zdarma alebo darčeky.</p><p><a href="' . e(abs_url('/vernostny-program')) . '">Zistiť viac o vernostnom programe</a></p>');
+        flash('success', 'E-mail je overený. Vitajte v Dromika!');
+        // objednávku vytvorenú počas registrácie priradíme k novému účtu
+        $o = $orderId ? Orders::find((int)$orderId) : null;
+        if ($o && !$o['user_id']) {
+            DB::update('orders', ['user_id' => $id, 'points_earned' => (int)floor(max(0, $o['subtotal'] - $o['discount']) * (float)setting('points_per_euro'))], 'id = ?', [$o['id']]);
+            Orders::awardPoints((int)$o['id']);
+            redirect('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);
+        }
         redirect('/ucet');
+    }
+
+    public function resendCode(): void
+    {
+        csrf_check();
+        if (Signup::sendCode()) flash('success', 'Poslali sme nový kód.');
+        else flash('error', 'Nový kód teraz nevieme poslať. Skúste to o minútu.');
+        redirect('/overenie');
     }
 
     public function logout(): void { csrf_check(); Auth::logout(); flash('success', 'Boli ste odhlásený.'); redirect('/'); }

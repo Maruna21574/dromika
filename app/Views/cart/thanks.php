@@ -11,6 +11,7 @@ if ($unpaid) $done = 1; elseif ($paid) $done = max($done, 2);
 <div class="container page">
   <div class="ty">
     <header class="ty-hero<?= $unpaid ? ' warn' : '' ?>">
+      <?php if (!$unpaid): ?><span class="ty-confetti" aria-hidden="true"><?php for ($i = 0; $i < 28; $i++): ?><i style="--x:<?= ($i * 37) % 100 ?>%;--d:<?= ($i % 9) * 0.14 ?>s;--r:<?= ($i * 67) % 360 ?>deg;--c:<?= ['#f85156', '#8fb0ff', '#ffd166', '#7be0ae', '#fff'][$i % 5] ?>"></i><?php endfor; ?></span><?php endif; ?>
       <span class="ty-mark"><?= icon($unpaid ? 'info' : 'check', 30) ?></span>
       <div class="ty-head">
         <?php if ($unpaid): ?>
@@ -23,6 +24,8 @@ if ($unpaid) $done = 1; elseif ($paid) $done = max($done, 2);
       </div>
       <div class="ty-num"><small>Číslo objednávky</small><b><?= e($o['number']) ?></b></div>
     </header>
+
+    <?php if (Signup::pending()): ?><p style="margin:16px 0 0"><a class="btn btn--block" href="/overenie">Dokončiť vytvorenie účtu – zadať kód z e-mailu</a></p><?php endif; ?>
 
     <?php if ($o['status'] !== 'cancelled'): ?>
     <ol class="ty-steps">

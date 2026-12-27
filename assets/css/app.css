@@ -301,3 +301,26 @@ html.portal-on .portal{display:block;position:fixed;inset:0;z-index:2000;transit
 @keyframes p-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 .portal-go{margin-top:20px}
+
+/* ďakovná stránka – výraznejšia */
+.ty-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2455 0%,#173d8f 60%,#f85156 135%);padding:48px 40px;box-shadow:0 30px 60px -30px rgba(11,36,85,.7)}
+.ty-hero>*:not(.ty-confetti){position:relative;z-index:1}
+.ty-hero .ty-mark{width:84px;height:84px;background:#f85156;color:#fff;box-shadow:0 0 0 10px rgba(248,81,86,.25);animation:ty-pop .7s cubic-bezier(.3,1.8,.5,1) both}
+.ty-hero .ty-mark .i{width:44px;height:44px;stroke-width:2.6}
+.ty-hero.warn .ty-mark{background:#fff4d6;color:#a86b00;box-shadow:none}
+.ty-confetti{position:absolute;inset:0;pointer-events:none}
+.ty-confetti i{position:absolute;left:var(--x);top:-16px;width:9px;height:15px;border-radius:2px;background:var(--c);opacity:0;animation:ty-fall 2.8s var(--d) ease-in 2 both}
+.ty-steps li.done{color:#f85156;border-color:#f85156}
+.ty-grid .ty-box:first-child{border-top:5px solid #f85156}
+.ty-side{background:#eef3fd;border-color:#dbe6fb}
+.ty-side .ty-actions .btn:not(.btn--ghost){background:#f85156;border-color:#f85156}
+.ty-side .ty-actions .btn:not(.btn--ghost):hover{background:#e03e43}
+.ty-sum .total dd{color:#f85156}
+.ty-next{background:#0b2455;border-color:#0b2455}
+.ty-next h2,.ty-next li b{color:#fff}
+.ty-next li span{color:#c9d6f0}
+.ty-next li a{color:#fff}
+.ty-next li::before{background:#f85156}
+@keyframes ty-pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes ty-fall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(260px) rotate(calc(var(--r) + 420deg))}}
+@media(prefers-reduced-motion:reduce){.ty-confetti{display:none}.ty-hero .ty-mark{animation:none}}

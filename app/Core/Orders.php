@@ -147,20 +147,34 @@ final class Orders
         $link = abs_url('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);
         $rows = '';
         foreach ($items as $it) $rows .= '<tr><td style="padding:6px 0;border-bottom:1px solid #eef1f6">' . e($it['name']) . ' × ' . (int)$it['qty'] . '</td><td align="right" style="border-bottom:1px solid #eef1f6">' . money($it['unit_price'] * $it['qty']) . '</td></tr>';
-        $pay = $o['payment_method'] === 'cod' ? 'Platba prebehne pri prevzatí zásielky (dobierka).' : ($o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : 'Platba čaká na dokončenie.');
+        $pay = $o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : ($o['payment_method'] === 'cod' ? 'Platba prebehne pri prevzatí zásielky (dobierka).' : 'Platba čaká na dokončenie.');
+        $invoice = $o['invoice_number'] ? '<p><a href="' . e(abs_url('/faktura/' . $o['number'] . '/' . $o['access_token'])) . '">Zobraziť faktúru č. ' . e($o['invoice_number']) . '</a></p>' : '';
         $html = '<h2 style="margin:0 0 8px;color:#0b2455">Ďakujeme za objednávku č. ' . e($o['number']) . '</h2>'
             . '<p>Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>'
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
             . '<tr><td style="padding-top:10px"><strong>Spolu</strong></td><td align="right" style="padding-top:10px"><strong>' . money($o['total']) . '</strong></td></tr></table>'
             . ($o['points_earned'] > 0 && $o['user_id'] ? '<p>Za túto objednávku získate <strong>' . (int)$o['points_earned'] . ' bodov</strong> vernostného programu.</p>' : '')
-            . '<p><a href="' . e($link) . '" style="display:inline-block;background:#0b2455;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none">Zobraziť objednávku</a></p>';
+            . '<p><a href="' . e($link) . '" style="display:inline-block;background:#0b2455;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none">Zobraziť objednávku</a></p>' . $invoice;
         Mailer::send($o['email'], 'Potvrdenie objednávky č. ' . $o['number'] . ' – Dromika', $html);
+
+        // upozornenie pre predajcu (nie znova pri prevzatej dobierke)
+        if ($o['payment_method'] === 'cod' && $o['payment_status'] === 'paid') return;
+        $admin = '<h2 style="margin:0 0 8px;color:#0b2455">Nová objednávka č. ' . e($o['number']) . '</h2>'
+            . '<p>' . e(trim($o['first_name'] . ' ' . $o['last_name'])) . '<br>' . e($o['phone']) . ' · ' . e($o['email']) . '<br>'
+            . e($o['street']) . ', ' . e(trim($o['zip'] . ' ' . $o['city'])) . '</p>'
+            . '<p>' . e($o['shipping_label']) . ($o['pickup_point'] ? ': ' . e($o['pickup_point']) : '') . '<br>' . $pay . '</p>'
+            . (!empty($o['note']) ? '<p>Poznámka: ' . nl2br(e($o['note'])) . '</p>' : '')
+            . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
+            . '<tr><td style="padding-top:10px"><strong>Spolu</strong></td><td align="right" style="padding-top:10px"><strong>' . money($o['total']) . '</strong></td></tr></table>';
+        Mailer::send((string)setting('company_email'), 'Nová objednávka č. ' . $o['number'] . ' – ' . money($o['total']), $admin);
     }
     public static function sendShipped(int $id): void
     {
+        self::ensureInvoice($id); // faktúra vzniká najneskôr pri odoslaní
         $o = self::find($id); if (!$o) return;
         $html = '<h2 style="margin:0 0 8px;color:#0b2455">Objednávka č. ' . e($o['number']) . ' bola odoslaná</h2><p>Vaša zásielka je na ceste.'
-            . ($o['tracking_number'] ? ' Číslo zásielky: <strong>' . e($o['tracking_number']) . '</strong>.' : '') . '</p>';
+            . ($o['tracking_number'] ? ' Číslo zásielky: <strong>' . e($o['tracking_number']) . '</strong>.' : '') . '</p>'
+            . ($o['invoice_number'] ? '<p><a href="' . e(abs_url('/faktura/' . $o['number'] . '/' . $o['access_token'])) . '">Zobraziť faktúru č. ' . e($o['invoice_number']) . '</a></p>' : '');
         Mailer::send($o['email'], 'Objednávka č. ' . $o['number'] . ' bola odoslaná', $html);
     }
 }

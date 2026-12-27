@@ -12,5 +12,6 @@ return [
         'client_secret' => '',
     ],
     'anthropic' => ['api_key' => '', 'model' => 'claude-opus-5-5'],
-    'mail' => ['from' => 'objednavky@dromika.sk', 'from_name' => 'Dromika'],
+    'mail' => ['from' => 'objednavky@dromika.sk', 'from_name' => 'Dromika',
+        'smtp' => ['host' => 'smtp.m1.websupport.sk', 'port' => 465, 'user' => 'objednavky@dromika.sk', 'password' => '']],
 ];

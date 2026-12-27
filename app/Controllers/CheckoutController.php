@@ -68,12 +68,6 @@ final class CheckoutController extends Controller
         }
         if ($errors) { keep_old($f); $_SESSION['_errors'] = $errors; flash('error', 'Skontrolujte prosím označené polia.'); redirect('/pokladna'); }
 
-        if ($createAccount) {
-            $uid = DB::insert('users', ['email' => $f['email'], 'password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'first_name' => $f['first_name'], 'last_name' => $f['last_name'],
-                'phone' => $f['phone'], 'street' => $f['street'], 'city' => $f['city'], 'zip' => $f['zip'], 'company' => $f['company'], 'ico' => $f['ico'], 'dic' => $f['dic'], 'ic_dph' => $f['ic_dph']]);
-            Auth::login(DB::one('SELECT * FROM users WHERE id = ?', [$uid]));
-            Loyalty::welcome((int)$uid);
-        }
         $userId = Auth::id();
         $voucher = $this->voucher($f['reward']);
         $q = Pricing::quote($lines, $f['shipping'], $f['payment'], $voucher);
@@ -84,7 +78,13 @@ final class CheckoutController extends Controller
 
         Cart::clear();
         $_SESSION['last_order'] = $order['number'];
-        if ($f['payment'] === 'cod') { Orders::sendConfirmation((int)$order['id']); redirect('/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token']); }
+        $verify = $createAccount && Signup::start(['email' => mb_strtolower($f['email']), 'password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'first_name' => $f['first_name'], 'last_name' => $f['last_name'],
+            'phone' => $f['phone'], 'street' => $f['street'], 'city' => $f['city'], 'zip' => $f['zip'], 'company' => $f['company'], 'ico' => $f['ico'], 'dic' => $f['dic'], 'ic_dph' => $f['ic_dph']], (int)$order['id']);
+        if ($f['payment'] === 'cod') {
+            Orders::sendConfirmation((int)$order['id']);
+            if ($verify) { flash('success', 'Objednávku č. ' . $order['number'] . ' sme prijali. Na vytvorenie účtu ešte zadajte kód z e-mailu.'); redirect('/overenie'); }
+            redirect('/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token']);
+        }
         $this->startPayment($order);
     }
 
