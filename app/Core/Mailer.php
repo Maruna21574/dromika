@@ -7,7 +7,7 @@ final class Mailer
         return '<p style="margin:28px 0 4px"><a href="' . e($url) . '" style="display:inline-block;background:#f85156;color:#ffffff;padding:14px 30px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:15px">' . e($label) . '</a></p>';
     }
 
-    public static function send(string $to, string $subject, string $html): bool
+    public static function send(string $to, string $subject, string $html, array $extraHeaders = []): bool
     {
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return false;
         $from = config('mail.from'); $name = config('mail.from_name');
@@ -18,6 +18,7 @@ final class Mailer
             'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64',
             'From: =?UTF-8?B?' . base64_encode($name) . "?= <$from>", "Reply-To: " . setting('company_email'),
         ];
+        $headers = array_merge($headers, $extraHeaders);
         $body = chunk_split(base64_encode($tpl), 76, "\r\n");
         $ok = false; $error = '';
         if (!empty($smtp['password'])) {

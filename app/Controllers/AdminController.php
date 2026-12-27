@@ -307,6 +307,93 @@ final class AdminController extends Controller
     }
 
     // ---------------------------------------------------------------- Nastavenia
+    // ---------------------------------------------------------------- Newsletter
+    private function findNewsletter(int $id): ?array
+    {
+        Newsletter::install();
+        return DB::one('SELECT * FROM newsletters WHERE id = ?', [$id]);
+    }
+    public function newsletters(): void
+    {
+        Newsletter::install();
+        $this->page('admin/newsletters', ['title' => 'Newsletter | Admin', 'adminNav' => 'newsletter',
+            'subscribers' => (int)DB::val('SELECT COUNT(*) FROM users WHERE marketing_consent = 1'),
+            'rows' => DB::all("SELECT n.*, (SELECT COUNT(*) FROM newsletter_queue q WHERE q.newsletter_id = n.id AND q.status = 'sent') sent_n FROM newsletters n ORDER BY n.id DESC LIMIT 100")]);
+    }
+    public function newsletter(array $p): void
+    {
+        $n = $this->findNewsletter((int)$p['id']);
+        if (!$n && (int)$p['id'] !== 0) { $this->notFound(); return; }
+        $n ??= ['id' => 0, 'subject' => '', 'headline' => '', 'body' => '', 'banner' => '', 'product_ids' => '', 'button_text' => 'Pozrieť ponuku', 'button_url' => '', 'audience' => 'all', 'user_ids' => '', 'status' => 'draft'];
+        $sel = implode(',', Newsletter::ids($n['product_ids'])) ?: '0';
+        $this->page('admin/newsletter', ['title' => 'Newsletter | Admin', 'adminNav' => 'newsletter', 'n' => $n, 'stats' => Newsletter::stats((int)$n['id']),
+            'products' => DB::all("SELECT id, name, price, old_price FROM products WHERE is_active = 1 AND (old_price > price OR id IN ($sel)) ORDER BY (id IN ($sel)) DESC, name LIMIT 300"),
+            'customers' => DB::all('SELECT id, email, first_name, last_name FROM users WHERE marketing_consent = 1 ORDER BY last_name, first_name')]);
+    }
+    public function newsletterSave(array $p): void
+    {
+        csrf_check();
+        $id = (int)$p['id']; $n = $this->findNewsletter($id); $action = (string)input('action');
+        if (!$n && $id !== 0) { $this->notFound(); return; }
+        if ($n && $action === 'copy') {
+            $copy = $n; unset($copy['id'], $copy['created_at']); $copy['status'] = 'draft';
+            redirect('/admin/newsletter/' . DB::insert('newsletters', $copy));
+        }
+        if ($n && $n['status'] !== 'draft') redirect('/admin/newsletter/' . $id);
+
+        $ids = array_map('intval', (array)($_POST['products'] ?? []));
+        foreach (preg_split('/[\s,;]+/', (string)input('eans'), -1, PREG_SPLIT_NO_EMPTY) as $ean) {
+            if ($pid = (int)DB::val('SELECT id FROM products WHERE ean = ? AND is_active = 1', [$ean])) $ids[] = $pid;
+            else flash('error', 'Produkt s EAN ' . $ean . ' sa nenašiel.');
+        }
+        $url = trim((string)input('button_url'));
+        $data = [
+            'subject' => mb_substr((string)input('subject'), 0, 190) ?: 'Novinky z Dromika.sk',
+            'headline' => mb_substr((string)input('headline'), 0, 190), 'body' => mb_substr((string)input('body'), 0, 5000),
+            'button_text' => mb_substr((string)input('button_text'), 0, 80), 'button_url' => preg_match('~^https?://~i', $url) ? mb_substr($url, 0, 255) : '',
+            'product_ids' => implode(',', array_slice(array_values(array_unique(array_filter($ids))), 0, 12)),
+            'audience' => input('audience') === 'selected' ? 'selected' : 'all',
+            'user_ids' => implode(',', array_map('intval', (array)($_POST['users'] ?? []))),
+        ];
+        if (!empty($_POST['remove_banner'])) $data['banner'] = '';
+        $f = $_FILES['banner'] ?? null;
+        if ($f && $f['error'] === UPLOAD_ERR_OK) {
+            $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png'][@getimagesize($f['tmp_name'])['mime'] ?? ''] ?? null;
+            if (!$ext || $f['size'] > 3 * 1024 * 1024) flash('error', 'Banner musí byť JPG alebo PNG do 3 MB.');
+            else {
+                $dir = ROOT . '/uploads/newsletter'; if (!is_dir($dir)) mkdir($dir, 0755, true);
+                $data['banner'] = bin2hex(random_bytes(8)) . '.' . $ext;
+                move_uploaded_file($f['tmp_name'], $dir . '/' . $data['banner']);
+            }
+        }
+        if ($n) DB::update('newsletters', $data, 'id = ?', [$id]); else $id = (int)DB::insert('newsletters', $data);
+        $n = $this->findNewsletter($id);
+
+        if ($action === 'test') {
+            $to = (string)input('test_email');
+            $ok = Mailer::send($to, '[SKÚŠKA] ' . $n['subject'], Newsletter::render($n, (string)Auth::user()['first_name'], abs_url('/newsletter/odhlasit')));
+            flash($ok ? 'success' : 'error', $ok ? 'Skúšobný e-mail bol odoslaný na ' . $to . '.' : 'Skúšobný e-mail sa nepodarilo odoslať.');
+        } elseif ($action === 'send') {
+            $count = Newsletter::enqueue($n);
+            if (!$count) flash('error', 'Nie je komu poslať – žiadny z vybraných zákazníkov nemá súhlas so zasielaním noviniek.');
+        } else flash('success', 'Koncept bol uložený.');
+        redirect('/admin/newsletter/' . $id);
+    }
+    public function newsletterPreview(array $p): void
+    {
+        $n = $this->findNewsletter((int)$p['id']);
+        if (!$n) { $this->notFound(); return; }
+        echo View::partial('emails/wrapper', ['subject' => $n['subject'], 'body' => Newsletter::render($n, (string)Auth::user()['first_name'], '#')]);
+    }
+    public function newsletterBatch(array $p): void
+    {
+        csrf_check();
+        $n = $this->findNewsletter((int)$p['id']);
+        if (!$n || $n['status'] === 'draft') json_out(['error' => 'Kampaň sa neodosiela.'], 400);
+        session_write_close();
+        json_out(Newsletter::sendBatch($n));
+    }
+
     public function settings(): void
     {
         $keys = array_keys(settings_defaults());
