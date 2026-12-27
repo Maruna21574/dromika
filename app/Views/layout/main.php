@@ -116,7 +116,7 @@
       <div>
         <a class="f-logo" href="/"><img src="<?= asset('img/dromika-logo-white.svg') ?>" alt="Dromika" width="147" height="44"></a>
         <p class="f-about">Domov. Čistota. Starostlivosť.<br>Všetko pre váš každodenný život – z jedného miesta, s rýchlym doručením a vernostnými odmenami.</p>
-        <div class="socials"><a href="<?= e(setting('social_facebook') ?: '#') ?>" target="_blank" rel="noopener" aria-label="Facebook"><img src="<?= asset('img/social-facebook.svg') ?>" alt="" width="22" height="22"></a><a href="<?= e(setting('social_instagram') ?: '#') ?>" target="_blank" rel="noopener" aria-label="Instagram"><img src="<?= asset('img/social-instagram.svg') ?>" alt="" width="22" height="22"></a></div>
+        <div class="socials"><a href="<?= e(setting('social_facebook') ?: SOCIAL_FACEBOOK) ?>" target="_blank" rel="noopener" aria-label="Facebook"><img src="<?= asset('img/social-facebook.svg') ?>" alt="" width="22" height="22"></a><a href="<?= e(setting('social_instagram') ?: SOCIAL_INSTAGRAM) ?>" target="_blank" rel="noopener" aria-label="Instagram"><img src="<?= asset('img/social-instagram.svg') ?>" alt="" width="22" height="22"></a></div>
         <div class="pay-title">Bezpečné platby</div><?= pay_logos() ?><div class="pay-title">Doručenie</div><?= pay_logos(['packeta'], 'pay-logos ship') ?>
       </div>
       <div><h4>Nákup</h4><ul>

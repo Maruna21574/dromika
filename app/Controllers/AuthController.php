@@ -76,7 +76,7 @@ final class AuthController extends Controller
         Auth::login($u);
         Loyalty::welcome($id);
         $_SESSION['cart'] = $cart;
-        Mailer::send($u['email'], 'Vitajte v Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Vitajte, ' . e($u['first_name']) . '!</h2><p>Váš účet je pripravený. Za každý nákup získavate body, ktoré môžete vymeniť za zľavy, dopravu zdarma alebo darčeky.</p><p><a href="' . e(abs_url('/vernostny-program')) . '">Zistiť viac o vernostnom programe</a></p>');
+        Mailer::send($u['email'], 'Vitajte v Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Vitajte, ' . e($u['first_name']) . '!</h2><p>Váš účet je pripravený. Za každý nákup získavate body, ktoré môžete vymeniť za zľavy, dopravu zdarma alebo darčeky.</p>' . Mailer::button(abs_url('/vernostny-program'), 'Pozrieť vernostný program'));
         flash('success', 'E-mail je overený. Vitajte v Dromika!');
         // objednávku vytvorenú počas registrácie priradíme k novému účtu
         $o = $orderId ? Orders::find((int)$orderId) : null;
@@ -108,7 +108,7 @@ final class AuthController extends Controller
         if ($u) {
             $t = bin2hex(random_bytes(32));
             DB::update('users', ['reset_token' => hash('sha256', $t), 'reset_expires' => date('Y-m-d H:i:s', time() + 3600)], 'id = ?', [$u['id']]);
-            Mailer::send($email, 'Obnova hesla – Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Obnova hesla</h2><p>Heslo si môžete zmeniť na tomto odkaze (platí 1 hodinu):</p><p><a href="' . e(abs_url('/obnova-hesla/' . $t)) . '">Nastaviť nové heslo</a></p><p>Ak ste o zmenu nežiadali, e-mail ignorujte.</p>');
+            Mailer::send($email, 'Obnova hesla – Dromika', '<h2 style="margin:0 0 8px;color:#0b2455">Obnova hesla</h2><p>Heslo si môžete zmeniť na tomto odkaze (platí 1 hodinu):</p>' . Mailer::button(abs_url('/obnova-hesla/' . $t), 'Nastaviť nové heslo') . '<p>Ak ste o zmenu nežiadali, e-mail ignorujte.</p>');
         }
         flash('success', 'Ak účet s týmto e-mailom existuje, poslali sme naň odkaz na obnovu hesla.');
         redirect('/prihlasenie');

@@ -1,6 +1,12 @@
 <?php
 final class Mailer
 {
+    /** Červené tlačidlo do tela e-mailu. */
+    public static function button(string $url, string $label): string
+    {
+        return '<p style="text-align:center;margin:28px 0 8px"><a href="' . e($url) . '" style="display:inline-block;background:#f85156;color:#ffffff;padding:15px 34px;border-radius:99px;text-decoration:none;font-weight:bold;font-size:15px">' . e($label) . ' &rarr;</a></p>';
+    }
+
     public static function send(string $to, string $subject, string $html): bool
     {
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return false;

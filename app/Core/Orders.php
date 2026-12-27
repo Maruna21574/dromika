@@ -146,15 +146,20 @@ final class Orders
         $items = self::items($id);
         $link = abs_url('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);
         $rows = '';
-        foreach ($items as $it) $rows .= '<tr><td style="padding:6px 0;border-bottom:1px solid #eef1f6">' . e($it['name']) . ' × ' . (int)$it['qty'] . '</td><td align="right" style="border-bottom:1px solid #eef1f6">' . money($it['unit_price'] * $it['qty']) . '</td></tr>';
+        foreach ($items as $it) {
+            $file = $it['product_id'] ? (string)DB::val('SELECT image FROM products WHERE id = ?', [$it['product_id']]) : '';
+            $rows .= '<tr><td width="64" style="padding:10px 0;border-bottom:1px solid #eef1f6"><img src="' . e(abs_url(product_img($file))) . '" width="52" height="52" alt="" style="display:block;object-fit:contain;border:1px solid #eef1f6;border-radius:10px;background:#ffffff"></td>'
+                . '<td style="padding:10px 8px;border-bottom:1px solid #eef1f6;line-height:1.4">' . e($it['name']) . '<br><span style="color:#6b7a99;font-size:13px">' . (int)$it['qty'] . ' ks</span></td>'
+                . '<td align="right" style="border-bottom:1px solid #eef1f6;font-weight:bold;white-space:nowrap">' . money($it['unit_price'] * $it['qty']) . '</td></tr>';
+        }
         $pay = $o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : ($o['payment_method'] === 'cod' ? 'Platba prebehne pri prevzatí zásielky (dobierka).' : 'Platba čaká na dokončenie.');
         $invoice = $o['invoice_number'] ? '<p><a href="' . e(abs_url('/faktura/' . $o['number'] . '/' . $o['access_token'])) . '">Zobraziť faktúru č. ' . e($o['invoice_number']) . '</a></p>' : '';
         $html = '<h2 style="margin:0 0 8px;color:#0b2455">Ďakujeme za objednávku č. ' . e($o['number']) . '</h2>'
             . '<p>Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>'
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
-            . '<tr><td style="padding-top:10px"><strong>Spolu</strong></td><td align="right" style="padding-top:10px"><strong>' . money($o['total']) . '</strong></td></tr></table>'
+            . '<tr><td colspan="2" style="padding-top:14px;font-size:17px"><strong>Spolu</strong></td><td align="right" style="padding-top:14px;font-size:22px;color:#f85156;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>'
             . ($o['points_earned'] > 0 && $o['user_id'] ? '<p>Za túto objednávku získate <strong>' . (int)$o['points_earned'] . ' bodov</strong> vernostného programu.</p>' : '')
-            . '<p><a href="' . e($link) . '" style="display:inline-block;background:#0b2455;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none">Zobraziť objednávku</a></p>' . $invoice;
+            . Mailer::button($link, 'Zobraziť objednávku') . $invoice;
         Mailer::send($o['email'], 'Potvrdenie objednávky č. ' . $o['number'] . ' – Dromika', $html);
 
         // upozornenie pre predajcu (nie znova pri prevzatej dobierke)
@@ -165,7 +170,7 @@ final class Orders
             . '<p>' . e($o['shipping_label']) . ($o['pickup_point'] ? ': ' . e($o['pickup_point']) : '') . '<br>' . $pay . '</p>'
             . (!empty($o['note']) ? '<p>Poznámka: ' . nl2br(e($o['note'])) . '</p>' : '')
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
-            . '<tr><td style="padding-top:10px"><strong>Spolu</strong></td><td align="right" style="padding-top:10px"><strong>' . money($o['total']) . '</strong></td></tr></table>';
+            . '<tr><td colspan="2" style="padding-top:14px;font-size:17px"><strong>Spolu</strong></td><td align="right" style="padding-top:14px;font-size:22px;color:#f85156;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>';
         Mailer::send((string)setting('company_email'), 'Nová objednávka č. ' . $o['number'] . ' – ' . money($o['total']), $admin);
     }
     public static function sendShipped(int $id): void
