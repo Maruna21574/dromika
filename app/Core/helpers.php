@@ -277,7 +277,7 @@ function product_variants(array $cur, array $rows): ?array
 /** Logá platobných metód (SVG v assets/img/pay). */
 function pay_logos(?array $which = null, string $cls = 'pay-logos'): string
 {
-    $which ??= [...Pricing::gateways(), 'visa', 'mastercard', 'applepay', 'googlepay'];
+    $which ??= [...array_diff(Pricing::gateways(), ['stripe']), 'visa', 'mastercard', 'applepay', 'googlepay'];
     $names = ['stripe' => 'Stripe', 'gopay' => 'GoPay', 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'applepay' => 'Apple Pay', 'googlepay' => 'Google Pay', 'packeta' => 'Zásielkovňa'];
     $h = '<div class="' . $cls . '">';
     foreach ($which as $k) $h .= '<img src="' . asset('img/pay/' . $k . '.svg') . '" alt="' . e($names[$k]) . '" width="48" height="30" loading="lazy">';

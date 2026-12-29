@@ -9,7 +9,7 @@ final class Pricing
     ];
     public const PAYMENT = [
         'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
-        'stripe' => ['label' => 'Platba kartou online (Stripe)', 'desc' => 'Platobná karta, Apple Pay, Google Pay'],
+        'stripe' => ['label' => 'Platba kartou online', 'desc' => 'Platobná karta, Apple Pay, Google Pay'],
         'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
     ];
 
@@ -24,10 +24,13 @@ final class Pricing
     public static function defaultPayment(): string { return self::gateways()[0] ?? 'cod'; }
     public static function available(string $method): bool { return $method === 'cod' || in_array($method, self::gateways(), true); }
 
-    /** Názvy aktívnych poskytovateľov, napr. „GoPay a Stripe“. Bez zapnutej brány prázdny reťazec. */
-    public static function providerNames(): string { return implode(' a ', array_map(fn($g) => self::PROVIDERS[$g], self::gateways())); }
+    /** Názov brány do textov pre zákazníka. Kartovú bránu nemenujeme, preto môže byť prázdny aj pri zapnutej online platbe. */
+    public static function providerNames(): string { return in_array('gopay', self::gateways(), true) ? 'GoPay' : ''; }
 
-    /** Krátky názov spôsobu platby uloženého pri objednávke. */
+    /** Spôsob platby uloženej objednávky tak, ako ho vidí zákazník. */
+    public static function customerLabel(string $method): string { return match ($method) { 'cod' => 'Dobierka', 'gopay' => 'Platba online (GoPay)', default => 'Platba kartou online' }; }
+
+    /** Krátky názov spôsobu platby pre administráciu. */
     public static function methodName(string $method): string { return self::PROVIDERS[$method] ?? 'Dobierka'; }
 
     /** PSČ okresov Žilinského kraja (BY, CA, DK, KM, LM, MT, NO, RK, TR, TS, ZA). */

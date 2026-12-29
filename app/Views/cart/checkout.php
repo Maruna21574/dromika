@@ -113,7 +113,6 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
     </div>
     <div class="co-submit">
       <button class="btn btn--lg" type="submit" id="pay-btn"><?= icon('lock', 18) ?> Objednať s povinnosťou platby</button>
-      <span><?= icon('shield', 16) ?> Údaje sú prenášané šifrovane. <?= Pricing::onlineAvailable() ? 'Platby spracúva ' . Pricing::providerNames() . '.' : 'Platobnú bránu pripravujeme, zatiaľ platíte dobierkou.' ?></span><?= Pricing::onlineAvailable() ? pay_logos() : '' ?>
     </div>
     <div class="co-seller"><?= View::partial('partials/seller') ?></div>
   </form>

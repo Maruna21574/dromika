@@ -13,7 +13,7 @@ if ($o['status'] === 'pending' && $o['payment_status'] === 'paid') $curIdx = 1;
     </div>
     <div class="addr">
       <div><h4>Doručovacia adresa</h4><address><?= e($o['first_name'] . ' ' . $o['last_name']) ?><br><?= e($o['street']) ?><br><?= e($o['zip'] . ' ' . $o['city']) ?><br><?= e($o['phone']) ?></address></div>
-      <div><h4>Doprava a platba</h4><address><?= e($o['shipping_label']) ?><?= $o['pickup_point'] ? '<br>' . e($o['pickup_point']) : '' ?><br><?= $o['payment_method'] === 'cod' ? 'Dobierka' : 'Platba online (' . Pricing::methodName($o['payment_method']) . ')' ?> · <?= status_badge($o['payment_status'], 'pay') ?><?= $o['tracking_number'] ? '<br>Č. zásielky: <b>' . e($o['tracking_number']) . '</b>' : '' ?></address></div>
+      <div><h4>Doprava a platba</h4><address><?= e($o['shipping_label']) ?><?= $o['pickup_point'] ? '<br>' . e($o['pickup_point']) : '' ?><br><?= e(Pricing::customerLabel($o['payment_method'])) ?> · <?= status_badge($o['payment_status'], 'pay') ?><?= $o['tracking_number'] ? '<br>Č. zásielky: <b>' . e($o['tracking_number']) . '</b>' : '' ?></address></div>
     </div>
   </div>
   <div class="card card--flush o-card"><div class="tbl-wrap"><table class="tbl o-items"><thead><tr><th></th><th>Produkt</th><th class="num">Cena</th><th class="num">Ks</th><th class="num">Spolu</th></tr></thead><tbody>

@@ -23,7 +23,7 @@
 <p>3.5. Predávajúci môže odmietnuť objednávku, ak je tovar trvale nedostupný, ak je podozrenie na zneužitie alebo ak kupujúci opakovane nepreberá zásielky. Nákup je možný aj bez registrácie.</p>
 
 <h2>4. Platobné podmienky</h2>
-<p>4.1. Kupujúci môže zaplatiť: (a) <b>online</b> cez platobnú bránu<?= Pricing::onlineAvailable() ? ' ' . Pricing::providerNames() : '' ?> (platobná karta, Apple Pay, Google Pay, prípadne ďalšie metódy, ktoré brána ponúkne), alebo (b) <b>dobierkou</b> pri prevzatí zásielky <?= (float)setting('cod_fee') > 0 ? 'za poplatok ' . money(setting('cod_fee')) : 'bez poplatku' ?>.<?= Pricing::onlineAvailable() ? '' : ' Online platbu pripravujeme, zatiaľ nie je dostupná.' ?></p>
+<p>4.1. Kupujúci môže zaplatiť: (a) <b>online</b> cez platobnú bránu<?= Pricing::providerNames() ? ' ' . Pricing::providerNames() : '' ?> (platobná karta, Apple Pay, Google Pay, prípadne ďalšie metódy, ktoré brána ponúkne), alebo (b) <b>dobierkou</b> pri prevzatí zásielky <?= (float)setting('cod_fee') > 0 ? 'za poplatok ' . money(setting('cod_fee')) : 'bez poplatku' ?>.<?= Pricing::onlineAvailable() ? '' : ' Online platbu pripravujeme, zatiaľ nie je dostupná.' ?></p>
 <p>4.2. Pri platbe online sa objednávka expeduje po prijatí platby. Ak platba nebola dokončená do 24 hodín, predávajúci môže objednávku zrušiť. Údaje o platobnej karte predávajúci nezískava ani neukladá; spracúva ich výlučne poskytovateľ platobných služieb.</p>
 <p>4.3. Pri dobierke platí kupujúci prepravcovi v hotovosti alebo kartou (podľa možností prepravcu) pri odovzdaní zásielky. Faktúra (daňový doklad) sa kupujúcemu poskytuje v elektronickej podobe a je k dispozícii aj v zákazníckom účte.</p>
 

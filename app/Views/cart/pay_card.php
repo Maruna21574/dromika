@@ -37,7 +37,7 @@
   const $ = id => document.getElementById(id);
   const btn = $('pay-submit'), error = $('pay-error'), wait = $('pay-wait');
   const fail = msg => { error.textContent = msg; };
-  const broken = e => { console.error(e); wait.remove(); fail('Platbu sa nepodarilo načítať. Obnovte stránku alebo to skúste neskôr.'); };
+  const broken = e => { console.error(e); wait.remove(); fail('Platbu sa nepodarilo načítať. Obnovte stránku alebo to skúste neskôr.'<?= Auth::isAdmin() ? ' + " (" + (e && e.message) + ")"' : '' ?>); };
   try {
     const stripe = Stripe(<?= json_encode(Stripe::publishableKey(), JSON_HEX_TAG) ?>, { locale: 'sk' });
     const checkout = stripe.initCheckoutElementsSdk({
@@ -57,7 +57,7 @@
       buttonHeight: 48,
       paymentMethods: { applePay: 'always', googlePay: 'always', link: 'never', paypal: 'never', amazonPay: 'never', klarna: 'never' }
     });
-    const payment = checkout.createPaymentElement({ layout: { type: 'accordion', radios: true, spacedAccordionItems: true }, wallets: { applePay: 'never', googlePay: 'never' } });
+    const payment = checkout.createPaymentElement({ layout: { type: 'accordion', radios: 'always', spacedAccordionItems: true }, wallets: { applePay: 'never', googlePay: 'never' } });
     express.on('ready', e => { if (e.availablePaymentMethods) $('pay-or').hidden = false; });
     payment.on('ready', () => wait.remove());
     express.mount('#pay-express');

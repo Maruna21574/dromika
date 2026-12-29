@@ -10,9 +10,9 @@
 
 <h2>Spôsoby platby</h2>
 <table><thead><tr><th>Spôsob</th><th>Popis</th><th>Poplatok</th></tr></thead><tbody>
-<tr><td>Online<?= Pricing::onlineAvailable() ? ' cez ' . Pricing::providerNames() : '' ?></td><td>platobná karta (Visa, Mastercard), Apple Pay, Google Pay, rýchly bankový prevod (podľa zvolenej brány)</td><td><?= Pricing::onlineAvailable() ? 'zadarmo' : 'pripravujeme' ?></td></tr>
+<tr><td>Online<?= Pricing::providerNames() ? ' cez ' . Pricing::providerNames() : ' kartou' ?></td><td>platobná karta (Visa, Mastercard), Apple Pay, Google Pay, rýchly bankový prevod (podľa zvolenej brány)</td><td><?= Pricing::onlineAvailable() ? 'zadarmo' : 'pripravujeme' ?></td></tr>
 <tr><td>Dobierka</td><td>platba pri prevzatí zásielky kuriérovi alebo na výdajnom mieste</td><td><?= (float)setting('cod_fee') > 0 ? money(setting('cod_fee')) : 'zadarmo' ?></td></tr></tbody></table>
-<p>Údaje o platobnej karte nikdy neukladáme ani nevidíme, platbu spracúva certifikovaný poskytovateľ platobnej brány<?= Pricing::onlineAvailable() ? ' (' . Pricing::providerNames() . ')' : '' ?>. Po úspešnej platbe vám e-mailom pošleme potvrdenie a faktúru (daňový doklad) v elektronickej podobe, ktorú nájdete aj vo svojom účte.</p>
+<p>Údaje o platobnej karte nikdy neukladáme ani nevidíme, platbu spracúva certifikovaný poskytovateľ platobnej brány<?= Pricing::providerNames() ? ' (' . Pricing::providerNames() . ')' : '' ?>. Po úspešnej platbe vám e-mailom pošleme potvrdenie a faktúru (daňový doklad) v elektronickej podobe, ktorú nájdete aj vo svojom účte.</p>
 
 <h2>Prevzatie zásielky</h2>
 <p>Zásielku odporúčame skontrolovať ešte pred podpisom prevzatia. Ak je obal poškodený, spíšte s prepravcom záznam o škode alebo zásielku neprevezmite a kontaktujte nás. Neprevzatie zásielky bez predchádzajúceho oznámenia môže viesť k úhrade nákladov na dopravu a vrátenie. Prevzatím tovaru prechádza na spotrebiteľa nebezpečenstvo škody na tovare.</p>

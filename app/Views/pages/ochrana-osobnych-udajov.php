@@ -20,7 +20,7 @@
 <h2>3. Príjemcovia osobných údajov</h2>
 <p>Údaje poskytujeme len v nevyhnutnom rozsahu týmto kategóriám príjemcov (sprostredkovateľom alebo samostatným prevádzkovateľom):</p>
 <ul>
-<li><b>poskytovatelia platobných brán</b> – GoPay s.r.o. (Brno, Česká republika) a Stripe Payments Europe, Limited (Dublin, Írsko), podľa toho, ktorú bránu pri platbe použijete – spracovanie online platieb; údaje o karte neprechádzajú cez náš server,</li>
+<li><b>poskytovatelia platobných brán</b> – certifikované spoločnosti so sídlom v Európskej únii (napr. v Česku alebo Írsku), podľa zvoleného spôsobu platby – spracovanie online platieb; údaje o karte neprechádzajú cez náš server,</li>
 <li><b>prepravcovia</b> – kuriérske spoločnosti a <b>Packeta Slovakia s.r.o.</b> (Zásielkovňa) – doručenie zásielky a komunikácia o jej stave,</li>
 <li><b>poskytovateľ hostingu a e-mailových služieb</b> (Websupport, s.r.o.) – prevádzka obchodu a odosielanie e-mailov,</li>
 <li><b>účtovník a poradcovia</b> – vedenie účtovníctva, právne a daňové služby,</li>
