@@ -28,7 +28,7 @@
 <p>4.3. Pri dobierke platí kupujúci prepravcovi v hotovosti alebo kartou (podľa možností prepravcu) pri odovzdaní zásielky. Faktúra (daňový doklad) sa kupujúcemu poskytuje v elektronickej podobe a je k dispozícii aj v zákazníckom účte.</p>
 
 <h2>5. Doprava a dodanie tovaru</h2>
-<p>5.1. Tovar sa dodáva na územie Slovenskej republiky: (a) kuriérom na adresu, alebo (b) na výdajné miesto či Z-BOX služby Packeta (Zásielkovňa). Aktuálne ceny a lehoty sú uvedené na stránke <a href="/doprava-a-platba">Doprava a platba</a>.</p>
+<p>5.1. Tovar sa dodáva na územie Slovenskej republiky: (a) kuriérom na adresu, (b) vlastným rozvozom v Martine, Žiline a okolí, alebo (c) na výdajné miesto či Z-BOX služby Packeta (Zásielkovňa). Aktuálne ceny a lehoty sú uvedené na stránke <a href="/doprava-a-platba">Doprava a platba</a>.</p>
 <p>5.2. Objednávky s dostupným tovarom sa expedujú spravidla v ten istý alebo nasledujúci pracovný deň a doručujú sa do 1–3 pracovných dní. Pri objednávkach nad <?= money(setting('free_shipping_from')) ?> je doprava zadarmo.</p>
 <p>5.3. Kupujúci je povinný zásielku pri prevzatí skontrolovať. Ak je obal zjavne poškodený, odporúča sa zásielku neprevziať alebo spísať s prepravcom záznam o škode a bezodkladne kontaktovať predávajúceho. Neskoršie reklamovanie viditeľného poškodenia pri preprave nemá vplyv na práva spotrebiteľa zo zodpovednosti za vady.</p>
 <p>5.4. Ak kupujúci zásielku neprevezme, predávajúci môže požadovať úhradu nákladov na dopravu a vrátenie. Predávajúci môže od zmluvy odstúpiť a vrátiť uhradené plnenie po odpočítaní oprávnených nákladov.</p>

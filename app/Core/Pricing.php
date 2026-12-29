@@ -5,6 +5,7 @@ final class Pricing
     public const SHIPPING = [
         'courier' => ['label' => 'Kuriér na adresu', 'desc' => 'Doručenie do 1–3 pracovných dní', 'setting' => 'ship_courier'],
         'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
+        'local'   => ['label' => 'Rozvoz Martin, Žilina a Turiec', 'desc' => 'Doručíme zadarmo v Martine, Žiline a okolí', 'setting' => null],
     ];
     public const PAYMENT = [
         'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
@@ -48,7 +49,14 @@ final class Pricing
     /** Krátky názov spôsobu platby pre administráciu. */
     public static function methodName(string $method): string { return self::PROVIDERS[$method] ?? ($method === 'invoice' ? 'Na faktúru' : 'Dobierka'); }
 
-    public static function shippingPrice(string $method): float { return (float)setting(self::SHIPPING[$method]['setting'] ?? 'ship_courier'); }
+    public static function shippingPrice(string $method): float
+    {
+        if ($method === 'local') return 0.0; // vlastný rozvoz je vždy zadarmo
+        return (float)setting(self::SHIPPING[$method]['setting'] ?? 'ship_courier');
+    }
+
+    /** PSČ rozvozu: Žilina a okolie (010–013, 015) a Turiec (036, 038, 039). */
+    public static function inLocalArea(string $zip): bool { return (bool)preg_match('/^(01[01235]|03[689])\d{2}$/', str_replace(' ', '', $zip)); }
 
     public static function quote(array $lines, string $ship = 'courier', string $pay = 'gopay', ?array $userReward = null): array
     {

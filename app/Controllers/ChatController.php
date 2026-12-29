@@ -159,7 +159,7 @@ final class ChatController extends Controller
     private function info(): array
     {
         return [
-            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'zdarma_od' => money(setting('free_shipping_from'))],
+            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'rozvoz Martin, Žilina a Turiec' => 'zadarmo', 'zdarma_od' => money(setting('free_shipping_from'))],
             'dobierka_poplatok' => money(setting('cod_fee')), 'platba' => Pricing::onlineAvailable() ? 'online kartou alebo dobierka' : 'dobierka, online platbu pripravujeme',
             'kontakt' => ['email' => setting('company_email'), 'telefon' => setting('company_phone')],
             'predajna' => setting('shop_street') . ', ' . setting('shop_zip') . ' ' . setting('shop_city') . ' – ' . setting('shop_open_hours'),

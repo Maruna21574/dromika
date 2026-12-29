@@ -161,6 +161,7 @@ $descHtml = render_description($prod['description']);
       <div class="pt-ship">
         <div><?= icon('truck', 22) ?><b>Kuriér na adresu</b><span><?= money(setting('ship_courier')) ?></span></div>
         <div><?= icon('package', 22) ?><b>Zásielkovňa</b><span><?= money(setting('ship_packeta')) ?></span></div>
+        <div><?= icon('truck', 22) ?><b>Rozvoz Martin, Žilina, Turiec</b><span>zadarmo</span></div>
         <div><?= icon('refresh', 22) ?><b>Vrátenie do 14 dní</b><span>bez udania dôvodu</span></div>
       </div>
       <p>Nad <b><?= money(setting('free_shipping_from')) ?></b> je doprava zadarmo. Vrátiť nemožno rozbalený hygienický tovar. <a href="/doprava-a-platba">Viac informácií</a></p>

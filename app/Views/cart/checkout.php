@@ -29,11 +29,11 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
         <section class="co-card">
           <h2><i><?= $step() ?></i> Doprava</h2>
           <div class="tiles">
-            <?php $ic = ['courier' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
+            <?php $ic = ['courier' => 'truck', 'packeta' => 'pin', 'local' => 'truck']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
               <label class="tile"><input type="radio" name="shipping" value="<?= $k ?>" <?= $f['shipping'] === $k ? 'checked' : '' ?>>
                 <span class="t-ic<?= $k === 'packeta' ? ' t-logo' : '' ?>"><?php if ($k === 'packeta'): ?><img src="<?= asset('img/pay/packeta.svg') ?>" alt="Packeta"><?php else: ?><?= icon($ic[$k] ?? 'box', 26) ?><?php endif; ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= e($s['desc']) ?></small></span>
-                <span class="t-p" data-ship="<?= $k ?>"><?= $q['free_shipping'] ? 'Zadarmo' : money($price) ?></span></label>
+                <span class="t-p" data-ship="<?= $k ?>"><?= $q['free_shipping'] || $price <= 0 ? 'Zadarmo' : money($price) ?></span></label>
             <?php endforeach; ?>
           </div>
 

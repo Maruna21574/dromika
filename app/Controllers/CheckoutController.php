@@ -58,6 +58,7 @@ final class CheckoutController extends Controller
         if (!isset(Pricing::PAYMENT[$f['payment']])) $errors['payment'] = 'Vyberte spôsob platby.';
         elseif (!Pricing::available($f['payment'])) $errors['payment'] = 'Tento spôsob platby momentálne nie je dostupný. Vyberte iný.';
         if ($f['shipping'] === 'packeta' && $f['pickup_point'] === '') $errors['pickup_point'] = 'Zadajte výdajné miesto Zásielkovne.';
+        if ($f['shipping'] === 'local' && !isset($errors['zip']) && !Pricing::inLocalArea($f['zip'])) $errors['zip'] = 'Na toto PSČ rozvoz nerobíme (len Martin, Žilina a okolie). Zvoľte inú dopravu.';
         if ($f['payment'] === 'invoice') {
             if ($f['company'] === '') $errors['company'] = 'Na faktúru zadajte obchodné meno.';
             if (!preg_match('/^\d{6,8}$/', str_replace(' ', '', $f['ico']))) $errors['ico'] = 'Na faktúru zadajte platné IČO.';

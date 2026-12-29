@@ -3,6 +3,7 @@
 <h2>Spôsoby doručenia</h2>
 <table><thead><tr><th>Spôsob</th><th>Doba doručenia</th><th>Cena</th></tr></thead><tbody>
 <tr><td>Kuriér na adresu</td><td>1–3 pracovné dni</td><td><?= money(setting('ship_courier')) ?></td></tr>
+<tr><td>Rozvoz Martin, Žilina a Turiec</td><td>podľa dohody</td><td>zadarmo</td></tr>
 <tr><td>Zásielkovňa (Packeta) – výdajné miesto alebo Z-BOX</td><td>1–3 pracovné dni</td><td><?= money(setting('ship_packeta')) ?></td></tr></tbody></table>
 <p><b>Doprava zadarmo</b> pri objednávke od <?= money(setting('free_shipping_from')) ?>. Doručujeme na území Slovenskej republiky. Objednávky prijaté do 14:00 expedujeme v ten istý pracovný deň (ak je tovar skladom), ostatné nasledujúci pracovný deň. <?= vat_note() ?></p>
 <p>Pri objednávke vyberiete výdajné miesto Zásielkovne priamo na mape v pokladni. Zásielka je na výdajnom mieste uložená spravidla 7 dní, o prevzatí vás informuje SMS alebo e-mail.</p>
