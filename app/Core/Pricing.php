@@ -3,9 +3,9 @@
 final class Pricing
 {
     public const SHIPPING = [
+        'local'   => ['label' => 'Rozvoz zadarmo – Martin, Žilina, Turiec', 'desc' => 'Bývate v Martine, Žiline alebo okolí? Privezieme zadarmo', 'setting' => null],
         'courier' => ['label' => 'Kuriér na adresu', 'desc' => 'Doručenie do 1–3 pracovných dní', 'setting' => 'ship_courier'],
         'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
-        'local'   => ['label' => 'Rozvoz Martin, Žilina a Turiec', 'desc' => 'Doručíme zadarmo v Martine, Žiline a okolí', 'setting' => null],
     ];
     public const PAYMENT = [
         'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],

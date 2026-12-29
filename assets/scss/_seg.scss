@@ -131,3 +131,11 @@
 .co-page .co-submit #pay-btn { flex-direction: column; justify-content: center; gap: 3px; height: auto; min-height: 66px; padding: 11px 16px; line-height: 1.2; white-space: normal;
   b { font-size: 20px; font-weight: 800; }
   small { font-size: 12.5px; font-weight: 500; opacity: .88; } }
+
+// rozvoz zadarmo: zelené zvýraznenie, aby sa nezlial s kuriérom
+.co-page .tile.tile--free { border-color: $success; background: #f0faf6;
+  .t-ic, &:has(input:checked) .t-ic { background: $success; color: $white; }
+  .t-t b { color: #0f6e4f; }
+  .t-p { background: $success; color: $white; border-radius: 999px; padding: 4px 10px; text-transform: uppercase; letter-spacing: .02em; }
+  &:has(input:checked) { border-color: $success; box-shadow: 0 0 0 1px $success inset; background: #e6f6ef; }
+  &:has(input:checked)::after { border-color: $success; } }
