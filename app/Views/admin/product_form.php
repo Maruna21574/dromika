@@ -41,9 +41,10 @@
       <input type="file" name="image" accept="image/jpeg,image/png,image/webp"><div class="hint">JPG, PNG alebo WebP do 5 MB. Nový obrázok sa použije ako hlavný.</div>
       <?php if (!empty($p['image'])): ?><label class="check" style="justify-content:center;margin-top:8px"><input type="checkbox" name="remove_image" value="1"> <span class="small">Odstrániť aktuálny obrázok</span></label><?php endif; ?>
     </div></div></div>
-    <?php if (!$isNew): ?><div class="panel"><div class="p-b"><form method="post" action="/admin/produkty/<?= (int)$p['id'] ?>/akcia" onsubmit="return confirm('Naozaj odstrániť produkt?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><button class="btn btn--sm btn--danger" type="submit"><?= icon('trash', 16) ?> Odstrániť produkt</button></form></div></div><?php endif; ?>
+    <?php if (!$isNew): ?><div class="panel"><div class="p-b"><button class="btn btn--sm btn--danger" type="submit" form="del-product"><?= icon('trash', 16) ?> Odstrániť produkt</button></div></div><?php endif; ?>
   </div>
 </div></form>
+<?php /* samostatný formulár – HTML neumožňuje vnorený <form> */ if (!$isNew): ?><form id="del-product" method="post" action="/admin/produkty/<?= (int)$p['id'] ?>/akcia" onsubmit="return confirm('Naozaj odstrániť produkt?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"></form><?php endif; ?>
 <script>
 (() => {
   const $ = id => document.getElementById(id), num = v => parseFloat(String(v).replace(',', '.')) || 0;

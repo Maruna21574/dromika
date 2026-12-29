@@ -223,6 +223,7 @@ final class AdminController extends Controller
             case 'delete':
                 if (DB::val('SELECT COUNT(*) FROM order_items WHERE product_id = ?', [$id])) { DB::exec('UPDATE products SET is_active = 0 WHERE id = ?', [$id]); flash('info', 'Produkt je v objednávkach – bol len deaktivovaný.'); }
                 else { DB::exec('DELETE FROM products WHERE id = ?', [$id]); flash('success', 'Produkt bol odstránený.'); }
+                if (!is_ajax()) redirect('/admin/produkty'); // stránka zmazaného produktu už neexistuje
                 break;
         }
         if (is_ajax()) json_out(['ok' => true]);
