@@ -31,7 +31,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
           <div class="tiles">
             <?php $ic = ['courier' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
               <label class="tile"><input type="radio" name="shipping" value="<?= $k ?>" <?= $f['shipping'] === $k ? 'checked' : '' ?>>
-                <span class="t-ic"><?= icon($ic[$k] ?? 'box', 26) ?></span>
+                <span class="t-ic<?= $k === 'packeta' ? ' t-logo' : '' ?>"><?php if ($k === 'packeta'): ?><img src="<?= asset('img/pay/packeta.svg') ?>" alt="Packeta"><?php else: ?><?= icon($ic[$k] ?? 'box', 26) ?><?php endif; ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= e($s['desc']) ?></small></span>
                 <span class="t-p" data-ship="<?= $k ?>"><?= $q['free_shipping'] ? 'Zadarmo' : money($price) ?></span></label>
             <?php endforeach; ?>
@@ -47,7 +47,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
 
           <div class="ship-pane" id="pickup-box" <?= $f['shipping'] === 'packeta' ? '' : 'hidden' ?>>
             <div class="pp-box<?= $f['pickup_point'] ? ' has' : '' ?><?= $err('pickup_point') ? ' bad' : '' ?>" id="pp-box">
-              <span class="pp-logo"><?= icon('pin', 24) ?></span>
+              <span class="pp-logo"><img src="<?= asset('img/pay/packeta.svg') ?>" alt="Packeta"></span>
               <div class="pp-txt"><b id="pp-title"><?= $f['pickup_point'] ? e($f['pickup_point']) : 'Výdajné miesto Zásielkovne' ?></b><small id="pp-sub"><?= $f['pickup_point'] ? 'Zvolené výdajné miesto' : 'Vyberte si výdajné miesto alebo Z-BOX na mape' ?></small></div>
               <?php if ($pk): ?><button class="btn btn--sm" type="button" id="pp-pick"><?= $f['pickup_point'] ? 'Zmeniť' : 'Vybrať na mape' ?></button><?php endif; ?>
             </div>
@@ -112,7 +112,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
       <aside class="sum-panel" id="summary"><?= View::partial('cart/_summary', ['lines' => $lines, 'q' => $q]) ?></aside>
     </div>
     <div class="co-submit">
-      <button class="btn btn--lg" type="submit" id="pay-btn">Objednať s povinnosťou platby</button>
+      <button class="btn btn--lg" type="submit" id="pay-btn"><b>Objednať</b><small>s povinnosťou platby</small></button>
     </div>
   </form>
 </div>
