@@ -29,7 +29,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
         <section class="co-card">
           <h2><i><?= $step() ?></i> Doprava</h2>
           <div class="tiles">
-            <?php $ic = ['courier' => 'truck', 'zilina' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
+            <?php $ic = ['courier' => 'truck', 'packeta' => 'pin']; foreach (Pricing::SHIPPING as $k => $s): $price = Pricing::shippingPrice($k); ?>
               <label class="tile"><input type="radio" name="shipping" value="<?= $k ?>" <?= $f['shipping'] === $k ? 'checked' : '' ?>>
                 <span class="t-ic"><?= icon($ic[$k] ?? 'box', 26) ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= e($s['desc']) ?></small></span>
@@ -56,11 +56,11 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
             <?= $err('pickup_point') ?>
           </div>
 
-          <details class="co-firm"<?= $f['company'] ? ' open' : '' ?>>
+          <details class="co-firm"<?= $f['company'] || $f['payment'] === 'invoice' || isset($errors['company']) || isset($errors['ico']) ? ' open' : '' ?>>
             <summary>Nakupujem na firmu (IČO, DIČ)</summary>
-            <div class="field"><label for="company">Obchodné meno</label><input class="input" id="company" name="company" value="<?= e($f['company']) ?>"></div>
+            <div class="field"><label for="company">Obchodné meno</label><input class="input<?= $cls('company') ?>" id="company" name="company" value="<?= e($f['company']) ?>"><?= $err('company') ?></div>
             <div class="grid-3">
-              <div class="field"><label>IČO</label><input class="input" name="ico" value="<?= e($f['ico']) ?>"></div>
+              <div class="field"><label>IČO</label><input class="input<?= $cls('ico') ?>" name="ico" value="<?= e($f['ico']) ?>"><?= $err('ico') ?></div>
               <div class="field"><label>DIČ</label><input class="input" name="dic" value="<?= e($f['dic']) ?>"></div>
               <div class="field"><label>IČ DPH</label><input class="input" name="ic_dph" value="<?= e($f['ic_dph']) ?>"></div>
             </div>
@@ -70,12 +70,17 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
         <section class="co-card">
           <h2><i><?= $step() ?></i> Platba</h2>
           <div class="tiles">
-            <?php $pi = ['gopay' => 'card', 'stripe' => 'card', 'cod' => 'receipt'];
+            <?php $pi = ['gopay' => 'card', 'stripe' => 'card', 'cod' => 'receipt', 'invoice' => 'receipt'];
+            $logo = ['applepay' => 'applepay', 'gpay' => 'googlepay'];
             // vypnuté brány skryjeme; ak nie je zapnutá žiadna, ukážeme neaktívnu „Platbu online“
-            $methods = Pricing::onlineAvailable() ? array_filter(Pricing::PAYMENT, [Pricing::class, 'available'], ARRAY_FILTER_USE_KEY) : ['gopay' => ['label' => 'Platba online', 'desc' => ''], 'cod' => Pricing::PAYMENT['cod']];
-            foreach ($methods as $k => $s): $off = !Pricing::available($k); ?>
-              <label class="tile<?= $off ? ' is-off' : '' ?>"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?><?= $off ? ' disabled' : '' ?>>
-                <span class="t-ic"><?= icon($pi[$k] ?? 'card', 26) ?></span>
+            $methods = Pricing::onlineAvailable() ? array_filter(Pricing::PAYMENT, [Pricing::class, 'available'], ARRAY_FILTER_USE_KEY) : ['gopay' => ['label' => 'Platba online', 'desc' => ''], 'cod' => Pricing::PAYMENT['cod']] + (Pricing::invoiceEnabled() ? ['invoice' => Pricing::PAYMENT['invoice']] : []);
+            if (Pricing::available('stripe')) {
+                $methods['stripe']['desc'] = 'Visa, Mastercard a ďalšie karty';
+                $methods = Pricing::WALLETS + $methods; // peňaženky ako prvé
+            }
+            foreach ($methods as $k => $s): $wallet = isset(Pricing::WALLETS[$k]); $off = !$wallet && !Pricing::available($k); ?>
+              <label class="tile<?= $off ? ' is-off' : '' ?>" data-pay="<?= $k ?>"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?><?= $off ? ' disabled' : '' ?>>
+                <span class="t-ic"><?php if ($wallet): ?><img src="<?= asset('img/pay/' . $logo[$k] . '-mark.svg') ?>" alt="" width="34" height="34"><?php else: ?><?= icon($pi[$k] ?? 'card', 26) ?><?php endif; ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= $off ? 'Pripravujeme platobnú bránu' : e($s['desc']) ?></small></span>
                 <span class="t-p"><?= $off ? '' : ($k === 'cod' && (float)setting('cod_fee') > 0 ? '+' . money(setting('cod_fee')) : 'Zadarmo') ?></span></label>
             <?php endforeach; ?>

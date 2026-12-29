@@ -27,7 +27,7 @@ if ($o['status'] === 'pending' && $o['payment_status'] === 'paid') $curIdx = 1;
   </tbody></table></div></div>
   <div style="display:flex;gap:12px;flex-wrap:wrap">
     <?php if ($o['invoice_number']): ?><a class="btn" href="/ucet/objednavky/<?= e($o['number']) ?>/faktura" target="_blank"><?= icon('receipt', 18) ?> Zobraziť faktúru <?= e($o['invoice_number']) ?></a><?php endif; ?>
-    <?php if ($o['payment_method'] !== 'cod' && $o['payment_status'] !== 'paid' && $o['status'] !== 'cancelled'): ?><a class="btn btn--accent" href="/platba/znova/<?= e($o['number']) ?>"><?= icon('card', 18) ?> Zaplatiť</a><?php endif; ?>
+    <?php if (!Pricing::offline($o['payment_method']) && $o['payment_status'] !== 'paid' && $o['status'] !== 'cancelled'): ?><a class="btn btn--accent" href="/platba/znova/<?= e($o['number']) ?>"><?= icon('card', 18) ?> Zaplatiť</a><?php endif; ?>
     <?php if ($o['points_earned'] > 0): ?><span class="badge" style="align-self:center;background:#fffaf0;color:#7a5a0a"><?= $o['points_awarded'] ? 'Pripísané' : 'Po úhrade získate' ?> <?= (int)$o['points_earned'] ?> bodov</span><?php endif; ?>
   </div>
 </div></div></div>

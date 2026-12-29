@@ -16,7 +16,7 @@
     <div class="field"><label>Otváracie hodiny zákazníckej podpory</label><input class="input" name="shop_open_hours" value="<?= e($v['shop_open_hours']) ?>"></div>
   </div></div></div>
 <div>
-  <div class="panel"><div class="p-h"><h3>Online platby</h3></div><div class="p-b">
+  <div class="panel"><div class="p-h"><h3>Platby</h3></div><div class="p-b">
     <input type="hidden" name="pay_gopay" value="0">
     <label class="switch"><input type="checkbox" name="pay_gopay" value="1" <?= $v['pay_gopay'] === '1' ? 'checked' : '' ?>> <b>GoPay</b></label>
     <p class="small muted" style="margin:0 0 16px"><?= GoPay::configured() ? 'Prístupy sú v config/config.php' . (config('gopay.sandbox') ? ' (testovací režim – sandbox).' : ' (ostrý režim).') : 'Chýbajú prístupy (GoID, Client ID, Client Secret) v config/config.php – kým tam nebudú, GoPay sa v pokladni nezobrazí.' ?></p>
@@ -27,10 +27,12 @@
     <div class="field"><label>Stripe – tajný kľúč (Secret key)</label><input class="input" type="password" name="stripe_secret_key" value="" autocomplete="new-password" placeholder="<?= $v['stripe_secret_key'] !== '' ? 'uložený – nechajte prázdne, ak sa nemení' : 'sk_test_… alebo sk_live_…' ?>"></div>
     <div class="field"><label>Stripe – podpisový kľúč webhooku (Signing secret)</label><input class="input" type="password" name="stripe_webhook_secret" value="" autocomplete="new-password" placeholder="<?= $v['stripe_webhook_secret'] !== '' ? 'uložený – nechajte prázdne, ak sa nemení' : 'whsec_…' ?>"></div>
     <p class="small muted">Adresa webhooku pre Stripe (Developers → Webhooks):<br><b style="word-break:break-all"><?= e(abs_url('/platba/stripe-webhook')) ?></b><br>Udalosti: checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired, charge.refunded</p>
+    <input type="hidden" name="pay_invoice" value="0">
+    <label class="switch"><input type="checkbox" name="pay_invoice" value="1" <?= $v['pay_invoice'] === '1' ? 'checked' : '' ?>> <b>Platba na faktúru (firmy)</b></label>
+    <p class="small muted" style="margin:0 0 16px">Len pre objednávky s IČO. Vyžaduje vyplnený IBAN. Splatnosť sa nastavuje nižšie, úhradu potvrdíte v detaile objednávky tlačidlom „Označiť ako zaplatenú“.</p>
     <p class="small muted">Dobierka je dostupná vždy.</p></div></div>
   <div class="panel"><div class="p-h"><h3>Doprava a poplatky</h3></div><div class="p-b">
     <div class="field"><label>Kuriér (€)</label><input class="input" name="ship_courier" value="<?= e($v['ship_courier']) ?>"></div>
-    <div class="field"><label>Kuriér – Žilinský kraj (€)</label><input class="input" name="ship_zilina" value="<?= e($v['ship_zilina']) ?>"></div>
     <div class="field"><label>Zásielkovňa (€)</label><input class="input" name="ship_packeta" value="<?= e($v['ship_packeta']) ?>"></div>
     <div class="field"><label>Zásielkovňa – API kľúč widgetu (výber výdajných miest)</label><input class="input" name="packeta_api_key" value="<?= e($v['packeta_api_key']) ?>" placeholder="client.packeta.com → Zákaznícka podpora"></div>
     <div class="field"><label>Zásielkovňa – API heslo (odosielanie zásielok z adminu)</label><input class="input" type="password" name="packeta_api_password" value="" autocomplete="new-password" placeholder="<?= $v['packeta_api_password'] !== '' ? 'uložené – nechajte prázdne, ak sa nemení' : 'client.packeta.com → Zákaznícka podpora' ?>"></div>

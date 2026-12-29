@@ -150,7 +150,7 @@ final class ChatController extends Controller
         return [
             'found' => true, 'number' => $o['number'], 'created' => dt($o['created_at']),
             'status' => ORDER_STATUS[$o['status']] ?? $o['status'], 'payment' => PAY_STATUS[$o['payment_status']] ?? $o['payment_status'],
-            'payment_method' => $o['payment_method'] === 'cod' ? 'dobierka' : 'online kartou',
+            'payment_method' => match ($o['payment_method']) { 'cod' => 'dobierka', 'invoice' => 'na faktúru', default => 'online kartou' },
             'shipping' => $o['shipping_label'], 'pickup_point' => $o['pickup_point'], 'tracking_number' => $o['tracking_number'] ?: null,
             'total' => money($o['total']), 'items' => array_map(fn($i) => $i['qty'] . '× ' . $i['name'], $items),
         ];
@@ -159,7 +159,7 @@ final class ChatController extends Controller
     private function info(): array
     {
         return [
-            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'kuriér Žilinský kraj' => money(setting('ship_zilina')), 'zdarma_od' => money(setting('free_shipping_from'))],
+            'shipping' => ['kuriér' => money(setting('ship_courier')), 'Packeta' => money(setting('ship_packeta')), 'zdarma_od' => money(setting('free_shipping_from'))],
             'dobierka_poplatok' => money(setting('cod_fee')), 'platba' => Pricing::onlineAvailable() ? 'online kartou alebo dobierka' : 'dobierka, online platbu pripravujeme',
             'kontakt' => ['email' => setting('company_email'), 'telefon' => setting('company_phone')],
             'predajna' => setting('shop_street') . ', ' . setting('shop_zip') . ' ' . setting('shop_city') . ' – ' . setting('shop_open_hours'),

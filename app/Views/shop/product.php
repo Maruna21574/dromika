@@ -160,7 +160,6 @@ $descHtml = render_description($prod['description']);
     <div class="pt-panel" data-panel="doprava">
       <div class="pt-ship">
         <div><?= icon('truck', 22) ?><b>Kuriér na adresu</b><span><?= money(setting('ship_courier')) ?></span></div>
-        <div><?= icon('truck', 22) ?><b>Kuriér – Žilinský kraj</b><span><?= money(setting('ship_zilina')) ?></span></div>
         <div><?= icon('package', 22) ?><b>Zásielkovňa</b><span><?= money(setting('ship_packeta')) ?></span></div>
         <div><?= icon('refresh', 22) ?><b>Vrátenie do 14 dní</b><span>bez udania dôvodu</span></div>
       </div>

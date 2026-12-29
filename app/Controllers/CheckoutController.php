@@ -6,7 +6,7 @@ final class CheckoutController extends Controller
         $u = Auth::user() ?: [];
         $f = ['email' => '', 'first_name' => '', 'last_name' => '', 'phone' => '', 'street' => '', 'city' => '', 'zip' => '', 'company' => '', 'ico' => '', 'dic' => '', 'ic_dph' => '', 'note' => '', 'pickup_point' => '', 'marketing' => ''];
         foreach ($f as $k => $_) $f[$k] = old($k, $u[$k] ?? '');
-        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::available($f['payment'])) $f['payment'] = Pricing::defaultPayment(); $f['reward'] = old('reward', '');
+        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::available(isset(Pricing::WALLETS[$f['payment']]) ? 'stripe' : $f['payment'])) $f['payment'] = Pricing::defaultPayment(); $f['reward'] = old('reward', '');
         return $f;
     }
 
@@ -49,16 +49,21 @@ final class CheckoutController extends Controller
 [Tovar mimo ponuky – potvrdiť cenu]
 " . implode("
 ", array_map(fn($x) => '- ' . $x['text'] . ' (' . $x['qty'] . ')', $_SESSION['cart_extra']))), 0, 1500); }
+        $wallet = '';
+        if (isset(Pricing::WALLETS[$f['payment']])) { $wallet = $f['payment']; $f['payment'] = 'stripe'; }
         $errors = [];
         if (!filter_var($f['email'], FILTER_VALIDATE_EMAIL)) $errors['email'] = 'Zadajte platný e-mail.';
         foreach (['first_name' => 'meno', 'last_name' => 'priezvisko', 'street' => 'ulicu a číslo', 'city' => 'mesto'] as $k => $l) if ($f[$k] === '') $errors[$k] = "Zadajte $l.";
         if (!preg_match('/^\+?[0-9 ]{9,16}$/', $f['phone'])) $errors['phone'] = 'Zadajte platné telefónne číslo.';
         if (!preg_match('/^\d{3}\s?\d{2}$/', $f['zip'])) $errors['zip'] = 'PSČ v tvare 811 01.';
         if (!isset(Pricing::SHIPPING[$f['shipping']])) $errors['shipping'] = 'Vyberte dopravu.';
-        if ($f['shipping'] === 'zilina' && !isset($errors['zip']) && !Pricing::inZilinaRegion($f['zip'])) $errors['zip'] = 'Toto PSČ nie je v Žilinskom kraji. Zvoľte inú dopravu.';
         if (!isset(Pricing::PAYMENT[$f['payment']])) $errors['payment'] = 'Vyberte spôsob platby.';
         elseif (!Pricing::available($f['payment'])) $errors['payment'] = 'Tento spôsob platby momentálne nie je dostupný. Vyberte iný.';
         if ($f['shipping'] === 'packeta' && $f['pickup_point'] === '') $errors['pickup_point'] = 'Zadajte výdajné miesto Zásielkovne.';
+        if ($f['payment'] === 'invoice') {
+            if ($f['company'] === '') $errors['company'] = 'Na faktúru zadajte obchodné meno.';
+            if (!preg_match('/^\d{6,8}$/', str_replace(' ', '', $f['ico']))) $errors['ico'] = 'Na faktúru zadajte platné IČO.';
+        }
         if (empty($_POST['terms'])) $errors['terms'] = 'Musíte súhlasiť s obchodnými podmienkami.';
         $createAccount = !Auth::check() && !empty($_POST['create_account']);
         $pw = (string)($_POST['password'] ?? '');
@@ -66,7 +71,7 @@ final class CheckoutController extends Controller
             if (strlen($pw) < 8) $errors['password'] = 'Heslo musí mať aspoň 8 znakov.';
             if (DB::val('SELECT id FROM users WHERE email = ?', [$f['email']])) $errors['email'] = 'Účet s týmto e-mailom už existuje – prihláste sa.';
         }
-        if ($errors) { keep_old($f); $_SESSION['_errors'] = $errors; flash('error', 'Skontrolujte prosím označené polia.'); redirect('/pokladna'); }
+        if ($errors) { if ($wallet) $f['payment'] = $wallet; keep_old($f); $_SESSION['_errors'] = $errors; flash('error', 'Skontrolujte prosím označené polia.'); redirect('/pokladna'); }
 
         $userId = Auth::id();
         $voucher = $this->voucher($f['reward']);
@@ -84,21 +89,22 @@ final class CheckoutController extends Controller
         $_SESSION['last_order'] = $order['number'];
         $verify = $createAccount && Signup::start(['email' => mb_strtolower($f['email']), 'password_hash' => password_hash($pw, PASSWORD_DEFAULT), 'first_name' => $f['first_name'], 'last_name' => $f['last_name'],
             'phone' => $f['phone'], 'street' => $f['street'], 'city' => $f['city'], 'zip' => $f['zip'], 'company' => $f['company'], 'ico' => $f['ico'], 'dic' => $f['dic'], 'ic_dph' => $f['ic_dph'], 'marketing_consent' => empty($_POST['marketing']) ? 0 : 1], (int)$order['id']);
-        if ($f['payment'] === 'cod') {
+        if (Pricing::offline($f['payment'])) {
+            if ($f['payment'] === 'invoice') Orders::ensureInvoice((int)$order['id']); // faktúru posielame hneď s potvrdením
             Orders::sendConfirmation((int)$order['id']);
             if ($verify) { flash('success', 'Objednávku č. ' . $order['number'] . ' sme prijali. Na vytvorenie účtu ešte zadajte kód z e-mailu.'); redirect('/overenie'); }
             redirect('/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token']);
         }
-        $this->startPayment($order);
+        $this->startPayment($order, $wallet);
     }
 
-    private function startPayment(array $order): never
+    private function startPayment(array $order, string $wallet = ''): never
     {
         $method = $order['payment_method'];
         $thanks = '/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token'];
         if (in_array($method, Pricing::gateways(), true)) {
             try {
-                if ($method === 'stripe') redirect('/platba/karta/' . $order['number'] . '?t=' . $order['access_token']); // formulár je na našej stránke
+                if ($method === 'stripe') redirect('/platba/karta/' . $order['number'] . '?t=' . $order['access_token'] . ($wallet ? '&via=' . $wallet : '')); // formulár je na našej stránke
                 $p = GoPay::createPayment($order);
                 DB::update('orders', ['gopay_id' => (string)$p['id']], 'id = ?', [$order['id']]);
                 redirect($p['gw_url']);
@@ -131,7 +137,8 @@ final class CheckoutController extends Controller
             flash('error', 'Platobnú bránu sa nepodarilo spustiť. Objednávku môžete uhradiť neskôr.');
             redirect($thanks);
         }
-        $this->view('cart/pay_card', ['title' => 'Platba kartou | Dromika', 'noindex' => true, 'o' => $o, 'items' => DB::all('SELECT i.*, p.image FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = ? ORDER BY i.id', [$o['id']]), 'clientSecret' => (string)$s['client_secret'], 'thanks' => $thanks]);
+        $via = isset(Pricing::WALLETS[$_GET['via'] ?? '']) ? $_GET['via'] : '';
+        $this->view('cart/pay_card', ['via' => $via, 'title' => 'Platba kartou | Dromika', 'noindex' => true, 'o' => $o, 'items' => DB::all('SELECT i.*, p.image FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = ? ORDER BY i.id', [$o['id']]), 'clientSecret' => (string)$s['client_secret'], 'thanks' => $thanks]);
     }
 
     private function ownedOrder(string $number, ?string $token = null): ?array
@@ -228,7 +235,7 @@ final class CheckoutController extends Controller
     public function retry(array $p): void
     {
         $o = $this->ownedOrder($p['number']);
-        if (!$o || $o['payment_status'] === 'paid' || $o['status'] === 'cancelled' || $o['payment_method'] === 'cod') { $this->notFound(); return; }
+        if (!$o || $o['payment_status'] === 'paid' || $o['status'] === 'cancelled' || Pricing::offline($o['payment_method'])) { $this->notFound(); return; }
         // pred novým pokusom overíme, či predošlá platba medzitým neprešla
         $this->syncPayment($o);
         $o = Orders::find((int)$o['id']);

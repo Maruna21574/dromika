@@ -79,8 +79,8 @@ function settings_defaults(): array
         'company_email' => 'info@dromika.sk', 'orders_email' => 'objednavky@dromika.sk', 'company_phone' => '+421 908 347 969',
         'shop_open_hours' => 'Denne 7:00–22:00',
         'points_per_euro' => '1', 'welcome_points' => '50', 'free_shipping_from' => '49',
-        'packeta_api_key' => '', 'packeta_api_password' => '', 'packeta_sender' => '', 'packeta_weight' => '1', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '3.90', 'ship_packeta' => '2.90', 'ship_zilina' => '3.50', 'cod_fee' => '0',
-        'pay_gopay' => '0', 'pay_stripe' => '0', 'stripe_publishable_key' => '', 'stripe_secret_key' => '', 'stripe_webhook_secret' => '',
+        'packeta_api_key' => '', 'packeta_api_password' => '', 'packeta_sender' => '', 'packeta_weight' => '1', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '2.90', 'ship_packeta' => '2.90', 'cod_fee' => '0.39',
+        'pay_gopay' => '0', 'pay_stripe' => '0', 'pay_invoice' => '0', 'stripe_publishable_key' => '', 'stripe_secret_key' => '', 'stripe_webhook_secret' => '',
         'gsc_verification' => '', 'bing_verification' => '', 'ga4_id' => '', 'invoice_due_days' => '14', 'default_vat' => '23',
     ];
 }

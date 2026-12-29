@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS orders (
   user_id INT UNSIGNED NULL,
   status ENUM('pending','processing','shipped','completed','cancelled') NOT NULL DEFAULT 'pending',
   payment_status ENUM('unpaid','paid','failed','refunded') NOT NULL DEFAULT 'unpaid',
-  payment_method ENUM('gopay','stripe','cod') NOT NULL DEFAULT 'gopay',
+  payment_method ENUM('gopay','stripe','cod','invoice') NOT NULL DEFAULT 'gopay',
   gopay_id VARCHAR(40) NULL,
   stripe_id VARCHAR(100) NULL,
   shipping_method VARCHAR(30) NOT NULL,

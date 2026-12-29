@@ -24,7 +24,7 @@ final class Stripe
     public static function ensureSchema(): void
     {
         if (!DB::one("SHOW COLUMNS FROM orders LIKE 'stripe_id'")) {
-            DB::pdo()->exec("ALTER TABLE orders MODIFY payment_method ENUM('gopay','stripe','cod') NOT NULL DEFAULT 'gopay', ADD stripe_id VARCHAR(100) NULL AFTER gopay_id");
+            DB::pdo()->exec("ALTER TABLE orders MODIFY payment_method ENUM('gopay','stripe','cod','invoice') NOT NULL DEFAULT 'gopay', ADD stripe_id VARCHAR(100) NULL AFTER gopay_id");
         }
     }
 

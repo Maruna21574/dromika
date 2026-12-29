@@ -4,13 +4,19 @@ final class Pricing
 {
     public const SHIPPING = [
         'courier' => ['label' => 'Kuriér na adresu', 'desc' => 'Doručenie do 1–3 pracovných dní', 'setting' => 'ship_courier'],
-        'zilina'  => ['label' => 'Kuriér – Žilinský kraj', 'desc' => 'Doručenie na adresu v Žilinskom kraji', 'setting' => 'ship_zilina'],
         'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
     ];
     public const PAYMENT = [
         'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
         'stripe' => ['label' => 'Platba kartou online', 'desc' => 'Platobná karta, Apple Pay, Google Pay'],
         'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
+        'invoice' => ['label' => 'Na faktúru (pre firmy)', 'desc' => 'Bankovým prevodom do dátumu splatnosti, len s IČO'],
+    ];
+
+    /** Peňaženky ako samostatné voľby v pokladni; platbu spracuje Stripe (v objednávke ostáva 'stripe'). */
+    public const WALLETS = [
+        'applepay' => ['label' => 'Apple Pay', 'desc' => 'Rýchla platba z iPhonu, iPadu alebo Macu'],
+        'gpay'     => ['label' => 'Google Pay', 'desc' => 'Rýchla platba s Google účtom'],
     ];
 
     private const PROVIDERS = ['gopay' => 'GoPay', 'stripe' => 'Stripe'];
@@ -22,19 +28,31 @@ final class Pricing
     }
     public static function onlineAvailable(): bool { return self::gateways() !== []; }
     public static function defaultPayment(): string { return self::gateways()[0] ?? 'cod'; }
-    public static function available(string $method): bool { return $method === 'cod' || in_array($method, self::gateways(), true); }
+    public static function available(string $method): bool
+    {
+        if ($method === 'invoice') return self::invoiceEnabled();
+        return $method === 'cod' || in_array($method, self::gateways(), true);
+    }
+
+    /** IBAN firmy; prázdny alebo vzorový (samé nuly) sa považuje za nevyplnený. */
+    public static function iban(): string
+    {
+        $iban = trim((string)setting('company_iban'));
+        return preg_replace('/^SK|[\s0]/', '', $iban) === '' ? '' : $iban;
+    }
+    /** Platba na faktúru sa ponúka len so zapnutým vypínačom a vyplneným IBAN. */
+    public static function invoiceEnabled(): bool { return setting('pay_invoice') === '1' && self::iban() !== ''; }
+    /** Spôsoby platby mimo platobnej brány. */
+    public static function offline(string $method): bool { return $method === 'cod' || $method === 'invoice'; }
 
     /** Názov brány do textov pre zákazníka. Kartovú bránu nemenujeme, preto môže byť prázdny aj pri zapnutej online platbe. */
     public static function providerNames(): string { return in_array('gopay', self::gateways(), true) ? 'GoPay' : ''; }
 
     /** Spôsob platby uloženej objednávky tak, ako ho vidí zákazník. */
-    public static function customerLabel(string $method): string { return match ($method) { 'cod' => 'Dobierka', 'gopay' => 'Platba online (GoPay)', default => 'Platba kartou online' }; }
+    public static function customerLabel(string $method): string { return match ($method) { 'cod' => 'Dobierka', 'invoice' => 'Faktúra – bankovým prevodom', 'gopay' => 'Platba online (GoPay)', default => 'Platba kartou online' }; }
 
     /** Krátky názov spôsobu platby pre administráciu. */
-    public static function methodName(string $method): string { return self::PROVIDERS[$method] ?? 'Dobierka'; }
-
-    /** PSČ okresov Žilinského kraja (BY, CA, DK, KM, LM, MT, NO, RK, TR, TS, ZA). */
-    public static function inZilinaRegion(string $zip): bool { return (bool)preg_match('/^(01[0-5]|02[2-46-9]|03[1-4689])\d{2}$/', str_replace(' ', '', $zip)); }
+    public static function methodName(string $method): string { return self::PROVIDERS[$method] ?? ($method === 'invoice' ? 'Na faktúru' : 'Dobierka'); }
 
     public static function shippingPrice(string $method): float { return (float)setting(self::SHIPPING[$method]['setting'] ?? 'ship_courier'); }
 

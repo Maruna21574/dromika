@@ -408,6 +408,11 @@ final class AdminController extends Controller
             try { Stripe::ensureSchema(); }
             catch (Throwable $e) { Stripe::log('schema: ' . $e->getMessage()); $_POST['pay_stripe'] = '0'; flash('error', 'Stripe sa nepodarilo zapnúť – databázu sa nepodarilo upraviť (detail v storage/logs/stripe.log).'); }
         }
+        if (($_POST['pay_invoice'] ?? '') === '1') {
+            if (preg_replace('/^SK|[\s0]/', '', trim((string)($_POST['company_iban'] ?? ''))) === '') { $_POST['pay_invoice'] = '0'; flash('error', 'Platbu na faktúru možno zapnúť až po vyplnení IBAN.'); }
+            else try { Orders::ensureSchema(); }
+            catch (Throwable $e) { @file_put_contents(ROOT . '/storage/logs/error.log', date('c') . ' ' . $e . "\n", FILE_APPEND); $_POST['pay_invoice'] = '0'; flash('error', 'Platbu na faktúru sa nepodarilo zapnúť – databázu sa nepodarilo upraviť.'); }
+        }
         foreach (array_keys(settings_defaults()) as $k) if (isset($_POST[$k]) && !(in_array($k, $secret, true) && trim((string)$_POST[$k]) === '')) set_setting($k, trim((string)$_POST[$k]));
         flash('success', 'Nastavenia boli uložené.'); redirect('/admin/nastavenia');
     }

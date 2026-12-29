@@ -71,7 +71,7 @@ $pts = $rewards ? array_slice($rewards, 0, 3) : [];
           <b>ZADARMO</b>
           <div class="sa-bar"><i></i></div>
           <div class="sa-scale"><span>0 €</span><span>od <?= (int)setting('free_shipping_from') ?> €</span></div>
-          <div class="sa-rows"><div><span>Kuriér</span><b><?= money(Pricing::shippingPrice('courier')) ?></b></div><div><span>Žilinský kraj</span><b><?= money(Pricing::shippingPrice('zilina')) ?></b></div><div><span>Zásielkovňa</span><b><?= money(Pricing::shippingPrice('packeta')) ?></b></div></div>
+          <div class="sa-rows"><div><span>Kuriér</span><b><?= money(Pricing::shippingPrice('courier')) ?></b></div><div><span>Zásielkovňa</span><b><?= money(Pricing::shippingPrice('packeta')) ?></b></div></div>
         </div>
         <span class="sa-chip c1"><?= icon('clock', 16) ?> Doručenie 1–3 dni</span>
         <span class="sa-chip c2"><?= icon('refresh', 16) ?> 14 dní na vrátenie</span>

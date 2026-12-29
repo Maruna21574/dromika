@@ -47,6 +47,13 @@ final class Orders
         });
     }
 
+    /** Doplní hodnotu 'invoice' do tabuľky orders (pri prvom zapnutí v admine). */
+    public static function ensureSchema(): void
+    {
+        $col = DB::one("SHOW COLUMNS FROM orders LIKE 'payment_method'");
+        if (!str_contains((string)$col['Type'], "'invoice'")) DB::pdo()->exec("ALTER TABLE orders MODIFY payment_method ENUM('gopay','stripe','cod','invoice') NOT NULL DEFAULT 'gopay'");
+    }
+
     /** Platba prijatá (platobná brána alebo manuálne). Idempotentné aj pri súbežnom návrate zákazníka a webhooku. */
     public static function markPaid(int $id): void
     {
@@ -154,16 +161,22 @@ final class Orders
                 . '<td style="padding:10px 8px;border-bottom:1px solid #eef1f6;line-height:1.4">' . e($it['name']) . '<br><span style="color:#6b7a99;font-size:13px">' . (int)$it['qty'] . ' ks</span></td>'
                 . '<td align="right" style="border-bottom:1px solid #eef1f6;font-weight:bold;white-space:nowrap">' . money($it['unit_price'] * $it['qty']) . '</td></tr>';
         }
-        $pay = $o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : ($o['payment_method'] === 'cod' ? 'Platba prebehne pri prevzatí zásielky (dobierka).' : 'Platba čaká na dokončenie.');
+        $pay = $o['payment_status'] === 'paid' ? 'Platbu sme v poriadku prijali.' : match ($o['payment_method']) {
+            'cod' => 'Platba prebehne pri prevzatí zásielky (dobierka).',
+            'invoice' => 'Sumu uhraďte, prosím, prevodom na účet do dátumu splatnosti na faktúre.',
+            default => 'Platba čaká na dokončenie.',
+        };
+        $bank = $o['payment_method'] === 'invoice' && $o['payment_status'] !== 'paid'
+            ? '<p style="margin:0 0 24px;padding:14px 16px;background:#f6f8fc;line-height:1.7">IBAN: <strong>' . e(Pricing::iban()) . '</strong><br>Variabilný symbol: <strong>' . e($o['number']) . '</strong><br>Suma: <strong>' . money($o['total']) . '</strong>' . ($o['invoice_due_at'] ? '<br>Splatnosť: <strong>' . d($o['invoice_due_at']) . '</strong>' : '') . '</p>' : '';
         $invoice = $o['invoice_number'] ? '<p><a href="' . e(abs_url('/faktura/' . $o['number'] . '/' . $o['access_token'])) . '">Zobraziť faktúru č. ' . e($o['invoice_number']) . '</a></p>' : '';
         $label = 'font-size:11px;font-weight:bold;letter-spacing:1px;color:#7a89a8;text-transform:uppercase';
         $line = static fn(string $n, string $v) => '<tr><td colspan="2" style="padding-top:8px;color:#5d6b86">' . $n . '</td><td align="right" style="padding-top:8px;white-space:nowrap">' . $v . '</td></tr>';
         $html = '<h1 style="margin:0 0 10px;font-size:24px;line-height:1.3;color:#0b2455">Ďakujeme za objednávku</h1>'
-            . '<p style="margin:0 0 24px">Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>'
+            . '<p style="margin:0 0 24px">Dobrý deň ' . e($o['first_name']) . ', vašu objednávku sme prijali. ' . $pay . '</p>' . $bank
             . '<table width="100%" cellspacing="0" style="background:#f6f8fc;border-left:4px solid #0b2455;margin-bottom:24px"><tr>'
             . '<td style="padding:14px 16px"><span style="' . $label . '">Objednávka</span><br><strong style="color:#0b2455">' . e($o['number']) . '</strong></td>'
             . '<td style="padding:14px 16px"><span style="' . $label . '">Dátum</span><br><strong style="color:#0b2455">' . date('j. n. Y', strtotime($o['created_at'])) . '</strong></td>'
-            . '<td style="padding:14px 16px"><span style="' . $label . '">Platba</span><br><strong style="color:#0b2455">' . ($o['payment_method'] === 'cod' ? 'Dobierka' : 'Online') . '</strong></td></tr></table>'
+            . '<td style="padding:14px 16px"><span style="' . $label . '">Platba</span><br><strong style="color:#0b2455">' . match ($o['payment_method']) { 'cod' => 'Dobierka', 'invoice' => 'Na faktúru', default => 'Online' } . '</strong></td></tr></table>'
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
             . $line('Doprava', $o['shipping_price'] > 0 ? money($o['shipping_price']) : 'Zadarmo')
             . ($o['payment_fee'] > 0 ? $line('Dobierka', money($o['payment_fee'])) : '')
@@ -180,7 +193,7 @@ final class Orders
         $admin = '<h2 style="margin:0 0 8px;color:#0b2455">Nová objednávka č. ' . e($o['number']) . '</h2>'
             . '<p>' . e(trim($o['first_name'] . ' ' . $o['last_name'])) . '<br>' . e($o['phone']) . ' · ' . e($o['email']) . '<br>'
             . e($o['street']) . ', ' . e(trim($o['zip'] . ' ' . $o['city'])) . '</p>'
-            . '<p>' . e($o['shipping_label']) . ($o['pickup_point'] ? ': ' . e($o['pickup_point']) : '') . '<br>' . $pay . '</p>'
+            . '<p>' . e($o['shipping_label']) . ($o['pickup_point'] ? ': ' . e($o['pickup_point']) : '') . '<br>' . ($o['payment_method'] === 'invoice' && $o['payment_status'] !== 'paid' ? '<strong>Platba na faktúru – zatiaľ neuhradená.</strong>' : $pay) . '</p>'
             . (!empty($o['note']) ? '<p>Poznámka: ' . nl2br(e($o['note'])) . '</p>' : '')
             . '<table width="100%" cellspacing="0" style="font-size:14px">' . $rows
             . '<tr><td colspan="2" style="padding-top:14px;font-size:17px"><strong>Spolu</strong></td><td align="right" style="padding-top:14px;font-size:22px;color:#f85156;white-space:nowrap"><strong>' . money($o['total']) . '</strong></td></tr></table>';

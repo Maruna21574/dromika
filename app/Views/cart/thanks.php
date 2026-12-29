@@ -1,10 +1,11 @@
 <?php
 $paid = $o['payment_status'] === 'paid'; $failed = $o['payment_status'] === 'failed'; $cod = $o['payment_method'] === 'cod';
-$unpaid = $failed || (!$paid && !$cod);
+$invoice = $o['payment_method'] === 'invoice';
+$unpaid = $failed || (!$paid && !Pricing::offline($o['payment_method']));
 // obrázky k položkám (produkt mohol byť medzitým zmazaný)
 $ids = array_values(array_filter(array_map('intval', array_column($items, 'product_id'))));
 $imgs = $ids ? array_column(DB::all('SELECT id, image FROM products WHERE id IN (' . implode(',', $ids) . ')'), 'image', 'id') : [];
-$steps = ['Prijatá', $cod ? 'Pripravujeme' : 'Uhradená', 'Odoslaná', 'Doručená'];
+$steps = ['Prijatá', Pricing::offline($o['payment_method']) ? 'Pripravujeme' : 'Uhradená', 'Odoslaná', 'Doručená'];
 $done = ['pending' => 1, 'processing' => 2, 'shipped' => 3, 'completed' => 4][$o['status']] ?? 1;
 if ($unpaid) $done = 1; elseif ($paid) $done = max($done, 2);
 ?>
@@ -54,11 +55,12 @@ if ($unpaid) $done = 1; elseif ($paid) $done = max($done, 2);
       </section>
 
       <aside class="ty-box ty-side">
-        <?php if ($unpaid && $o['payment_method'] !== 'cod'): ?><a class="btn btn--lg btn--block" href="/platba/znova/<?= e($o['number']) ?>?t=<?= e($o['access_token']) ?>"><?= icon('card', 20) ?> Zaplatiť teraz</a><?php endif; ?>
+        <?php if ($unpaid && !Pricing::offline($o['payment_method'])): ?><a class="btn btn--lg btn--block" href="/platba/znova/<?= e($o['number']) ?>?t=<?= e($o['access_token']) ?>"><?= icon('card', 20) ?> Zaplatiť teraz</a><?php endif; ?>
         <div><small>Doručenie</small><b><?= e($o['shipping_label']) ?></b>
           <?php if ($o['pickup_point']): ?><span><?= e($o['pickup_point']) ?></span>
           <?php else: ?><span><?= e(trim($o['first_name'] . ' ' . $o['last_name'])) ?><br><?= e($o['street']) ?><br><?= e(trim($o['zip'] . ' ' . $o['city'])) ?></span><?php endif; ?></div>
-        <div><small>Platba</small><b><?= e(Pricing::customerLabel($o['payment_method'])) ?></b><span><?= $paid ? 'Uhradené' : ($cod ? 'Zaplatíte pri prevzatí' : 'Zatiaľ neuhradené') ?></span></div>
+        <div><small>Platba</small><b><?= e(Pricing::customerLabel($o['payment_method'])) ?></b><span><?= $paid ? 'Uhradené' : ($cod ? 'Zaplatíte pri prevzatí' : ($invoice ? 'Uhraďte prevodom do ' . d($o['invoice_due_at']) : 'Zatiaľ neuhradené')) ?></span>
+          <?php if ($invoice && !$paid): ?><span>IBAN: <?= e(Pricing::iban()) ?><br>Variabilný symbol: <?= e($o['number']) ?><br>Suma: <?= money($o['total']) ?></span><?php endif; ?></div>
         <?php if ($o['user_id'] && $o['points_earned'] > 0): ?><div><small>Vernostný program</small><b>+<?= (int)$o['points_earned'] ?> bodov</b><span>Pripíšeme ich po úhrade.</span></div><?php endif; ?>
         <div class="ty-actions">
           <a class="btn<?= $unpaid ? ' btn--ghost' : '' ?> btn--block" href="/produkty">Pokračovať v nákupe</a>

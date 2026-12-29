@@ -241,6 +241,13 @@
       const sc = document.createElement('script'); sc.src = 'https://widget.packeta.com/v6/www/js/library.js'; sc.onload = open; document.head.appendChild(sc);
     });
     $$('input[name=shipping], input[name=payment], input[name=reward]', co).forEach(i => i.addEventListener('change', recalc));
+    $$('input[name=payment]', co).forEach(i => i.addEventListener('change', () => { if (i.value === 'invoice') co.querySelector('.co-firm').open = true; }));
+    // Apple Pay ponúkame len tam, kde ho prehliadač vie (inak by zákazník skončil bez tlačidla)
+    const apple = co.querySelector('[data-pay=applepay]');
+    if (apple && !window.ApplePaySession) {
+      apple.hidden = true;
+      if (apple.querySelector('input').checked) co.querySelector('[name=payment][value=stripe]').checked = true;
+    }
     ca && ca.addEventListener('change', () => { pw.hidden = !ca.checked; });
     co.addEventListener('submit', () => { const b = $('#pay-btn'); setTimeout(() => { b.disabled = true; b.style.opacity = .6; }, 0); });
     toggleShip(); recalc();
