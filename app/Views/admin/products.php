@@ -9,10 +9,13 @@
   <input class="input grow" name="q" value="<?= e($q) ?>" placeholder="Hľadať podľa názvu, EAN (čiarový kód), značky, SKU…" autofocus>
   <select class="input" name="cat"><option value="0">Všetky kategórie</option><?php foreach ($cats as $c): ?><option value="<?= (int)$c['id'] ?>" <?= $cat == $c['id'] ? 'selected' : '' ?>><?= $c['parent_id'] ? '— ' : '' ?><?= e($c['name']) ?></option><?php endforeach; ?></select>
   <button class="btn btn--sm">Hľadať</button></form>
+<?php if ($products): ?><form id="bulk-del" class="filter-bar" method="post" action="/admin/produkty/zmazat"><?= csrf_field() ?>
+  <label class="check"><input type="checkbox" id="pick-all"> <span>Označiť všetky na stránke</span></label>
+  <button class="btn btn--sm btn--danger" type="submit" id="bulk-btn" disabled><?= icon('trash', 16) ?> Vymazať vybrané (<span id="pick-n">0</span>)</button></form><?php endif; ?>
 <div class="panel"><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Produkt</th><th>EAN</th><th>Kategória</th><th class="num">Nákupná</th><th class="num">Predajná</th><th class="num">Zisk</th><th>Sklad</th><th>Stav</th><th></th></tr></thead><tbody>
 <?php foreach ($products as $p): ?><tr>
   <td><img class="pimg" src="<?= e(product_img($p['image'])) ?>" alt=""></td>
-  <td><a href="/admin/produkty/<?= (int)$p['id'] ?>"><b><?= e(mb_strimwidth($p['name'], 0, 60, '…')) ?></b></a><br><small class="muted"><?= e($p['brand']) ?></small></td>
+  <td><input type="checkbox" name="ids[]" value="<?= (int)$p['id'] ?>" form="bulk-del" data-pick aria-label="Vybrať produkt" style="float:left;width:18px;height:18px;margin:2px 10px 0 0"><a href="/admin/produkty/<?= (int)$p['id'] ?>"><b><?= e(mb_strimwidth($p['name'], 0, 60, '…')) ?></b></a><br><small class="muted"><?= e($p['brand']) ?></small></td>
   <td><span class="ean"><?= e($p['ean']) ?></span></td><td><?= e($p['category_name'] ?? '—') ?></td>
   <?php $pi = profit_info((float)$p['price'], $p['cost_price'] !== null ? (float)$p['cost_price'] : null, (float)$p['vat_rate']); ?>
   <td class="num"><?= $p['cost_price'] !== null ? money($p['cost_price']) . '<br><small class="muted">bez DPH</small>' : '<span class="muted">–</span>' ?></td>

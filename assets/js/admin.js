@@ -34,6 +34,21 @@
     setTimeout(() => b.textContent = 'OK', 1200);
   }));
 
+  // hromadné mazanie produktov
+  const bulk = $('#bulk-del');
+  if (bulk) {
+    const all = $('#pick-all'), picks = $$('[data-pick]');
+    const sync = () => {
+      const n = picks.filter(c => c.checked).length;
+      $('#pick-n').textContent = n; $('#bulk-btn').disabled = !n;
+      all.checked = n === picks.length; all.indeterminate = n > 0 && n < picks.length;
+    };
+    all.addEventListener('change', () => { picks.forEach(c => c.checked = all.checked); sync(); });
+    picks.forEach(c => c.addEventListener('change', sync));
+    bulk.addEventListener('submit', e => { if (!confirm('Naozaj vymazať vybrané produkty (' + $('#pick-n').textContent + ')?')) e.preventDefault(); });
+    sync();
+  }
+
   // validácia EAN (kontrolná číslica GS1)
   const ean = $('#ean');
   if (ean) {

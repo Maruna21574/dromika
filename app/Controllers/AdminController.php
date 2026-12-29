@@ -213,6 +213,26 @@ final class AdminController extends Controller
         return $n;
     }
 
+    /** Zmaže produkt; ak je v niektorej objednávke, len ho deaktivuje a vráti false. */
+    private function deleteProduct(int $id): bool
+    {
+        if (DB::val('SELECT COUNT(*) FROM order_items WHERE product_id = ?', [$id])) { DB::exec('UPDATE products SET is_active = 0 WHERE id = ?', [$id]); return false; }
+        DB::exec('DELETE FROM products WHERE id = ?', [$id]);
+        return true;
+    }
+
+    public function bulkDelete(): void
+    {
+        csrf_check();
+        $ids = array_unique(array_filter(array_map('intval', (array)($_POST['ids'] ?? []))));
+        $deleted = 0; $hidden = 0;
+        foreach ($ids as $id) { if ($this->deleteProduct($id)) $deleted++; else $hidden++; }
+        if (!$ids) flash('error', 'Nevybrali ste žiadne produkty.');
+        if ($deleted) flash('success', "Odstránené produkty: $deleted.");
+        if ($hidden) flash('info', "Produkty v objednávkach boli len deaktivované: $hidden.");
+        $this->back('/admin/produkty');
+    }
+
     public function productAction(array $p): void
     {
         csrf_check();
@@ -221,8 +241,8 @@ final class AdminController extends Controller
             case 'toggle': DB::exec('UPDATE products SET is_active = 1 - is_active WHERE id = ?', [$id]); break;
             case 'stock': DB::exec('UPDATE products SET stock = ? WHERE id = ?', [max(0, (int)input('stock')), $id]); break;
             case 'delete':
-                if (DB::val('SELECT COUNT(*) FROM order_items WHERE product_id = ?', [$id])) { DB::exec('UPDATE products SET is_active = 0 WHERE id = ?', [$id]); flash('info', 'Produkt je v objednávkach – bol len deaktivovaný.'); }
-                else { DB::exec('DELETE FROM products WHERE id = ?', [$id]); flash('success', 'Produkt bol odstránený.'); }
+                if ($this->deleteProduct($id)) flash('success', 'Produkt bol odstránený.');
+                else flash('info', 'Produkt je v objednávkach – bol len deaktivovaný.');
                 if (!is_ajax()) redirect('/admin/produkty'); // stránka zmazaného produktu už neexistuje
                 break;
         }

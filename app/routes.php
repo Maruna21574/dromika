@@ -85,6 +85,7 @@ $r->post('/produkt/{slug}/hodnotenie', [ReviewController::class, 'submit']);
 $r->get('/admin/hodnotenia', [AdminController::class, 'reviews']);
 $r->post('/admin/hodnotenia/{id}', [AdminController::class, 'reviewAction']);
 $r->post('/admin/produkty/ceny', [AdminController::class, 'bulkPrices']);
+$r->post('/admin/produkty/zmazat', [AdminController::class, 'bulkDelete']);
 $r->post('/admin/produkty/{id}/akcia', [AdminController::class, 'productAction']);
 $r->get('/admin/kategorie', [AdminController::class, 'categories']);
 $r->post('/admin/kategorie', [AdminController::class, 'categorySave']);
