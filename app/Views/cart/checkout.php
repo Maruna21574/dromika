@@ -71,16 +71,11 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
           <h2><i><?= $step() ?></i> Platba</h2>
           <div class="tiles">
             <?php $pi = ['gopay' => 'card', 'stripe' => 'card', 'cod' => 'receipt', 'invoice' => 'receipt'];
-            $logo = ['applepay' => 'applepay', 'gpay' => 'googlepay'];
             // vypnuté brány skryjeme; ak nie je zapnutá žiadna, ukážeme neaktívnu „Platbu online“
             $methods = Pricing::onlineAvailable() ? array_filter(Pricing::PAYMENT, [Pricing::class, 'available'], ARRAY_FILTER_USE_KEY) : ['gopay' => ['label' => 'Platba online', 'desc' => ''], 'cod' => Pricing::PAYMENT['cod']] + (Pricing::invoiceEnabled() ? ['invoice' => Pricing::PAYMENT['invoice']] : []);
-            if (Pricing::available('stripe')) {
-                $methods['stripe']['desc'] = 'Visa, Mastercard a ďalšie karty';
-                $methods = Pricing::WALLETS + $methods; // peňaženky ako prvé
-            }
-            foreach ($methods as $k => $s): $wallet = isset(Pricing::WALLETS[$k]); $off = !$wallet && !Pricing::available($k); ?>
-              <label class="tile<?= $off ? ' is-off' : '' ?>" data-pay="<?= $k ?>"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?><?= $off ? ' disabled' : '' ?>>
-                <span class="t-ic"><?php if ($wallet): ?><img src="<?= asset('img/pay/' . $logo[$k] . '-mark.svg') ?>" alt="" width="34" height="34"><?php else: ?><?= icon($pi[$k] ?? 'card', 26) ?><?php endif; ?></span>
+            foreach ($methods as $k => $s): $off = !Pricing::available($k); ?>
+              <label class="tile<?= $off ? ' is-off' : '' ?>"><input type="radio" name="payment" value="<?= $k ?>" <?= $f['payment'] === $k ? 'checked' : '' ?><?= $off ? ' disabled' : '' ?>>
+                <span class="t-ic"><?= icon($pi[$k] ?? 'card', 26) ?></span>
                 <span class="t-t"><b><?= e($s['label']) ?></b><small><?= $off ? 'Pripravujeme platobnú bránu' : e($s['desc']) ?></small></span>
                 <span class="t-p"><?= $off ? '' : ($k === 'cod' && (float)setting('cod_fee') > 0 ? '+' . money(setting('cod_fee')) : 'Zadarmo') ?></span></label>
             <?php endforeach; ?>

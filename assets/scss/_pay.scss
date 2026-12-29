@@ -30,7 +30,3 @@
   dt { color: $muted; } dd { margin: 0; text-align: right; }
   .pay-total { margin-top: 12px; padding-top: 12px; border-top: 2px solid $navy-900; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; color: $navy-900; b { font-size: 1.45rem; } }
   @include down($bp-md) { position: static; order: -1; ul { max-height: 190px; } } }
-
-// peňaženky v pokladni
-.tile[hidden] { display: none; }
-.tile:has(input:checked) .t-ic img { filter: brightness(0) invert(1); }

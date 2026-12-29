@@ -8,15 +8,9 @@ final class Pricing
     ];
     public const PAYMENT = [
         'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
-        'stripe' => ['label' => 'Platba kartou online', 'desc' => 'Platobná karta, Apple Pay, Google Pay'],
+        'stripe' => ['label' => 'Platba kartou online', 'desc' => 'Karta, Apple Pay, Google Pay'],
         'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
         'invoice' => ['label' => 'Na faktúru (pre firmy)', 'desc' => 'Bankovým prevodom do dátumu splatnosti, len s IČO'],
-    ];
-
-    /** Peňaženky ako samostatné voľby v pokladni; platbu spracuje Stripe (v objednávke ostáva 'stripe'). */
-    public const WALLETS = [
-        'applepay' => ['label' => 'Apple Pay', 'desc' => 'Rýchla platba z iPhonu, iPadu alebo Macu'],
-        'gpay'     => ['label' => 'Google Pay', 'desc' => 'Rýchla platba s Google účtom'],
     ];
 
     private const PROVIDERS = ['gopay' => 'GoPay', 'stripe' => 'Stripe'];
