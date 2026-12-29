@@ -38,7 +38,6 @@
         <div class="cx-act"><button type="button" class="btn btn--ghost btn--sm" id="cx-more"><?= icon('plus', 16) ?> Pridať ďalší tovar</button><button type="submit" class="btn btn--sm" formaction="/kosik/poziadavka">Pridať k objednávke</button></div>
       </section>
       <a class="link back" href="/produkty"><?= icon('chevron-left', 16) ?> Pokračovať v nákupe</a>
-      <?= View::partial('partials/seller') ?>
     </form>
 
     <aside class="sum-panel">

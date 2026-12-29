@@ -112,8 +112,7 @@ $n = 0; $step = function () use (&$n) { return ++$n; };
       <aside class="sum-panel" id="summary"><?= View::partial('cart/_summary', ['lines' => $lines, 'q' => $q]) ?></aside>
     </div>
     <div class="co-submit">
-      <button class="btn btn--lg" type="submit" id="pay-btn"><?= icon('lock', 18) ?> Objednať s povinnosťou platby</button>
+      <button class="btn btn--lg" type="submit" id="pay-btn">Objednať s povinnosťou platby</button>
     </div>
-    <div class="co-seller"><?= View::partial('partials/seller') ?></div>
   </form>
 </div>
