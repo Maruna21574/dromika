@@ -8,13 +8,27 @@ final class Pricing
         'packeta' => ['label' => 'Zásielkovňa – výdajné miesto', 'desc' => 'Vyzdvihnutie na vami zvolenom mieste', 'setting' => 'ship_packeta'],
     ];
     public const PAYMENT = [
-        'gopay' => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
+        'gopay'  => ['label' => 'Platba online (GoPay)', 'desc' => 'Platobná karta, Apple Pay, Google Pay, rýchly prevod'],
+        'stripe' => ['label' => 'Platba kartou online (Stripe)', 'desc' => 'Platobná karta, Apple Pay, Google Pay'],
         'cod'   => ['label' => 'Dobierka', 'desc' => 'Platba pri prevzatí zásielky'],
     ];
 
-    /** Online platba je dostupná, až keď je GoPay zapnutý v config.php. */
-    public static function onlineAvailable(): bool { return GoPay::enabled(); }
-    public static function defaultPayment(): string { return self::onlineAvailable() ? 'gopay' : 'cod'; }
+    private const PROVIDERS = ['gopay' => 'GoPay', 'stripe' => 'Stripe'];
+
+    /** Zapnuté a nastavené platobné brány (vypínače sú v Admin → Nastavenia). */
+    public static function gateways(): array
+    {
+        return array_keys(array_filter(['gopay' => GoPay::enabled(), 'stripe' => Stripe::enabled()]));
+    }
+    public static function onlineAvailable(): bool { return self::gateways() !== []; }
+    public static function defaultPayment(): string { return self::gateways()[0] ?? 'cod'; }
+    public static function available(string $method): bool { return $method === 'cod' || in_array($method, self::gateways(), true); }
+
+    /** Názvy aktívnych poskytovateľov, napr. „GoPay a Stripe“. Bez zapnutej brány prázdny reťazec. */
+    public static function providerNames(): string { return implode(' a ', array_map(fn($g) => self::PROVIDERS[$g], self::gateways())); }
+
+    /** Krátky názov spôsobu platby uloženého pri objednávke. */
+    public static function methodName(string $method): string { return self::PROVIDERS[$method] ?? 'Dobierka'; }
 
     /** PSČ okresov Žilinského kraja (BY, CA, DK, KM, LM, MT, NO, RK, TR, TS, ZA). */
     public static function inZilinaRegion(string $zip): bool { return (bool)preg_match('/^(01[0-5]|02[2-46-9]|03[1-4689])\d{2}$/', str_replace(' ', '', $zip)); }

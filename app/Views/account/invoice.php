@@ -16,7 +16,7 @@
   <div class="totals">
     <div><table class="vat-t"><thead><tr><th>Sadzba DPH</th><th class="r">Základ</th><th class="r">DPH</th><th class="r">Spolu</th></tr></thead><tbody>
       <?php foreach ($inv['vat'] as $v): ?><tr><td><?= rtrim(rtrim(number_format($v['rate'], 1), '0'), '.') ?> %</td><td class="r"><?= money($v['base']) ?></td><td class="r"><?= money($v['vat']) ?></td><td class="r"><?= money($v['gross']) ?></td></tr><?php endforeach; ?></tbody></table>
-      <p class="small muted" style="margin-top:14px">Forma úhrady: <?= $o['payment_method'] === 'cod' ? 'dobierka' : 'platba online (GoPay)' ?><br>IBAN: <?= e(setting('company_iban')) ?> · <?= e(setting('company_bank')) ?><br>Variabilný symbol: <?= e($o['number']) ?></p></div>
+      <p class="small muted" style="margin-top:14px">Forma úhrady: <?= $o['payment_method'] === 'cod' ? 'dobierka' : 'platba online (' . Pricing::methodName($o['payment_method']) . ')' ?><br>IBAN: <?= e(setting('company_iban')) ?> · <?= e(setting('company_bank')) ?><br>Variabilný symbol: <?= e($o['number']) ?></p></div>
     <div><div class="grand"><span><?= $o['payment_status'] === 'paid' ? 'Uhradené' : 'Na úhradu' ?></span><span><?= money($inv['total']) ?></span></div></div>
   </div>
   <div class="foot"><span>Ďakujeme za nákup v obchode Dromika.</span><span><?= e(setting('company_email')) ?> · <?= e(setting('company_phone')) ?></span></div>

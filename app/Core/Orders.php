@@ -47,12 +47,14 @@ final class Orders
         });
     }
 
-    /** Platba prijatá (GoPay alebo manuálne). Idempotentné. */
+    /** Platba prijatá (platobná brána alebo manuálne). Idempotentné aj pri súbežnom návrate zákazníka a webhooku. */
     public static function markPaid(int $id): void
     {
         $o = self::find($id);
         if (!$o || $o['payment_status'] === 'paid') return;
-        DB::update('orders', ['payment_status' => 'paid', 'paid_at' => date('Y-m-d H:i:s'), 'status' => $o['status'] === 'pending' ? 'processing' : $o['status']], 'id = ?', [$id]);
+        $changed = DB::exec("UPDATE orders SET payment_status = 'paid', paid_at = ?, status = ? WHERE id = ? AND payment_status <> 'paid'",
+            [date('Y-m-d H:i:s'), $o['status'] === 'pending' ? 'processing' : $o['status'], $id]);
+        if (!$changed) return;
         self::awardPoints($id);
         self::ensureInvoice($id);
         self::sendConfirmation($id);

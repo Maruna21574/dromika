@@ -403,7 +403,12 @@ final class AdminController extends Controller
     public function settingsSave(): void
     {
         csrf_check();
-        foreach (array_keys(settings_defaults()) as $k) if (isset($_POST[$k]) && !($k === 'packeta_api_password' && trim((string)$_POST[$k]) === '')) set_setting($k, trim((string)$_POST[$k]));
+        $secret = ['packeta_api_password', 'stripe_secret_key', 'stripe_webhook_secret']; // prázdne pole = ponechať uložené
+        if (($_POST['pay_stripe'] ?? '') === '1') {
+            try { Stripe::ensureSchema(); }
+            catch (Throwable $e) { Stripe::log('schema: ' . $e->getMessage()); $_POST['pay_stripe'] = '0'; flash('error', 'Stripe sa nepodarilo zapnúť – databázu sa nepodarilo upraviť (detail v storage/logs/stripe.log).'); }
+        }
+        foreach (array_keys(settings_defaults()) as $k) if (isset($_POST[$k]) && !(in_array($k, $secret, true) && trim((string)$_POST[$k]) === '')) set_setting($k, trim((string)$_POST[$k]));
         flash('success', 'Nastavenia boli uložené.'); redirect('/admin/nastavenia');
     }
 }

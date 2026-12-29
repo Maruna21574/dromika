@@ -107,7 +107,7 @@
 <?php include __DIR__ . '/../partials/request.php'; ?>
 
 <section class="trustband" aria-label="Prečo nakupovať v Dromike"><div class="container">
-  <div><?= icon('shield', 26) ?><b>Bezpečný nákup</b><span>Šifrované spojenie, platby spracúva GoPay. Údaje o karte nevidíme.</span></div>
+  <div><?= icon('shield', 26) ?><b>Bezpečný nákup</b><span><?= Pricing::onlineAvailable() ? 'Šifrované spojenie, platby spracúva ' . Pricing::providerNames() . '. Údaje o karte nevidíme.' : 'Šifrované spojenie, platíte pohodlne pri prevzatí.' ?></span></div>
   <div><?= icon('refresh', 26) ?><b>14 dní na vrátenie</b><span>Odstúpenie od zmluvy bez udania dôvodu.</span></div>
   <div><?= icon('truck', 26) ?><b>Rýchle doručenie</b><span>Expedícia ten istý deň, doprava zadarmo od <?= money(setting('free_shipping_from')) ?>.</span></div>
   <div><?= icon('phone', 26) ?><b>Podpora každý deň</b><span><a href="tel:<?= e(preg_replace('/\s+/', '', setting('company_phone'))) ?>"><?= e(setting('company_phone')) ?></a> · 7:00–22:00</span></div>

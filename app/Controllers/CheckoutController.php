@@ -6,7 +6,7 @@ final class CheckoutController extends Controller
         $u = Auth::user() ?: [];
         $f = ['email' => '', 'first_name' => '', 'last_name' => '', 'phone' => '', 'street' => '', 'city' => '', 'zip' => '', 'company' => '', 'ico' => '', 'dic' => '', 'ic_dph' => '', 'note' => '', 'pickup_point' => '', 'marketing' => ''];
         foreach ($f as $k => $_) $f[$k] = old($k, $u[$k] ?? '');
-        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::onlineAvailable()) $f['payment'] = 'cod'; $f['reward'] = old('reward', '');
+        $f['shipping'] = old('shipping', 'courier'); $f['payment'] = old('payment', Pricing::defaultPayment()); if (!Pricing::available($f['payment'])) $f['payment'] = Pricing::defaultPayment(); $f['reward'] = old('reward', '');
         return $f;
     }
 
@@ -33,7 +33,7 @@ final class CheckoutController extends Controller
         $lines = Cart::lines();
         $ship = isset(Pricing::SHIPPING[$_POST['shipping'] ?? '']) ? $_POST['shipping'] : 'courier';
         $pay = isset(Pricing::PAYMENT[$_POST['payment'] ?? '']) ? $_POST['payment'] : Pricing::defaultPayment();
-        if (!Pricing::onlineAvailable()) $pay = 'cod';
+        if (!Pricing::available($pay)) $pay = Pricing::defaultPayment();
         $q = Pricing::quote($lines, $ship, $pay, $this->voucher($_POST['reward'] ?? ''));
         json_out(['html' => View::partial('cart/_summary', ['lines' => $lines, 'q' => $q, 'ship' => $ship])]);
     }
@@ -57,7 +57,7 @@ final class CheckoutController extends Controller
         if (!isset(Pricing::SHIPPING[$f['shipping']])) $errors['shipping'] = 'Vyberte dopravu.';
         if ($f['shipping'] === 'zilina' && !isset($errors['zip']) && !Pricing::inZilinaRegion($f['zip'])) $errors['zip'] = 'Toto PSČ nie je v Žilinskom kraji. Zvoľte inú dopravu.';
         if (!isset(Pricing::PAYMENT[$f['payment']])) $errors['payment'] = 'Vyberte spôsob platby.';
-        if ($f['payment'] === 'gopay' && !Pricing::onlineAvailable()) $errors['payment'] = 'Online platbu ešte pripravujeme. Vyberte dobierku.';
+        elseif (!Pricing::available($f['payment'])) $errors['payment'] = 'Tento spôsob platby momentálne nie je dostupný. Vyberte iný.';
         if ($f['shipping'] === 'packeta' && $f['pickup_point'] === '') $errors['pickup_point'] = 'Zadajte výdajné miesto Zásielkovne.';
         if (empty($_POST['terms'])) $errors['terms'] = 'Musíte súhlasiť s obchodnými podmienkami.';
         $createAccount = !Auth::check() && !empty($_POST['create_account']);
@@ -94,20 +94,44 @@ final class CheckoutController extends Controller
 
     private function startPayment(array $order): never
     {
-        if (GoPay::enabled()) {
+        $method = $order['payment_method'];
+        $thanks = '/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token'];
+        if (in_array($method, Pricing::gateways(), true)) {
             try {
+                if ($method === 'stripe') redirect('/platba/karta/' . $order['number'] . '?t=' . $order['access_token']); // formulár je na našej stránke
                 $p = GoPay::createPayment($order);
                 DB::update('orders', ['gopay_id' => (string)$p['id']], 'id = ?', [$order['id']]);
                 redirect($p['gw_url']);
             } catch (Throwable $e) {
-                @file_put_contents(ROOT . '/storage/logs/gopay.log', date('c') . ' ' . $e->getMessage() . "\n", FILE_APPEND);
+                @file_put_contents(ROOT . "/storage/logs/$method.log", date('c') . ' ' . $e->getMessage() . "\n", FILE_APPEND);
                 flash('error', 'Platobnú bránu sa nepodarilo spustiť. Objednávku môžete uhradiť neskôr.');
-                redirect('/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token']);
+                redirect($thanks);
             }
         }
         if (is_dev()) redirect('/platba/demo/' . $order['number'] . '?t=' . $order['access_token']);
         flash('error', 'Online platby momentálne nie sú dostupné.');
-        redirect('/objednavka/dakujeme/' . $order['number'] . '?t=' . $order['access_token']);
+        redirect($thanks);
+    }
+
+    /** Platba kartou priamo na našej stránke (vložený Stripe formulár). */
+    public function card(array $p): void
+    {
+        $o = $this->ownedOrder($p['number']);
+        if (!$o || $o['payment_method'] !== 'stripe' || $o['status'] === 'cancelled' || !Stripe::enabled()) { $this->notFound(); return; }
+        $thanks = '/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token'];
+        $this->syncPayment($o);
+        $o = Orders::find((int)$o['id']);
+        if ($o['payment_status'] === 'paid') redirect($thanks);
+        try {
+            if (!empty($o['stripe_id'])) Stripe::expire($o['stripe_id']);
+            $s = Stripe::createSession($o);
+            DB::update('orders', ['stripe_id' => (string)$s['id']], 'id = ?', [$o['id']]);
+        } catch (Throwable $e) {
+            Stripe::log($e->getMessage());
+            flash('error', 'Platobnú bránu sa nepodarilo spustiť. Objednávku môžete uhradiť neskôr.');
+            redirect($thanks);
+        }
+        $this->view('cart/pay_card', ['title' => 'Platba kartou | Dromika', 'noindex' => true, 'o' => $o, 'clientSecret' => (string)$s['client_secret'], 'thanks' => $thanks]);
     }
 
     private function ownedOrder(string $number, ?string $token = null): ?array
@@ -127,12 +151,12 @@ final class CheckoutController extends Controller
         $this->view('cart/thanks', ['title' => 'Ďakujeme za objednávku | Dromika', 'noindex' => true, 'o' => $o, 'items' => Orders::items((int)$o['id'])]);
     }
 
-    /** Návrat zo GoPay – overíme stav platby priamo v GoPay (nikdy neveríme parametrom v URL). */
+    /** Návrat z platobnej brány – stav platby overíme priamo u poskytovateľa (nikdy neveríme parametrom v URL). */
     public function paymentReturn(): void
     {
         $o = Orders::byNumber((string)($_GET['order'] ?? ''));
         if (!$o || !hash_equals($o['access_token'], (string)($_GET['t'] ?? ''))) { $this->notFound(); return; }
-        $this->syncGoPay($o);
+        $this->syncPayment($o);
         redirect('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);
     }
 
@@ -143,9 +167,53 @@ final class CheckoutController extends Controller
         http_response_code(200); echo 'OK';
     }
 
+    /** Webhook zo Stripe. Pri chybe vrátime 500, Stripe potom udalosť doručí znova. */
+    public function stripeWebhook(): void
+    {
+        $event = Stripe::event((string)file_get_contents('php://input'), (string)($_SERVER['HTTP_STRIPE_SIGNATURE'] ?? ''));
+        if (!$event) { http_response_code(400); echo 'Invalid signature'; return; }
+        $obj = $event['data']['object'] ?? [];
+        $o = Orders::byNumber((string)($obj['metadata']['order_number'] ?? ''));
+        if ($o) {
+            try {
+                switch ($event['type'] ?? '') {
+                    case 'checkout.session.completed':
+                    case 'checkout.session.async_payment_succeeded':
+                        $this->applyStripeSession($o, Stripe::session((string)$obj['id']));
+                        break;
+                    case 'checkout.session.async_payment_failed':
+                    case 'checkout.session.expired':
+                        // staré session po opakovanom pokuse o platbu ignorujeme
+                        if ($o['payment_status'] === 'unpaid' && ($o['stripe_id'] ?? '') === $obj['id']) DB::update('orders', ['payment_status' => 'failed'], 'id = ?', [$o['id']]);
+                        break;
+                    case 'charge.refunded':
+                        DB::update('orders', ['payment_status' => 'refunded'], 'id = ?', [$o['id']]);
+                        break;
+                }
+            } catch (Throwable $e) { Stripe::log('webhook: ' . $e->getMessage()); http_response_code(500); echo 'Error'; return; }
+        }
+        http_response_code(200); echo 'OK';
+    }
+
+    /** Overí platbu u brány, ktorou sa platilo – aj keď je medzitým v admine vypnutá. */
+    private function syncPayment(array $o): void
+    {
+        if ($o['payment_method'] !== 'stripe') { $this->syncGoPay($o); return; }
+        if (empty($o['stripe_id']) || !Stripe::configured()) return;
+        try { $this->applyStripeSession($o, Stripe::session($o['stripe_id'])); }
+        catch (Throwable $e) { Stripe::log('sync: ' . $e->getMessage()); }
+    }
+
+    private function applyStripeSession(array $o, array $s): void
+    {
+        if (($s['metadata']['order_number'] ?? '') !== $o['number'] || ($s['payment_status'] ?? '') !== 'paid') return;
+        if (($s['currency'] ?? '') !== 'eur' || (int)($s['amount_total'] ?? 0) !== cents($o['total'])) { Stripe::log('nesedí suma pri objednávke ' . $o['number']); return; }
+        Orders::markPaid((int)$o['id']);
+    }
+
     private function syncGoPay(array $o): void
     {
-        if (!$o['gopay_id'] || !GoPay::enabled()) return;
+        if (!$o['gopay_id'] || !GoPay::configured()) return;
         try {
             $s = GoPay::status($o['gopay_id']);
             if (($s['order_number'] ?? '') !== $o['number']) return;
@@ -160,22 +228,32 @@ final class CheckoutController extends Controller
     public function retry(array $p): void
     {
         $o = $this->ownedOrder($p['number']);
-        if (!$o || $o['payment_status'] === 'paid' || $o['status'] === 'cancelled' || $o['payment_method'] !== 'gopay') { $this->notFound(); return; }
+        if (!$o || $o['payment_status'] === 'paid' || $o['status'] === 'cancelled' || $o['payment_method'] === 'cod') { $this->notFound(); return; }
+        // pred novým pokusom overíme, či predošlá platba medzitým neprešla
+        $this->syncPayment($o);
+        $o = Orders::find((int)$o['id']);
+        if ($o['payment_status'] === 'paid') redirect('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);
+        // pôvodná brána je vypnutá – prepneme na tú, ktorá je zapnutá
+        $active = Pricing::gateways();
+        if ($active && !in_array($o['payment_method'], $active, true)) {
+            DB::update('orders', ['payment_method' => $active[0]], 'id = ?', [$o['id']]);
+            $o['payment_method'] = $active[0];
+        }
         $this->startPayment($o);
     }
 
-    // ---- DEMO brána (len v dev režime bez GoPay prístupov) ----------------------
+    // ---- DEMO brána (len v dev režime bez zapnutej platobnej brány) ------------
     public function demo(array $p): void
     {
         $o = $this->ownedOrder($p['number']);
-        if (!is_dev() || GoPay::enabled() || !$o) { $this->notFound(); return; }
+        if (!is_dev() || Pricing::onlineAvailable() || !$o) { $this->notFound(); return; }
         $this->view('cart/demo_pay', ['title' => 'Demo platobná brána', 'noindex' => true, 'o' => $o]);
     }
     public function demoPost(array $p): void
     {
         csrf_check();
         $o = $this->ownedOrder($p['number'], (string)($_POST['t'] ?? ''));
-        if (!is_dev() || GoPay::enabled() || !$o) { $this->notFound(); return; }
+        if (!is_dev() || Pricing::onlineAvailable() || !$o) { $this->notFound(); return; }
         if (($_POST['result'] ?? '') === 'pay') Orders::markPaid((int)$o['id']);
         else DB::update('orders', ['payment_status' => 'failed'], 'id = ?', [$o['id']]);
         redirect('/objednavka/dakujeme/' . $o['number'] . '?t=' . $o['access_token']);

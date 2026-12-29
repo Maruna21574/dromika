@@ -36,6 +36,8 @@ $r->post('/pokladna/prepocet', [CheckoutController::class, 'recalc']);
 $r->get('/objednavka/dakujeme/{number}', [CheckoutController::class, 'thanks']);
 $r->get('/platba/navrat', [CheckoutController::class, 'paymentReturn']);
 $r->get('/platba/notifikacia', [CheckoutController::class, 'paymentNotify']);
+$r->post('/platba/stripe-webhook', [CheckoutController::class, 'stripeWebhook']);
+$r->get('/platba/karta/{number}', [CheckoutController::class, 'card']);
 $r->get('/platba/znova/{number}', [CheckoutController::class, 'retry']);
 $r->get('/platba/demo/{number}', [CheckoutController::class, 'demo']);
 $r->post('/platba/demo/{number}', [CheckoutController::class, 'demoPost']);

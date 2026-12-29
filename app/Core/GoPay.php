@@ -5,11 +5,13 @@
  */
 final class GoPay
 {
-    public static function enabled(): bool
+    public static function configured(): bool
     {
         $c = config('gopay');
-        return !empty($c['enabled']) && $c['goid'] && $c['client_id'] && $c['client_secret'];
+        return !empty($c['goid']) && !empty($c['client_id']) && !empty($c['client_secret']);
     }
+    /** Či sa GoPay ponúka v pokladni (vypínač je v Admin → Nastavenia). */
+    public static function enabled(): bool { return setting('pay_gopay') === '1' && self::configured(); }
     private static function base(): string { return config('gopay.sandbox') ? 'https://gw.sandbox.gopay.com' : 'https://gate.gopay.cz'; }
 
     private static function call(string $method, string $path, $body = null, ?string $token = null, bool $basic = false): array

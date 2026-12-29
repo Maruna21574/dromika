@@ -101,7 +101,7 @@ $descHtml = render_description($prod['description']);
       <a class="pd-points" href="/vernostny-program"><span class="pp-ic"><?= icon('award', 22) ?></span><span><b>+<?= (int)$points ?> bodov</b> za tento produkt<small>Body vymeníte za zľavy, dopravu zdarma alebo darček</small></span><?= icon('chevron-right', 18) ?></a>
       <?php endif; ?>
 
-      <?= pay_logos(["gopay","visa","mastercard","applepay","googlepay"], "pay-logos pd-pay") ?>
+      <?= pay_logos(null, "pay-logos pd-pay") ?>
       <div class="pd-assure">
         <div><?= icon('truck', 22) ?><b>Doprava od <?= money(min(Pricing::shippingPrice('courier'), Pricing::shippingPrice('packeta'))) ?></b><span>zadarmo nad <?= money(setting('free_shipping_from')) ?></span></div>
         <div><?= icon('shield', 22) ?><b>Bezpečná platba</b><span>karta, Apple Pay, Google Pay</span></div>

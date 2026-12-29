@@ -16,6 +16,18 @@
     <div class="field"><label>Otváracie hodiny zákazníckej podpory</label><input class="input" name="shop_open_hours" value="<?= e($v['shop_open_hours']) ?>"></div>
   </div></div></div>
 <div>
+  <div class="panel"><div class="p-h"><h3>Online platby</h3></div><div class="p-b">
+    <input type="hidden" name="pay_gopay" value="0">
+    <label class="switch"><input type="checkbox" name="pay_gopay" value="1" <?= $v['pay_gopay'] === '1' ? 'checked' : '' ?>> <b>GoPay</b></label>
+    <p class="small muted" style="margin:0 0 16px"><?= GoPay::configured() ? 'Prístupy sú v config/config.php' . (config('gopay.sandbox') ? ' (testovací režim – sandbox).' : ' (ostrý režim).') : 'Chýbajú prístupy (GoID, Client ID, Client Secret) v config/config.php – kým tam nebudú, GoPay sa v pokladni nezobrazí.' ?></p>
+    <input type="hidden" name="pay_stripe" value="0">
+    <label class="switch"><input type="checkbox" name="pay_stripe" value="1" <?= $v['pay_stripe'] === '1' ? 'checked' : '' ?>> <b>Stripe</b></label>
+    <p class="small muted" style="margin:0 0 12px"><?php if (!Stripe::configured()): ?>Zadajte verejný aj tajný kľúč – bez nich sa Stripe v pokladni nezobrazí.<?php elseif (Stripe::testMode()): ?><b>Testovací kľúč:</b> na ostrom webe Stripe v pokladni uvidíte iba vy ako prihlásený admin.<?php else: ?>Ostrý kľúč – platby sú skutočné.<?php endif; ?></p>
+    <div class="field"><label>Stripe – verejný kľúč (Publishable key)</label><input class="input" name="stripe_publishable_key" value="<?= e($v['stripe_publishable_key']) ?>" placeholder="pk_test_… alebo pk_live_…"></div>
+    <div class="field"><label>Stripe – tajný kľúč (Secret key)</label><input class="input" type="password" name="stripe_secret_key" value="" autocomplete="new-password" placeholder="<?= $v['stripe_secret_key'] !== '' ? 'uložený – nechajte prázdne, ak sa nemení' : 'sk_test_… alebo sk_live_…' ?>"></div>
+    <div class="field"><label>Stripe – podpisový kľúč webhooku (Signing secret)</label><input class="input" type="password" name="stripe_webhook_secret" value="" autocomplete="new-password" placeholder="<?= $v['stripe_webhook_secret'] !== '' ? 'uložený – nechajte prázdne, ak sa nemení' : 'whsec_…' ?>"></div>
+    <p class="small muted">Adresa webhooku pre Stripe (Developers → Webhooks):<br><b style="word-break:break-all"><?= e(abs_url('/platba/stripe-webhook')) ?></b><br>Udalosti: checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired, charge.refunded</p>
+    <p class="small muted">Dobierka je dostupná vždy.</p></div></div>
   <div class="panel"><div class="p-h"><h3>Doprava a poplatky</h3></div><div class="p-b">
     <div class="field"><label>Kuriér (€)</label><input class="input" name="ship_courier" value="<?= e($v['ship_courier']) ?>"></div>
     <div class="field"><label>Kuriér – Žilinský kraj (€)</label><input class="input" name="ship_zilina" value="<?= e($v['ship_zilina']) ?>"></div>

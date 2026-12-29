@@ -10,7 +10,7 @@
 <table><thead><tr><th>Názov</th><th>Účel</th><th>Doba platnosti</th><th>Typ</th></tr></thead><tbody>
 <tr><td>PHPSESSID (relácia)</td><td>udržanie relácie: košík, prihlásenie, ochrana formulárov (CSRF token)</td><td>do zatvorenia prehliadača</td><td>nevyhnutné, naše</td></tr>
 <tr><td>dr_cookie (localStorage)</td><td>zapamätanie, že ste vzali na vedomie informáciu o cookies</td><td>do vymazania údajov prehliadača</td><td>nevyhnutné, naše</td></tr>
-<tr><td>Cookies platobnej brány GoPay</td><td>zabezpečenie a dokončenie platby na stránke poskytovateľa</td><td>podľa poskytovateľa</td><td>nevyhnutné, tretia strana</td></tr>
+<tr><td>Cookies platobnej brány (GoPay, Stripe)</td><td>zabezpečenie a dokončenie platby, ochrana pred podvodmi (Stripe formulár je vložený priamo na našej stránke)</td><td>podľa poskytovateľa</td><td>nevyhnutné, tretia strana</td></tr>
 <tr><td>Widget Packeta (Zásielkovňa)</td><td>zobrazenie mapy výdajných miest, načítava sa až po kliknutí na „Vybrať na mape“</td><td>podľa poskytovateľa</td><td>funkčné, tretia strana</td></tr>
 </tbody></table>
 <p>Ak v budúcnosti zavedieme analytické alebo marketingové cookies, zobrazíme vám ich výber a použijeme ich až po vašom výslovnom súhlase, ktorý môžete kedykoľvek odvolať.</p>

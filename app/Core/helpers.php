@@ -80,6 +80,7 @@ function settings_defaults(): array
         'shop_open_hours' => 'Denne 7:00–22:00',
         'points_per_euro' => '1', 'welcome_points' => '50', 'free_shipping_from' => '49',
         'packeta_api_key' => '', 'packeta_api_password' => '', 'packeta_sender' => '', 'packeta_weight' => '1', 'mapy_api_key' => '', 'social_facebook' => SOCIAL_FACEBOOK, 'social_instagram' => SOCIAL_INSTAGRAM, 'ship_courier' => '3.90', 'ship_packeta' => '2.90', 'ship_zilina' => '3.50', 'cod_fee' => '0',
+        'pay_gopay' => '0', 'pay_stripe' => '0', 'stripe_publishable_key' => '', 'stripe_secret_key' => '', 'stripe_webhook_secret' => '',
         'gsc_verification' => '', 'bing_verification' => '', 'ga4_id' => '', 'invoice_due_days' => '14', 'default_vat' => '23',
     ];
 }
@@ -274,9 +275,10 @@ function product_variants(array $cur, array $rows): ?array
         'variants' => count($variants) > 1 ? $variants : []];
 }
 /** Logá platobných metód (SVG v assets/img/pay). */
-function pay_logos(array $which = ['gopay', 'visa', 'mastercard', 'applepay', 'googlepay'], string $cls = 'pay-logos'): string
+function pay_logos(?array $which = null, string $cls = 'pay-logos'): string
 {
-    $names = ['gopay' => 'GoPay', 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'applepay' => 'Apple Pay', 'googlepay' => 'Google Pay', 'packeta' => 'Zásielkovňa'];
+    $which ??= [...Pricing::gateways(), 'visa', 'mastercard', 'applepay', 'googlepay'];
+    $names = ['stripe' => 'Stripe', 'gopay' => 'GoPay', 'visa' => 'Visa', 'mastercard' => 'Mastercard', 'applepay' => 'Apple Pay', 'googlepay' => 'Google Pay', 'packeta' => 'Zásielkovňa'];
     $h = '<div class="' . $cls . '">';
     foreach ($which as $k) $h .= '<img src="' . asset('img/pay/' . $k . '.svg') . '" alt="' . e($names[$k]) . '" width="48" height="30" loading="lazy">';
     return $h . '</div>';

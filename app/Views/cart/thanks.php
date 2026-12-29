@@ -54,11 +54,11 @@ if ($unpaid) $done = 1; elseif ($paid) $done = max($done, 2);
       </section>
 
       <aside class="ty-box ty-side">
-        <?php if ($unpaid && $o['payment_method'] === 'gopay'): ?><a class="btn btn--lg btn--block" href="/platba/znova/<?= e($o['number']) ?>?t=<?= e($o['access_token']) ?>"><?= icon('card', 20) ?> Zaplatiť teraz</a><?php endif; ?>
+        <?php if ($unpaid && $o['payment_method'] !== 'cod'): ?><a class="btn btn--lg btn--block" href="/platba/znova/<?= e($o['number']) ?>?t=<?= e($o['access_token']) ?>"><?= icon('card', 20) ?> Zaplatiť teraz</a><?php endif; ?>
         <div><small>Doručenie</small><b><?= e($o['shipping_label']) ?></b>
           <?php if ($o['pickup_point']): ?><span><?= e($o['pickup_point']) ?></span>
           <?php else: ?><span><?= e(trim($o['first_name'] . ' ' . $o['last_name'])) ?><br><?= e($o['street']) ?><br><?= e(trim($o['zip'] . ' ' . $o['city'])) ?></span><?php endif; ?></div>
-        <div><small>Platba</small><b><?= $cod ? 'Dobierka' : 'Online cez GoPay' ?></b><span><?= $paid ? 'Uhradené' : ($cod ? 'Zaplatíte pri prevzatí' : 'Zatiaľ neuhradené') ?></span></div>
+        <div><small>Platba</small><b><?= $cod ? 'Dobierka' : 'Online cez ' . Pricing::methodName($o['payment_method']) ?></b><span><?= $paid ? 'Uhradené' : ($cod ? 'Zaplatíte pri prevzatí' : 'Zatiaľ neuhradené') ?></span></div>
         <?php if ($o['user_id'] && $o['points_earned'] > 0): ?><div><small>Vernostný program</small><b>+<?= (int)$o['points_earned'] ?> bodov</b><span>Pripíšeme ich po úhrade.</span></div><?php endif; ?>
         <div class="ty-actions">
           <a class="btn<?= $unpaid ? ' btn--ghost' : '' ?> btn--block" href="/produkty">Pokračovať v nákupe</a>
