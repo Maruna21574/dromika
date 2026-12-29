@@ -113,7 +113,7 @@ final class CheckoutController extends Controller
         redirect($thanks);
     }
 
-    /** Platba kartou priamo na našej stránke (vložený Stripe formulár). */
+    /** Platba kartou priamo na našej stránke (naša stránka so Stripe prvkami). */
     public function card(array $p): void
     {
         $o = $this->ownedOrder($p['number']);
@@ -131,7 +131,7 @@ final class CheckoutController extends Controller
             flash('error', 'Platobnú bránu sa nepodarilo spustiť. Objednávku môžete uhradiť neskôr.');
             redirect($thanks);
         }
-        $this->view('cart/pay_card', ['title' => 'Platba kartou | Dromika', 'noindex' => true, 'o' => $o, 'clientSecret' => (string)$s['client_secret'], 'thanks' => $thanks]);
+        $this->view('cart/pay_card', ['title' => 'Platba kartou | Dromika', 'noindex' => true, 'o' => $o, 'items' => DB::all('SELECT i.*, p.image FROM order_items i LEFT JOIN products p ON p.id = i.product_id WHERE i.order_id = ? ORDER BY i.id', [$o['id']]), 'clientSecret' => (string)$s['client_secret'], 'thanks' => $thanks]);
     }
 
     private function ownedOrder(string $number, ?string $token = null): ?array

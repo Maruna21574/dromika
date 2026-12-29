@@ -7,9 +7,12 @@
   </section>
 
   <?php if ($sections):
+    // jeden spoločný zoznam: produkty zo sekcií striedavo, každý len raz
+    $items = [];
+    for ($n = 0; $n < 8; $n++) foreach ($sections as $i => $sec) if (isset($sec['products'][$n])) { $x = $sec['products'][$n]; $items[$x['id']] ??= ['p' => $x, 'secs' => []]; $items[$x['id']]['secs'][] = $i; }
     $brands = [];
-    foreach ($sections as $sec) foreach ($sec['products'] as $x) if ($x['brand'] !== '') $brands[$x['brand']][$x['id']] = 1;
-    $brands = array_map('count', $brands); arsort($brands);
+    foreach ($items as $it) if ($it['p']['brand'] !== '') $brands[$it['p']['brand']] = ($brands[$it['p']['brand']] ?? 0) + 1;
+    arsort($brands);
   ?>
   <div class="listing seg-listing" data-seg>
     <aside class="filters" id="filters" aria-label="Filtre">
@@ -36,18 +39,19 @@
     <div class="drawer-bg" id="filters-bg"></div>
 
     <div class="seg-results">
-      <div class="toolbar"><button type="button" class="btn btn--ghost btn--sm filter-btn" data-open-filters><?= icon('filter', 18) ?> Filtre</button></div>
-      <?php foreach ($sections as $i => $sec): ?>
-      <section class="seg-sec" data-sec="<?= $i ?>">
-        <div class="seg-sec-head">
-          <h2><?= e($sec['title']) ?></h2>
-          <?php if ($sec['cat']): ?><a class="link-arrow" href="/kategoria/<?= e($sec['cat']) ?>">Celá kategória <?= icon('arrow-right', 18) ?></a><?php endif; ?>
-        </div>
-        <div class="products products--3"><?php $b2bNet = true; foreach ($sec['products'] as $p) include __DIR__ . '/../shop/_card.php'; ?></div>
-        <?php if (count($sec['products']) > 3): ?><button type="button" class="btn btn--ghost seg-more" data-more="<?= $i ?>">Zobraziť všetky (<?= count($sec['products']) ?>)</button><?php endif; ?>
-      </section>
-      <?php endforeach; ?>
+      <div class="seg-bubbles" role="group" aria-label="Kategórie">
+        <button type="button" class="active" data-sec="">Všetko</button>
+        <?php foreach ($sections as $i => $sec): ?><button type="button" data-sec="<?= $i ?>"><?= e($sec['title']) ?></button><?php endforeach; ?>
+      </div>
+      <div class="toolbar"><button type="button" class="btn btn--ghost btn--sm filter-btn" data-open-filters><?= icon('filter', 18) ?> Hľadať a značky</button></div>
+      <div class="products products--3">
+        <?php $b2bNet = true; foreach ($items as $it): $p = $it['p']; ?><div class="seg-item" data-secs="<?= implode(' ', $it['secs']) ?>"><?php include __DIR__ . '/../shop/_card.php'; ?></div><?php endforeach; ?>
+      </div>
       <div class="empty" data-seg-empty hidden><h3>Nič sme nenašli</h3><p class="muted">Skúste iné slovo alebo zrušte značku.</p></div>
+      <div class="seg-foot">
+        <button type="button" class="btn btn--ghost" data-seg-more>Zobraziť ďalšie</button>
+        <?php foreach ($sections as $i => $sec): if ($sec['cat']): ?><a class="link-arrow" data-cat="<?= $i ?>" href="/kategoria/<?= e($sec['cat']) ?>" hidden>Celá kategória <?= icon('arrow-right', 18) ?></a><?php endif; endforeach; ?>
+      </div>
     </div>
   </div>
   <?php else: ?><div class="empty"><h3>Sortiment pripravujeme</h3><p class="muted">Napíšte nám a pripravíme ponuku na mieru.</p></div><?php endif; ?>

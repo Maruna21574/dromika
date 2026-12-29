@@ -26,4 +26,5 @@
       <p class="small muted" style="margin:20px 0 0;text-align:center">Už máte účet? <a href="/prihlasenie"><b>Prihláste sa</b></a></p>
     </div>
   </div>
+  <?php include __DIR__ . '/_extra.php'; ?>
 </div>

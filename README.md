@@ -54,7 +54,7 @@ GoPay aj Stripe sa zapínajú a vypínajú v *Admin → Nastavenia → Online pl
 
 ### Stripe
 
-Platobný formulár je vložený priamo na stránke (`/platba/karta/{číslo}`), zákazník neodchádza na web Stripe.
+Platí sa na vlastnej stránke obchodu (`/platba/karta/{číslo}`, Stripe Payment a Express Checkout Element), zákazník neodchádza na web Stripe.
 
 1. V Stripe Dashboarde skopírujte *Publishable key* a *Secret key* (najprv `pk_test_…`, `sk_test_…`) do *Admin → Nastavenia* a zapnite Stripe.
 2. V *Developers → Webhooks* pridajte endpoint `https://www.dromika.sk/platba/stripe-webhook` s udalosťami uvedenými v admine a *Signing secret* (`whsec_…`) vložte do nastavení. Test a ostrý režim majú vlastné webhooky aj kľúče.

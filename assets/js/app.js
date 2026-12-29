@@ -310,37 +310,35 @@ document.querySelectorAll('.vs-track').forEach(t => {
   t.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
 });
 
-// pre podniky: filter sekcií, hľadanie a značky (bez reloadu)
+// pre podniky: kategórie, hľadanie a značky nad jedným zoznamom (bez reloadu)
 document.querySelectorAll('[data-seg]').forEach(root => {
   const all = s => [...root.querySelectorAll(s)];
-  const tabs = all('.f-cats [data-sec]'), secs = all('.seg-sec'), q = root.querySelector('[data-seg-q]'), empty = root.querySelector('[data-seg-empty]');
+  const tabs = all('[data-sec]'), items = all('.seg-item'), q = root.querySelector('[data-seg-q]'), empty = root.querySelector('[data-seg-empty]');
+  const more = root.querySelector('[data-seg-more]'), links = all('[data-cat]');
   const norm = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  let cur = '';
+  const step = () => window.matchMedia('(max-width: 899px)').matches ? 8 : 12;
+  let cur = '', limit = step();
   const apply = () => {
     const text = norm(q.value.trim()), brands = all('.f-brands input:checked').map(i => norm(i.value));
-    let total = 0;
-    secs.forEach(sec => {
-      const cards = [...sec.querySelectorAll('.pcard')];
-      const hits = cards.filter(c => (!text || norm(c.querySelector('.p-name').textContent).includes(text)) && (!brands.length || brands.includes(norm((c.querySelector('.p-brand') || {}).textContent || ''))));
-      // v prehľade bez filtra len 3 produkty zo sekcie
-      const short = cur === '' && !text && !brands.length, shown = short ? hits.slice(0, 3) : hits;
-      cards.forEach(c => { c.style.display = shown.includes(c) ? '' : 'none'; });
-      const visible = (cur === '' || cur === sec.dataset.sec) && hits.length > 0;
-      sec.hidden = !visible;
-      const more = sec.querySelector('.seg-more'); if (more) more.hidden = !short;
-      if (visible) total += hits.length;
-    });
-    empty.hidden = total > 0;
+    const hits = items.filter(c => (cur === '' || c.dataset.secs.split(' ').includes(cur))
+      && (!text || norm(c.querySelector('.p-name').textContent).includes(text))
+      && (!brands.length || brands.includes(norm((c.querySelector('.p-brand') || {}).textContent || ''))));
+    const shown = new Set(hits.slice(0, limit));
+    items.forEach(c => { c.hidden = !shown.has(c); });
+    more.hidden = hits.length <= limit;
+    links.forEach(a => { a.hidden = a.dataset.cat !== cur; });
+    empty.hidden = hits.length > 0;
   };
   const pick = id => {
-    cur = id; tabs.forEach(t => t.classList.toggle('active', t.dataset.sec === id)); apply();
+    cur = id; limit = step(); tabs.forEach(t => t.classList.toggle('active', t.dataset.sec === id)); apply();
     const top = root.getBoundingClientRect().top + window.scrollY - 160;
     if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
   };
   tabs.forEach(t => t.addEventListener('click', () => pick(t.dataset.sec)));
-  all('.seg-more').forEach(b => b.addEventListener('click', () => pick(b.dataset.more)));
-  q.addEventListener('input', apply);
-  all('.f-brands input').forEach(i => i.addEventListener('change', apply));
+  more.addEventListener('click', () => { limit += step(); apply(); });
+  const refilter = () => { limit = step(); apply(); };
+  q.addEventListener('input', refilter);
+  all('.f-brands input').forEach(i => i.addEventListener('change', refilter));
   apply();
 });
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimálny klient Stripe Checkout vloženého priamo do našej stránky (https://docs.stripe.com/checkout/embedded/quickstart).
+ * Minimálny klient Stripe Checkout Sessions s vlastnou platobnou stránkou (Payment Element, https://docs.stripe.com/payments/quickstart-checkout-sessions).
  * Kľúče sa zadávajú v Admin → Nastavenia; testovací/ostrý režim určuje samotný kľúč (sk_test_ / sk_live_).
  */
 final class Stripe
@@ -47,7 +47,7 @@ final class Stripe
     {
         return self::call('POST', '/v1/checkout/sessions', [
             'mode' => 'payment',
-            'ui_mode' => 'embedded_page',
+            'ui_mode' => 'elements',
             'adaptive_pricing' => ['enabled' => 'false'], // platí sa vždy v eurách
             'locale' => 'sk',
             'customer_email' => $order['email'],

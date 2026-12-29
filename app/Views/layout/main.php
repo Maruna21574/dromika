@@ -104,7 +104,8 @@
 <?php $fl = flashes(); if ($fl): ?><div class="container flashes"><?php foreach ($fl as [$t, $m]): ?><div class="alert alert--<?= e($t) ?>" role="alert"><?= e($m) ?></div><?php endforeach; ?></div><?php endif; ?>
 <?= $content ?>
 </main>
-<?php include __DIR__ . '/../partials/request.php'; ?>
+<?php // výzvu na požiadavku tovaru ukazujeme len tam, kde zákazník tovar hľadá
+if (preg_match('#^/($|\?|produkty|kategoria/|hladat)#', $_SERVER['REQUEST_URI'] ?? '')) include __DIR__ . '/../partials/request.php'; ?>
 
 <section class="trustband" aria-label="Prečo nakupovať v Dromike"><div class="container">
   <div><?= icon('shield', 26) ?><b>Bezpečný nákup</b><span><?= Pricing::onlineAvailable() ? 'Šifrované spojenie, platby spracúva ' . Pricing::providerNames() . '. Údaje o karte nevidíme.' : 'Šifrované spojenie, platíte pohodlne pri prevzatí.' ?></span></div>

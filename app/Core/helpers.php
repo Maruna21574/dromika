@@ -75,7 +75,7 @@ function settings_defaults(): array
         'shop_street' => 'Námestie protifašistických bojovníkov 1706/4', 'shop_city' => 'Martin', 'shop_zip' => '036 01',
         'company_ico' => '47095211', 'company_dic' => '1048256154', 'company_icdph' => 'SK1048256154',
         'company_register' => 'fyzická osoba – podnikateľ (živnostník), SK NACE 47190',
-        'company_iban' => 'SK00 0000 0000 0000 0000 0000', 'company_bank' => 'Banka, a.s.',
+        'company_iban' => '', 'company_bank' => '',
         'company_email' => 'info@dromika.sk', 'orders_email' => 'objednavky@dromika.sk', 'company_phone' => '+421 908 347 969',
         'shop_open_hours' => 'Denne 7:00–22:00',
         'points_per_euro' => '1', 'welcome_points' => '50', 'free_shipping_from' => '49',

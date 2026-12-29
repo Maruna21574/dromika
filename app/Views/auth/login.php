@@ -15,4 +15,5 @@
       <p class="small muted" style="margin:20px 0 0;text-align:center">Nemáte účet? <a href="/registracia"><b>Zaregistrujte sa zadarmo</b></a></p>
     </div>
   </div>
+  <?php include __DIR__ . '/_extra.php'; ?>
 </div>
