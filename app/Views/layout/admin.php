@@ -3,6 +3,7 @@
 <body class="admin"><div class="adm">
 <aside class="adm-side">
   <a class="logo" href="/admin"><img src="<?= asset('img/dromika-logo-white.svg') ?>" alt="Dromika"><span class="badge-adm">Admin</span></a>
+  <button type="button" class="adm-burger" aria-expanded="false"><?= icon('menu', 20) ?> Menu</button>
   <?php $nav = ['dashboard' => ['/admin', 'chart', 'Prehľad'], 'orders' => ['/admin/objednavky', 'receipt', 'Objednávky'], 'products' => ['/admin/produkty', 'package', 'Produkty'], 'categories' => ['/admin/kategorie', 'tag', 'Kategórie'], 'customers' => ['/admin/zakaznici', 'users', 'Zákazníci'], 'reviews' => ['/admin/hodnotenia', 'star', 'Hodnotenia'], 'newsletter' => ['/admin/newsletter', 'mail', 'Newsletter'], 'rewards' => ['/admin/odmeny', 'award', 'Vernostné odmeny'], 'settings' => ['/admin/nastavenia', 'settings', 'Nastavenia']];
   $pendingN = (int)DB::val("SELECT COUNT(*) FROM orders WHERE status IN ('pending','processing')"); ?>
   <nav><?php foreach ($nav as $k => [$href, $ic, $label]): ?><a href="<?= $href ?>" class="<?= ($adminNav ?? 'dashboard') === $k ? 'active' : '' ?>"><?= icon($ic, 20) ?> <?= $label ?><?= $k === 'orders' && $pendingN ? '<span class="n">' . $pendingN . '</span>' : '' ?></a><?php endforeach; ?></nav>

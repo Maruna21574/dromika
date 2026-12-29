@@ -1,6 +1,25 @@
 /* Dromika – storefront JS (vanilla, bez závislostí) */
 (() => {
   'use strict';
+
+  // tabuľky na mobile ako karty: popisky z hlavičky
+  document.querySelectorAll('table.tbl').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    if (!heads.length) return;
+    t.classList.add('is-stack');
+    t.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.querySelector('td[colspan]')) { tr.classList.add('is-sum'); return; }
+      [...tr.children].forEach((td, i) => {
+        if (!td.childNodes.length) return;
+        const v = document.createElement('div'); v.className = 'td-v';
+        v.append(...td.childNodes); td.append(v);
+        // názov položky je nadpis karty, popisok nepotrebuje
+        const title = (i === 0 || (i === 1 && !heads[0])) && /^(Produkt|Kategória|Odmena|Predmet)/.test(heads[i]);
+        if (title) td.classList.add('td-title'); else if (heads[i]) td.dataset.label = heads[i];
+        if (i === 0 && !heads[0] && v.querySelector('img')) tr.classList.add('has-img');
+      });
+    });
+  });
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const csrf = () => (window.DR && window.DR.csrf) || '';

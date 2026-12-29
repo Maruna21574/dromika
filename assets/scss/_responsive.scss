@@ -1,0 +1,139 @@
+/* ---- Mobil a tablet: účet, admin, filtre ---- */
+@media (max-width:1099px){
+  .adm{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start}
+  .two,.form-grid,.acc,.listing,.cart-layout{grid-template-columns:minmax(0,1fr)}
+  .two>*,.form-grid>*,.acc>*,.cart-layout>*{min-width:0}
+  .two .panel[style*="sticky"]{position:static!important}
+
+  /* admin: horná lišta s rozbaľovacím menu */
+  .adm-side{position:sticky;top:0;z-index:100;height:auto;max-height:100vh;overflow-y:auto;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 14px;gap:0}
+  .adm-side .logo{padding:2px 0}
+  .adm-side .logo img{height:30px}
+  .adm-burger{display:inline-flex}
+  .adm-side>nav,.adm-side .bottom{display:none}
+  .adm-side.open>nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:12px}
+  .adm-side.open .bottom{display:block;width:100%;margin-top:0;padding-top:0}
+  .adm-side.open .sep{display:block;margin:10px 0}
+  .adm-side nav a{padding:11px 10px;font-size:13.5px;margin:0}
+
+  /* účet: menu v mriežke namiesto posúvania do strany */
+  .acc-nav{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:10px}
+  .acc-nav a,.acc-nav button.lnk{width:100%;white-space:normal;line-height:1.25;gap:8px;padding:10px}
+  .acc-nav form{display:flex}
+}
+.adm-burger{border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:14px;padding:9px 16px;align-items:center;gap:8px}
+.adm-burger{cursor:pointer}
+@media (min-width:1100px){.adm-burger{display:none}}
+
+@media (max-width:639px){
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  .acc-nav{grid-template-columns:1fr 1fr}
+  .acc .card:not(.card--flush),.card:not(.card--flush){padding:18px 16px}
+  .acc .addr>div{overflow-wrap:anywhere}
+
+  /* admin */
+  .adm-main{padding:16px 12px 48px}
+  .adm-head{gap:12px;margin-bottom:16px}
+  .adm-head h1{font-size:1.35rem;overflow-wrap:anywhere}
+  .kpis4{grid-template-columns:1fr 1fr;gap:10px}
+  .kpis4 .kpi{padding:14px}
+  .kpis4 .kpi .v{font-size:1.35rem}
+  .kpis4 .kpi--navy{grid-column:1/-1}
+  .panel .p-h{padding:14px 16px;gap:10px}
+  .panel .p-b{padding:16px}
+  .chart{gap:3px;padding:14px 10px 8px}
+  .chart .col{min-width:0}
+  .chart .col span{font-size:9px;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .kv{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kv dd{margin-bottom:10px;overflow-wrap:anywhere}
+
+  /* filtre a záložky v admine */
+  .tabs{gap:8px;margin-bottom:18px}
+  .filter-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
+  .filter-bar .input,.filter-bar .grow{width:100%;min-width:0;max-width:none!important;height:46px}
+  .filter-bar .btn{height:46px;width:100%}
+
+  /* časová os objednávky zvislo */
+  .timeline{flex-direction:column;gap:0}
+  .timeline .st{display:flex;align-items:center;gap:14px;text-align:left;padding:8px 0}
+  .timeline .st::before{margin:0;flex:none}
+  .timeline .st::after{top:36px;left:13px;width:3px;height:calc(100% - 28px)}
+
+  /* tabuľky ako karty (data-label dopĺňa JS) */
+  .tbl.is-stack,.tbl.is-stack tbody{display:block;width:100%}
+  .tbl.is-stack thead{display:none}
+  .tbl.is-stack tr{display:block;padding:14px 16px;border-bottom:1px solid #e1e7f0}
+  .tbl.is-stack tr:last-child{border-bottom:0}
+  .tbl.is-stack td{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:5px 0!important;border:0;text-align:right;white-space:normal;background:none}
+  .tbl.is-stack td[data-label]::before{content:attr(data-label);flex:none;text-align:left;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#5d6b86}
+  .tbl.is-stack td>.td-v{min-width:0;margin-left:auto;overflow-wrap:anywhere}
+  .tbl.is-stack td:not([data-label]){justify-content:flex-start;text-align:left}
+  .tbl.is-stack td:not([data-label])>.td-v{margin-left:0}
+  .tbl.is-stack td:empty{display:none}
+  .tbl.is-stack tr.is-sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 16px}
+  .tbl.is-stack tr.is-sum td{display:block;padding:0!important}
+  .tbl.is-stack tr.is-sum td:only-child{width:100%;text-align:center}
+  .tbl.is-stack tr.o-total{background:#fff3f2}
+  .tbl:not(.is-stack) td{padding:12px 14px;overflow-wrap:anywhere}
+
+  /* nadpis karty a obrázok vľavo */
+  .tbl.is-stack td.td-title{font-size:14.5px;line-height:1.35;padding-bottom:8px!important}
+  .tbl.is-stack tr.has-img:not(.is-sum){display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+  .tbl.is-stack tr.has-img td{grid-column:1/-1}
+  .tbl.is-stack tr.has-img td:first-child{grid-column:1;grid-row:1;width:auto;align-self:start}
+  .tbl.is-stack tr.has-img td.td-title{grid-column:2;grid-row:1}
+  .tbl.is-stack tr.has-img .pimg{width:56px;height:56px}
+  .tbl.is-stack tr.o-total{border-top:2px solid #f85156}
+  .tbl.is-stack tr.o-total td{border:0!important}
+
+  /* obchod: lišta nad produktmi */
+  .toolbar{margin:4px 0 20px;gap:14px}
+  .toolbar .t-r{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .toolbar .t-r select{width:100%;min-width:0;height:46px}
+  .toolbar .filter-btn{height:46px;padding:0 20px}
+  .chips{gap:10px;margin-bottom:20px}
+}
+
+/* mobilný panel filtrov: viac miesta */
+@media (max-width:1099px){
+  .filters .f-mobile-head{padding:18px 24px;position:sticky;top:0;background:#fff;z-index:2;font-size:17px}
+  .filters form,.filters>.f-body{padding:0 24px 24px}
+  .filters .f-group>.f-body{padding:0}
+  .filters .f-group{padding:22px 0}
+  .filters .f-title{margin-bottom:0}
+  .filters .f-group[open]>.f-title{margin-bottom:16px}
+  .filters .f-cats a{padding:10px 12px;margin:0 -12px}
+  .filters .f-opt{padding:10px 0;gap:12px}
+  .filters .f-pills{gap:10px;margin-top:14px}
+  .filters .price-row{margin-top:14px;gap:12px}
+  .filters .f-actions{position:sticky;bottom:0;background:#fff;margin:0 -24px -24px;padding:14px 24px 18px;border-top:1px solid #e1e7f0;gap:12px}
+  .filters .f-actions .btn{height:46px}
+}
+
+/* faktúra na telefóne */
+@media screen and (max-width:639px){
+  body.invoice-body{padding:12px}
+  .inv-actions{flex-wrap:wrap}
+  .invoice{padding:20px 14px}
+  .invoice .inv-top{flex-direction:column;gap:14px;margin-bottom:24px}
+  .invoice .inv-top .inv-title{text-align:left}
+  .invoice .inv-top .inv-title h1{font-size:1.35rem}
+  .invoice table{font-size:11.5px}
+  .invoice table th,.invoice table td{padding-left:3px;padding-right:3px;letter-spacing:0;overflow-wrap:break-word}
+  .invoice .totals>*{min-width:0}
+  .invoice .foot{flex-direction:column}
+}
+
+/* najmenšie telefóny: hlavička obchodu sa musí zmestiť */
+@media (max-width:379px){
+  .header .hd-main{gap:6px;padding-left:10px;padding-right:10px}
+  .header .logo img{height:28px}
+  .header .act{padding:0 7px;height:42px}
+  .header .actions{gap:0}
+  .header .cart-pill{padding:0 10px}
+}
+@media (max-width:339px){
+  .header .logo img{height:25px}
+  .header .hd-main{gap:4px;padding-left:8px;padding-right:8px}
+  .header .act{padding:0 6px}
+}
